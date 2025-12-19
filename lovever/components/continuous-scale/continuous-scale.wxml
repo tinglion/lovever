@@ -1,0 +1,33 @@
+<view class="continuous-scale">
+  <!-- 标题区域 -->
+  <view class="scale-title">{{title}}</view>
+  <!-- 刻度尺主体 -->
+  <view class="scale-container">
+    <!-- 取值范围显示（轨道两侧） -->
+    <view class="scale-range-labels">
+      <view class="range-label min-label">{{minValue}}{{unit}}</view>
+      <view class="range-label max-label">{{maxValue}}{{unit}}</view>
+    </view>
+    <!-- 轨道容器 -->
+    <view class="scale-track-container" bindtouchstart="onTrackTouchStart" bindtouchmove="onTrackTouchMove" bindtouchend="onTrackTouchEnd">
+      <!-- 轨道背景 -->
+      <view class="scale-track">
+        <!-- 已选择的轨道段 -->
+        <view class="scale-track-selected" style="left: {{minPercent}}%; width: {{maxPercent - minPercent}}%;"></view>
+      </view>
+      <!-- 刻度标记 -->
+      <!-- <view class="scale-marks">
+        <view wx:for="{{scaleMarks}}" wx:key="index" class="scale-mark {{item.isMain ? 'main-mark' : 'sub-mark'}}" style="left: {{item.percent}}%;"></view>
+      </view> -->
+      <!-- 滑块 -->
+      <view class="scale-thumb min-thumb" style="left: {{minPercent}}%;" data-thumb="min" bindtouchstart="onThumbTouchStart" bindtouchmove="onThumbTouchMove" bindtouchend="onThumbTouchEnd">
+        <!-- 滑块数值显示 -->
+        <view class="thumb-value">{{selectedMin}}{{unit}}</view>
+      </view>
+      <view class="scale-thumb max-thumb" style="left: {{maxPercent}}%;" data-thumb="max" bindtouchstart="onThumbTouchStart" bindtouchmove="onThumbTouchMove" bindtouchend="onThumbTouchEnd">
+        <!-- 滑块数值显示 -->
+        <view class="thumb-value">{{selectedMax}}{{unit}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+/* 使用系统默认字体的图标类 */
+.fa-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-heart:before {
+  content: "♥";
+}
+
+.fa-heart-o {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-heart-o:before {
+  content: "♡";
+}
+
+.fa-heart-broken {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-heart-broken:before {
+  content: "💔";
+}
+
+.fa-sliders {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-sliders:before {
+  content: "☰";
+}

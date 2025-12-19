@@ -1,0 +1,390 @@
+/* stone.wxss */
+@import "../../styles/font-awesome.wxss";
+
+.stone-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: white;
+  overflow: hidden;
+  color: #000000;
+}
+
+/* 主内容区 */
+.content {
+  position: absolute;
+  left: 0;
+  top: 142px;
+  width: 100%;
+  height: calc(100vh - 142px);
+  z-index: 5;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+/* 宝石图片展示区 */
+.stone-image-section {
+  width: 100%;
+  height: 750rpx;
+  position: relative;
+  background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0) 100%);
+  overflow: hidden;
+}
+
+.stone-image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stone-image-container::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, white 0%, white 100%), 
+              linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, white 15%, white 80%, rgba(255, 255, 255, 0) 100%);
+  z-index: 1;
+}
+
+.stone-main-image {
+  width: 772rpx;
+  height: 750rpx;
+  position: relative;
+  z-index: 2;
+}
+
+
+.stone-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 0 0 160rpx; /* 为固定底部按钮预留空间 */
+}
+
+/* 宝石选择工具栏 */
+.stone-tools {
+  padding: 20rpx 32rpx;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.tool-item {
+  width: 80rpx;
+  height: 80rpx;
+  padding: 10.67rpx;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%), 
+              rgba(255, 255, 255, 0.60);
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5.33rpx;
+}
+
+.tool-icon {
+  width: 80rpx;
+  height: 80rpx;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tool-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 宝石信息区 */
+.stone-info {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 标签 */
+.stone-tags {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 8rpx 24rpx 4rpx 24rpx;
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.30) 0%, rgba(193.96, 188.97, 204.73, 0.30) 100%);
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.tag text {
+  color: #000000;
+  font-size: 20rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 600;
+  letter-spacing: 0.80rpx;
+}
+
+/* 标题和规格 */
+.stone-title-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8rpx;
+  padding: 16rpx 0;
+}
+
+.stone-title {
+  color: #000000;
+  font-size: 40rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.80rpx;
+  line-height: 1.2;
+}
+
+.stone-specs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.spec-item {
+  color: #000000;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.80rpx;
+  padding: 0 10rpx 0 0;
+  border-right: 2rpx solid gray;
+}
+.spec-item:last-child {
+  border-right: none;
+}
+
+.spec-divider {
+  width: 24rpx;
+  height: 0;
+  transform: rotate(90deg);
+  transform-origin: top left;
+  border: 1rpx rgba(0, 0, 0, 0.50) solid;
+}
+
+.stone-price {
+  color: #000000;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 600;
+  letter-spacing: 0.80rpx;
+  margin-top: 8rpx;
+}
+
+/* 宝石描述 */
+.stone-description {
+  padding: 32rpx 0 16rpx 0;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+
+.section-title text:first-child {
+  color: #000000;
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 700;
+  letter-spacing: 0.80rpx;
+}
+
+.sku-text {
+  width: 448rpx;
+  height: 34rpx;
+  color: #000000;
+  font-size: 20rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 700;
+  letter-spacing: 0.80rpx;
+}
+
+.description-text {
+  align-self: stretch;
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 300;
+  letter-spacing: 0.80rpx;
+  line-height: 1.5;
+}
+
+/* 宝石信息表 */
+.stone-details {
+  padding: 32rpx 0;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.details-table {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1rpx rgba(193.96, 188.97, 204.73, 0.20) solid;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-cell {
+  flex: 1;
+  padding: 16rpx 16rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.table-cell.highlighted {
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.10) 0%, rgba(193.96, 188.97, 204.73, 0.10) 100%);
+}
+
+.cell-label {
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 300;
+  letter-spacing: 0.80rpx;
+}
+
+.cell-value {
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 500;
+  letter-spacing: 0.80rpx;
+}
+
+.cell-value.clickable {
+  text-decoration: underline;
+  color: #007AFF;
+}
+
+/* 加载和错误状态样式 */
+.loading-container,
+.error-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64rpx;
+}
+
+.loading-text,
+.error-text {
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  color: #666666;
+  margin-bottom: 32rpx;
+}
+
+.retry-btn {
+  padding: 20rpx 40rpx;
+  background: linear-gradient(0deg, #2A292E 0%, #2A292E 100%);
+  color: white;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  border: none;
+}
+
+/* 底部操作区 */
+.bottom-actions {
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.action-group {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.action-btn-large {
+  width: 80%;
+  height: 88rpx;
+  background: linear-gradient(0deg, #000000 0%, #000000 100%);
+  border-radius: 44rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.action-btn-large:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.action-btn-large text {
+  color: white;
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 600;
+  letter-spacing: 0.8rpx;
+}
+
+/* 底部安全区域指示器 */
+.bottom-indicator {
+  width: 134rpx;
+  height: 5rpx;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 100rpx;
+  opacity: 0.3;
+}

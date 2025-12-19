@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "header-nav": "../../components/header-nav/header-nav",
+    "bg-decoration": "../../components/bg-decoration/bg-decoration",
+    "steps-indicator": "../../components/steps-indicator/steps-indicator"
+  },
+  "navigationBarTitleText": "AI文生珠宝",
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "bg-decoration": "../../components/bg-decoration/bg-decoration",
+    "header-nav": "../../components/header-nav/header-nav",
+    "enum-range-slider": "../../components/enum-range-slider/enum-range-slider",
+    "continuous-scale": "../../components/continuous-scale/continuous-scale"
+  }
+}

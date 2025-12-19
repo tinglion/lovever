@@ -1,0 +1,20 @@
+<!-- steps-indicator.wxml -->
+<view class="steps-indicator">
+  <!-- 步骤点 -->
+  <view class="step-dots">
+    <view 
+      wx:for="{{totalSteps}}" 
+      wx:key="index" 
+      class="step-dot {{currentStep === index ? 'active' : ''}}"
+    ></view>
+  </view>
+  <!-- 步骤文本 -->
+  <view class="step-text">
+    <view 
+      wx:if="{{showBackArrow}}" 
+      class="step-arrow" 
+      bindtap="onBack"
+    ></view>
+    <text>{{stepText}}</text>
+  </view>
+</view>

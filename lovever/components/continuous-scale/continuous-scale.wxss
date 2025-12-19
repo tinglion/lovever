@@ -1,0 +1,149 @@
+.continuous-scale {
+  width: 100%;
+  padding: 24rpx 0 40rpx;
+  box-sizing: border-box;
+}
+
+/* 标题样式 */
+.scale-title {
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 0.8rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 刻度尺容器 */
+.scale-container {
+  width: 100%;
+  position: relative;
+}
+
+/* 取值范围标签 */
+.scale-range-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 12rpx;
+}
+
+.range-label {
+  color: #999999;
+  font-size: 24rpx;
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+}
+
+/* 轨道容器 */
+.scale-track-container {
+  position: relative;
+  /* width: 100%; */
+  padding: 12rpx 0rpx;
+  margin: 0px 24rpx;
+}
+
+/* 轨道背景 */
+.scale-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6rpx;
+  background: rgba(193.96, 188.97, 204.73, 0.50) 0%;
+  border-radius: 3rpx;
+  transform: translateY(-50%);
+}
+
+/* 已选择的轨道段 */
+.scale-track-selected {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #2A292E;
+  border-radius: 3rpx;
+  transition: all 0.2s ease;
+}
+
+/* 刻度标记容器 */
+.scale-marks {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  transform: translateY(-50%);
+}
+
+/* 刻度标记 */
+.scale-mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.scale-mark.main-mark {
+  width: 4rpx;
+  height: 20rpx;
+  background: #CCCCCC;
+  border-radius: 2rpx;
+}
+
+.scale-mark.sub-mark {
+  width: 2rpx;
+  height: 12rpx;
+  background: #EEEEEE;
+  border-radius: 1rpx;
+}
+
+/* 滑块样式 */
+.scale-thumb {
+  position: absolute;
+  top: 50%;
+  width: 48rpx;
+  height: 48rpx;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.scale-thumb:active {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 8rpx 16rpx rgba(42, 41, 46, 0.2);
+}
+
+/* 滑块数值 */
+.thumb-value {
+  position: absolute;
+  bottom: -60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2A292E;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.scale-thumb:not(:active) .thumb-value {
+  opacity: 0.8;
+}
+
+/* 当前选择范围显示 */
+.selected-range {
+  margin-top: 48rpx;
+  text-align: center;
+  color: #333333;
+  font-size: 24rpx;
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+}

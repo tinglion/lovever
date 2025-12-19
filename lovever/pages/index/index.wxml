@@ -1,0 +1,116 @@
+<!-- index.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <bg-decoration />
+  <!-- 头部导航 -->
+  <header-nav bindshare="onShareTap" bindfavorite="onFavoriteTap" bindsearch="onSearchTap" />
+  <!-- 主内容区 -->
+  <view class="main-content" style="top: {{(headerTop + headerHeight)}}px; height: calc(100vh - {{headerTop + headerHeight}}rpx);">
+    <view class="intro-text">
+      <text>从选择心仪的</text>
+      <view class="icon-options">
+        <view class="icon-btn {{activeIcon === 'ring' ? 'active' : ''}}" bindtap="onIconTap" data-type="ring">
+          <image src="{{activeIcon === 'ring' ? '../../assets/images/cat_ring.svg' : '../../assets/images/cat_ring.svg'}}" mode="aspectFit" />
+        </view>
+        <view class="icon-btn {{activeIcon === 'stone' ? 'active' : ''}}" bindtap="onIconTap" data-type="stone">
+          <image src="../../assets/images/cat_stone.svg" mode="aspectFit" />
+        </view>
+      </view>
+      <text>开始</text>
+    </view>
+    
+    <!-- 筛选项 -->
+    <view class="category-tabs">
+      <view class="category-tabs-left">
+        <view class="category-tab {{activeCategory === 'diamond' ? 'active' : ''}}" bindtap="onCategoryTap" data-category="diamond">
+          钻石
+        </view>
+        <view class="category-tab {{activeCategory === 'colorful' ? 'active' : ''}}" bindtap="onCategoryTap" data-category="colorful">
+          彩宝
+        </view>
+        <view class="category-tab {{activeCategory === 'pearl' ? 'active' : ''}}" bindtap="onCategoryTap" data-category="pearl">
+          珍珠
+        </view>
+        <view class="category-tab {{activeCategory === 'jade' ? 'active' : ''}}" bindtap="onCategoryTap" data-category="jade">
+          玉石
+        </view>
+      </view>
+      <view wx:if="{{activeIcon === 'stone'}}" class="category-tab-filters" bindtap="onFilterTap">
+        <image class="filters-icon" src="../../assets/images/icon_admin_outlined.svg" mode="aspectFit" />
+      </view>
+    </view>
+    <!-- 产品列表 -->
+    <view class="product-grid {{activeIcon === 'stone' ? 'stone-mode' : ''}}">
+      <view wx:for="{{productsList}}" wx:key="columnIndex" wx:for-index="columnIndex" wx:for-item="columnProducts" class="product-column">
+        <view wx:for="{{columnProducts}}" wx:key="id" class="product-card {{item.type === 'text' ? 'text-card' : ''}}" bindtap="onProductTap" data-id="{{item.id}}" data-type="{{item.type}}" data-box-type="{{item.boxType}}">
+          <!-- stone产品 -->
+          <block wx:if="{{item.type === 'stone'}}">
+            <view class="product-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
+              <image src="{{item.image}}" mode="aspectFill" bindload="onImageLoad" data-id="{{item.id}}" />
+              <view class="ai-tag">
+                <view class="heart-icon-small fa-heart" style="color: #888"></view>
+              </view>
+            </view>
+            <view class="product-info">
+              <view class="product-title">{{item.title || 'GL 1.00 克拉 H-SL1 极佳切工公主方形钻石'}}</view>
+              <view class="product-price-container">
+                <view class="product-price">${{item.price || '1,910'}}</view>
+              </view>
+            </view>
+          </block>
+          <!-- 图片产品 -->
+          <block wx:if="{{item.boxType === 'image'}}">
+            <view class="product-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
+              <image src="{{item.image}}" mode="aspectFill" bindload="onImageLoad" data-id="{{item.id}}" />
+              <view class="ai-tag">
+                <view class="heart-icon-small fa-heart" style="color: #888"></view>
+              </view>
+            </view>
+          </block>
+          <!-- 文本产品 -->
+          <block wx:elif="{{item.boxType === 'text'}}">
+            <view class="text-content">
+              <text>{{item.content}}</text>
+              <view wx:if="{{item.aiGenerated}}" class="ai-label">AI生成</view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 过滤器抽屉 -->
+  <view wx:if="{{showFilterDrawer}}" class="filter-drawer-mask" bindtap="onFilterClose">
+    <view class="filter-drawer" catchtap="stopPropagation">
+      <!-- 拉手 -->
+      <view class="filter-drawer-handle" bindtap="onFilterClose">
+        <view class="filter-drawer-bar"></view>
+      </view>
+      <!-- 宝石形状 -->
+      <view class="filter-section">
+        <view class="filter-title">宝石形状</view>
+        <view class="filter-shapes">
+          <view wx:for="{{filterOptions.shapes}}" wx:key="id" class="shape-item {{item.active ? 'active' : 'disabled'}}" bindtap="onShapeSelect" data-shape="{{item.id}}">
+            <view class="shape-{{item.icon}}"></view>
+            <view class="shape-label">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="filter-section">
+        <enum-range-slider class="width-100" title="颜色" items="{{filterOptions.colors}}" min-index="{{selectedFilters.colorRange.min}}" max-index="{{selectedFilters.colorRange.max}}" bindchange="onColorRangeChange" />
+      </view>
+      <view class="filter-section">
+        <enum-range-slider class="width-100" title="净度" items="{{filterOptions.clarities}}" min-index="{{selectedFilters.clarityRange.min}}" max-index="{{selectedFilters.clarityRange.max}}" bindchange="onClarityRangeChange" />
+      </view>
+      <!-- 切工 -->
+      <view class="filter-section">
+        <enum-range-slider class="width-100" title="切工" items="{{filterOptions.cuts}}" min-index="{{selectedFilters.cutRange.min}}" max-index="{{selectedFilters.cutRange.max}}" bindchange="onCutRangeChange" />
+      </view>
+      <view class="filter-section">
+        <continuous-scale class="width-100" title="克拉" unit="ct" min-value="{{filterOptions.caratValues.min}}" max-value="{{filterOptions.caratValues.max}}" default-min="{{selectedFilters.caratRange.min}}" default-max="{{selectedFilters.caratRange.max}}" step="{{0.1}}" bindchange="onCaratRangeChange" />
+      </view>
+      <view class="filter-section ">
+        <continuous-scale class="width-100" title="价格" unit="元" min-value="{{filterOptions.priceValues.min}}" max-value="{{filterOptions.priceValues.max}}" default-min="{{selectedFilters.priceRange.min}}" default-max="{{selectedFilters.priceRange.max}}" step="{{1000}}" bindchange="onPriceRangeChange" />
+      </view>
+    </view>
+  </view>
+</view>

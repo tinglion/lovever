@@ -1,0 +1,61 @@
+/* steps-indicator.wxss */
+.steps-indicator {
+  position: absolute;
+  left: 0;
+  top: 98px;
+  width: 100%;
+  z-index: 10;
+}
+
+.step-dots {
+  padding: 0 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 2rpx;
+}
+
+.step-dot {
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.5) 0%, rgba(193.96, 188.97, 204.73, 0.5) 100%);
+  border-radius: 2rpx;
+}
+
+.step-dot.active {
+  background: black;
+}
+
+.step-text {
+  padding: 12rpx 16rpx 8rpx;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.step-arrow {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-arrow::before {
+  content: '‹';
+  color: #000000;
+  font-size: 56rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 300;
+  position: absolute;
+  top: -28rpx; /* 向上偏移，让箭头紧贴上沿 */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.step-text text {
+  color: #000000;
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 300;
+}

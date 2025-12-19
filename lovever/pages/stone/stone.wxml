@@ -1,0 +1,104 @@
+<!-- stone.wxml -->
+<view class="stone-container">
+  <!-- 背景装饰 -->
+  <bg-decoration></bg-decoration>
+  <!-- 自定义导航栏 -->
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <!-- 步骤指示器 -->
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="宝石细节" show-back-arrow="{{true}}"></steps-indicator>
+  <!-- 主内容区 -->
+  <view class="content">
+    <!-- 加载状态 -->
+    <view class="loading-container" wx:if="{{loading}}">
+      <view class="loading-text">加载中...</view>
+    </view>
+    <!-- 错误状态 -->
+    <view class="error-container" wx:if="{{error}}">
+      <view class="error-text">加载失败，请重试</view>
+      <button class="retry-btn" bindtap="retryLoad">重试</button>
+    </view>
+    <!-- 宝石内容 -->
+    <view class="stone-content" wx:if="{{!loading && !error && stoneData}}">
+      <!-- 宝石图片展示区 -->
+      <view class="stone-image-section">
+        <view class="stone-image-container">
+          <image class="stone-main-image" src="{{stoneData.image}}" mode="aspectFit"></image>
+        </view>
+      </view>
+      <!-- 宝石选择工具栏 -->
+      <view class="stone-tools">
+        <view class="tool-item" bindtap="selectTool" data-tool="view">
+          <view class="tool-icon">
+            <image class="tool-image" src="../../assets/images/design_rule.png" mode="aspectFit"></image>
+          </view>
+        </view>
+        <view class="tool-item" bindtap="selectTool" data-tool="compare">
+          <view class="tool-icon">
+            <image class="tool-image" src="../../assets/images/design_rule3.png" mode="aspectFit"></image>
+          </view>
+        </view>
+        <view class="tool-item" bindtap="selectTool" data-tool="analysis">
+          <view class="tool-icon">
+            <image class="tool-image" src="../../assets/images/design_wair.png" mode="aspectFit"></image>
+          </view>
+        </view>
+        <view class="tool-item" bindtap="selectTool" data-tool="ar">
+          <view class="tool-icon">
+            <image class="tool-image" src="../../assets/images/design_3d.svg" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+      <!-- 宝石信息区 -->
+      <view class="stone-info">
+        <!-- 标签 -->
+        <view class="stone-tags">
+          <view class="tag" wx:for="{{stoneData.tags}}" wx:key="index">
+            <text>{{item}}</text>
+          </view>
+        </view>
+        <!-- 标题和规格 -->
+        <view class="stone-title-section">
+          <view class="stone-title">{{stoneData.title}}</view>
+          <view class="stone-specs">
+            <text class="spec-item">{{stoneData.color}}</text>
+            <text class="spec-item">{{stoneData.clarity}}</text>
+            <text class="spec-item">{{stoneData.cut}}</text>
+          </view>
+          <view class="stone-price">${{stoneData.price}}</view>
+        </view>
+        <!-- 宝石描述 -->
+        <view class="stone-description">
+          <view class="section-title">
+            <text>宝石描述</text>
+            <text class="sku-text">SKU {{stoneData.sku}}</text>
+          </view>
+          <text class="description-text">{{stoneData.description}}</text>
+        </view>
+        <!-- 宝石信息表 -->
+        <view class="stone-details">
+          <view class="section-title">宝石信息</view>
+          <view class="details-table">
+            <view class="table-row" wx:for="{{stoneData.details}}" wx:key="name">
+              <view class="table-cell {{item.highlighted ? 'highlighted' : ''}}">
+                <text class="cell-label">{{item.name}}</text>
+              </view>
+              <view class="table-cell {{item.highlighted ? 'highlighted' : ''}}">
+                <text class="cell-value {{item.clickable ? 'clickable' : ''}}" bindtap="{{item.clickable ? 'viewCertificate' : ''}}">
+                  {{item.value}}
+                </text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-group">
+      <view class="action-btn-large" bindtap="onActionClick">
+        <text>搭配这颗宝石</text>
+      </view>
+    </view>
+  </view>
+</view>

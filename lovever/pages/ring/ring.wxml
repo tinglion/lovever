@@ -1,0 +1,82 @@
+<!-- ring.wxml -->
+<view class="ring-container">
+  <!-- 背景装饰 -->
+  <bg-decoration></bg-decoration>
+  <!-- 自定义导航栏 -->
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <!-- 步骤指示器 -->
+  <steps-indicator 
+    current-step="{{currentStep}}"
+    total-steps="{{3}}"
+    step-text="{{stepText}}"
+    show-back-arrow="{{true}}"
+    bind:back="goBack"
+  ></steps-indicator>
+  <!-- 主内容区 -->
+  <view class="content">
+    <!-- 环展示区 -->
+    <view class="ring-display">
+      <view class="ring-container-circle">
+        <image class="ring-image" src="{{selectedRingImage}}" mode="aspectFit"></image>
+      </view>
+    </view>
+    <!-- 抽拉式选项面板 -->
+    <view class="drawer-mask" wx:if="{{isDrawerVisible}}" bindtap="toggleDrawer"></view>
+    <view class="options-drawer {{isDrawerVisible ? 'visible' : ''}}" style="{{drawerStyle}}" catchtap="noop">
+      <view class="drawer-header" catchtouchmove="handleDrawerMove" bindtouchend="handleDrawerEnd">
+        <view class="handle-bar {{isDrawerExpanded ? 'expanded' : ''}}"></view>
+      </view>
+      <scroll-view class="drawer-content" scroll-y="true" enhanced="true" show-scrollbar="{{true}}" bounces="{{true}}">
+        <view class="options-container">
+          <view wx:for="{{optionsSections}}" wx:key="id" class="option-section">
+            <view class="option-title">{{item.title}}</view>
+            <view class="option-list shape-list" wx:if="{{item.type === 'icon' && item.id === 'stoneShape'}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="shape-item {{item.selected === option.id ? 'active' : 'disabled'}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+                <view class="shape-{{option.iconClass}}"></view>
+                <view class="shape-label">{{option.name}}</view>
+              </view>
+            </view>
+            <view class="option-list" wx:elif="{{item.type === 'icon'}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : ''}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+                <image class="style-image" src="{{option.image}}" mode="aspectFit" wx:if="{{option.image}}"></image>
+                <view class="material-circle {{option.colorClass}}" wx:if="{{option.colorClass}}">
+                  <text class="material-text">{{option.karat}}</text>
+                </view>
+                <text>{{option.name}}</text>
+              </view>
+            </view>
+            <view class="weight-options" wx:if="{{item.type === 'weight'}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="weight-tag {{item.selected === option.id ? 'selected' : ''}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+                {{option.label}}
+              </view>
+            </view>
+            <view class="engraving-options" wx:if="{{item.type === 'input'}}">
+              <view class="engraving-input-container">
+                <input class="engraving-input" type="text" placeholder="输入" value="{{engravingText}}" bindinput="onEngravingInput" maxlength="20" />
+              </view>
+            </view>
+            <view class="description-container" wx:if="{{item.type === 'description'}}">
+              <view class="description-header">
+                <view class="sku-code">SKU {{skuCode}}</view>
+              </view>
+              <textarea class="description-input" value="{{ringDescription}}" placeholder="请输入戒指描述..." bindinput="onDescriptionInput" maxlength="200" auto-height></textarea>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-group">
+      <view class="action-btn-round {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+        <view class="heart-icon fa fa-heart"></view>
+      </view>
+      <view class="action-btn-large" bindtap="toggleDrawer">
+        <text>调整款式</text>
+      </view>
+    </view>
+    <!-- 底部安全区域指示器 -->
+    <view class="bottom-indicator"></view>
+  </view>
+</view>

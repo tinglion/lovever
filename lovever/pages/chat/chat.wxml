@@ -1,0 +1,68 @@
+<!-- ring.wxml -->
+<view class="ring-container">
+  <!-- 背景装饰 -->
+  <bg-decoration></bg-decoration>
+  <!-- 自定义导航栏 -->
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <!-- 步骤指示器 -->
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
+  <!-- 主内容区 -->
+  <view class="content">
+    <!-- AI聊天界面 -->
+    <view class="chat-container">
+      <!-- 发送状态显示区域 -->
+      <view class="sending-status" wx:if="{{isSending}}">
+        <view class="sending-content">
+          <view class="user-message">
+            <text>{{sentMessage}}</text>
+          </view>
+          <view class="generating-text">款式生成中...</view>
+        </view>
+        <view class="animation-area">
+          <text class="animation-text">首饰盒打开生成动画</text>
+        </view>
+      </view>
+      <!-- 生成结果展示区域 -->
+      <view class="result-display" wx:if="{{showResult}}">
+        <view class="result-header">
+          <view class="result-message">
+            <text>{{sentMessage}}</text>
+          </view>
+          <view class="generated-count">已生成{{generatedRings.length}}款戒指</view>
+        </view>
+        <view class="ring-grid">
+          <view class="ring-row" wx:for="{{generatedRings}}" wx:key="id" wx:if="{{index % 2 === 0}}">
+            <view class="ring-card">
+              <view class="ring-image-container">
+                <image class="ring-image" src="{{generatedRings[index].image}}" mode="aspectFill"></image>
+                <view class="favorite-btn {{generatedRings[index].isFavorite ? 'favorited' : ''}}" bindtap="toggleFavorite" data-id="{{generatedRings[index].id}}">
+                  <view class="favorite-icon"></view>
+                </view>
+              </view>
+            </view>
+            <view class="ring-card" wx:if="{{generatedRings[index + 1]}}">
+              <view class="ring-image-container">
+                <image class="ring-image" src="{{generatedRings[index + 1].image}}" mode="aspectFill"></image>
+                <view class="favorite-btn {{generatedRings[index + 1].isFavorite ? 'favorited' : ''}}" bindtap="toggleFavorite" data-id="{{generatedRings[index + 1].id}}">
+                  <view class="favorite-icon"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="regenerate-btn" bindtap="regenerate">
+          <text>重新生成</text>
+        </view>
+      </view>
+      <!-- 输入区域 -->
+      <view class="input-area" wx:if="{{!isSending}}">
+        <view class="input-box">
+          <textarea class="text-input" placeholder="{{inputPlaceholder}}" value="{{inputText}}" bindinput="onInputChange" auto-height maxlength="-1" show-confirm-bar="{{false}}" />
+          <view class="send-btn {{inputText.trim() ? 'active' : ''}}" bindtap="sendMessage">
+            <image class="send-icon" src="../../assets/images/arrow_up.svg"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

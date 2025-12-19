@@ -1,0 +1,408 @@
+/* ring.wxss */
+@import "../../styles/font-awesome.wxss";
+
+.ring-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: white;
+  overflow: hidden;
+}
+
+
+
+/* 主内容区 */
+.content {
+  position: absolute;
+  left: 0;
+  top: 142px;
+  width: 100%;
+  height: calc(100vh - 142px);
+  z-index: 5;
+}
+
+/* 聊天容器 */
+.chat-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+  flex: 1;
+  padding: 32rpx 16rpx;
+  padding-bottom: 140rpx;
+  overflow-y: auto;
+}
+
+.message-item {
+  display: flex;
+  margin-bottom: 32rpx;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+.message-item.user {
+  flex-direction: row-reverse;
+}
+
+.message-item.ai {
+  flex-direction: row;
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 24rpx 32rpx;
+  border-radius: 64rpx;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #333333;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+}
+
+.message-item.user .message-content {
+  background: linear-gradient(0deg, #2A292E 0%, #2A292E 100%);
+  color: #ffffff;
+}
+
+.message-item.ai .message-content {
+  background: rgba(193.96, 188.97, 204.73, 0.20);
+  color: #333333;
+}
+
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 发送状态样式 */
+.sending-status {
+  width: 686rpx;
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24rpx;
+  margin: 0 auto;
+}
+
+.sending-content {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.user-message {
+  align-self: stretch;
+  padding: 24rpx;
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.30) 0%, rgba(193.96, 188.97, 204.73, 0.30) 100%);
+  border-radius: 24rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.user-message text {
+  flex: 1;
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.generating-text {
+  color: rgba(255, 157.71, 92.84, 0.50);
+  font-size: 32rpx;
+  font-family: 'SF Pro';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+}
+
+.animation-area {
+  align-self: stretch;
+  height: 622rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.animation-text {
+  color: rgba(255, 157.71, 92.84, 0.50);
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+}
+
+/* 输入区域 */
+.input-area {
+  padding: 32rpx 16rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.input-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 24rpx;
+  background: #dddddd;
+  border-radius: 32rpx;
+  padding: 20rpx 32rpx;
+  min-height: 88rpx;
+}
+
+.text-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #000000;
+  background: transparent;
+  border: none;
+  outline: none;
+  min-height: 48rpx;
+  max-height: 200rpx;
+  line-height: 40rpx;
+  padding: 0;
+  padding-right: 72rpx;
+}
+
+.text-input::placeholder {
+  color: #999999;
+}
+
+.send-btn {
+  width: 72rpx;
+  height: 72rpx;
+  position: fixed;
+  right: 24px;
+  border-radius: 50%;
+  background: #333333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  margin-bottom: 8rpx;
+}
+
+.send-btn.active {
+  background: linear-gradient(0deg, #2A292E 0%, #2A292E 100%);
+}
+
+.send-icon {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.send-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+
+
+/* 环展示区（保留原样式以免破坏现有功能） */
+.ring-display {
+  padding: 10rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 30vh;
+}
+
+.ring-container-circle {
+  width: 80vw;
+  height: 100%;
+  max-width: 600rpx;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8.6rpx;
+  padding: 12rpx;
+}
+
+.ring-image {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+  object-fit: contain;
+}
+
+/* 结果展示样式 */
+.result-display {
+  width: 686rpx;
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24rpx;
+  margin: 0 auto;
+}
+
+.result-header {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.result-message {
+  align-self: stretch;
+  padding: 24rpx;
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.30) 0%, rgba(193.96, 188.97, 204.73, 0.30) 100%);
+  border-radius: 24rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.result-message text {
+  flex: 1 1 0;
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.generated-count {
+  color: rgba(255, 157.71, 92.84, 0.50);
+  font-size: 32rpx;
+  font-family: 'SF Pro';
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+}
+
+.ring-grid {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.ring-row {
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.ring-card {
+  width: 298rpx;
+  padding: 10.8rpx;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.50) 100%);
+  box-shadow: 0 7.2rpx 10.8rpx rgba(201.47, 201.47, 201.47, 0.10);
+  border-radius: 21.6rpx;
+  outline: 1.8rpx solid white;
+  outline-offset: -1.8rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.ring-image-container {
+  align-self: stretch;
+  height: 270rpx;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14.4rpx;
+}
+
+.ring-card .ring-image {
+  width: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+}
+
+.favorite-btn {
+  width: 56rpx;
+  height: 56rpx;
+  right: 12rpx;
+  bottom: 12rpx;
+  position: absolute;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.90) 100%);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.favorite-icon {
+  width: 42rpx;
+  height: 42rpx;
+  position: relative;
+  background: #999999;
+  clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+  transform: scale(0.8);
+}
+
+.favorite-btn.favorited .favorite-icon {
+  background: #FF6B6B;
+  transform: scale(1);
+}
+
+.regenerate-btn {
+  align-self: stretch;
+  height: 80rpx;
+  padding: 0 48rpx;
+  width: 30%;
+  background: linear-gradient(0deg, #000000 0%, #000000 100%);
+  overflow: hidden;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.regenerate-btn text {
+  color: white;
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0';
+  font-weight: 700;
+  letter-spacing: 0.8rpx;
+  word-wrap: break-word;
+}

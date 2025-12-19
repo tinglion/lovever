@@ -1,0 +1,20 @@
+<!-- enum-range-slider.wxml -->
+<!-- 标题 -->
+<view wx:if="{{title}}" class="slider-title">{{title}}</view>
+<view class="enum-range-slider">
+  <!-- 滑块轨道 -->
+  <view class="range-track">
+    <!-- 轨道段 -->
+    <view wx:for="{{segments}}" wx:key="index" class="range-segment {{index >= minValueIndex && index < maxValueIndex ? 'active' : ''}}" style="width: {{segmentWidth/2}}px;"></view>
+    <!-- 最小值滑块 -->
+    <view class="range-thumb range-thumb-min" style="left: {{minThumbPosition/2}}px;" bindtouchstart="onThumbStart" bindtouchmove="onThumbMove" bindtouchend="onThumbEnd" data-type="min"></view>
+    <!-- 最大值滑块 -->
+    <view class="range-thumb range-thumb-max" style="left: {{maxThumbPosition/2}}px;" bindtouchstart="onThumbStart" bindtouchmove="onThumbMove" bindtouchend="onThumbEnd" data-type="max"></view>
+  </view>
+  <!-- 刻度标签 -->
+  <view class="range-labels">
+    <view wx:for="{{labels}}" wx:key="index" class="range-label {{index >= minValueIndex && index < maxValueIndex ? 'active' : ''}}" style="{{labelStyle}}; left: {{item.left/2}}px;">
+      {{item.value}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,467 @@
+/* jewel.wxss - 完成定制页面样式 */
+@import "../../styles/font-awesome.wxss";
+
+.jewel-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: white;
+  overflow: hidden;
+}
+
+/* 主内容区 */
+.content {
+  position: absolute;
+  left: 0;
+  top: 142px;
+  width: 100%;
+  height: calc(100vh - 142px);
+  z-index: 5;
+  padding-bottom: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10rpx;
+  padding-bottom: 10rpx;
+}
+
+/* 戒指展示区 */
+.ring-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  width: 100%;
+}
+
+.ring-container-circle {
+  width: 570rpx;
+  height: 570rpx;
+  position: relative;
+  background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0) 100%);
+  overflow: hidden;
+  border-radius: 17rpx;
+  padding: 12rpx;
+}
+
+.ring-image {
+  width: 634rpx;
+  height: 634rpx;
+  left: -43rpx;
+  top: 0rpx;
+  position: absolute;
+  object-fit: contain;
+}
+
+/* 快捷操作栏 */
+.quick-actions {
+  align-self: stretch;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16rpx;
+  display: inline-flex;
+}
+
+.action-btn {
+  width: 80rpx;
+  height: 80rpx;
+  padding: 16rpx;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.60) 100%);
+  border-radius: 24rpx;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8rpx;
+  display: inline-flex;
+}
+
+.reset-icon {
+  width: 42rpx;
+  height: 42rpx;
+  background: black;
+  border: 1rpx white solid;
+}
+
+.view-icon, .favorite-icon, .view-3d-icon {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+/* 底部详情抽屉 */
+.details-drawer {
+  width: 750rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-top: 24rpx;
+  padding-bottom: 24rpx;
+  left: 0rpx;
+  top: 994rpx;
+  position: absolute;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.80) 100%);
+  box-shadow: 0rpx 16rpx 24rpx rgba(201.47, 201.47, 201.47, 0.10);
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  outline: 2rpx white solid;
+  outline-offset: -2rpx;
+  backdrop-filter: blur(20rpx);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 32rpx;
+  display: inline-flex;
+}
+
+.drawer-header {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20rpx;
+  display: flex;
+}
+
+.handle-bar {
+  width: 80rpx;
+  height: 8rpx;
+  background: rgba(0, 0, 0, 0.20);
+  border-radius: 20rpx;
+}
+
+/* 通用区块样式 */
+.section-title {
+  color: rgba(255, 157.71, 92.84, 0.20);
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  word-wrap: break-word;
+}
+
+/* 戒指尺寸选择 */
+.size-section {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16rpx;
+  display: flex;
+}
+
+.size-options {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16rpx;
+  display: inline-flex;
+}
+
+.size-tag {
+  width: 80rpx;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.20) 0%, rgba(193.96, 188.97, 204.73, 0.20) 100%);
+  border-radius: 999rpx;
+  justify-content: center;
+  align-items: center;
+  gap: 8rpx;
+  display: flex;
+}
+
+.size-tag.selected {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 100%);
+  color: white;
+}
+
+.size-tag text {
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'SF Pro', sans-serif;
+  font-weight: 400;
+  letter-spacing: 8rpx;
+}
+
+.size-tag.selected text {
+  color: white;
+}
+
+/* 产品明细 */
+.details-section {
+  align-self: stretch;
+  border-radius: 16rpx;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16rpx;
+  display: flex;
+}
+
+.product-list {
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8rpx;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.product-item {
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 48rpx;
+  display: inline-flex;
+}
+
+.product-icon {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-icon.ring::after {
+  content: '';
+  width: 21rpx;
+  height: 28rpx;
+  left: 7.5rpx;
+  top: 4rpx;
+  position: absolute;
+  background: linear-gradient(0deg, rgba(255, 157.71, 92.84, 0.20) 0%, rgba(195.21, 0, 35.79, 0.20) 100%), black;
+}
+
+.product-icon.ring::before {
+  content: '';
+  width: 16.3rpx;
+  height: 16.3rpx;
+  left: 9.8rpx;
+  top: 13.3rpx;
+  position: absolute;
+  border-radius: 9999rpx;
+  outline: 2rpx rgba(255, 157.71, 92.84, 0.20) solid;
+}
+
+.product-icon.diamond::after {
+  content: '';
+  width: 24rpx;
+  height: 22rpx;
+  left: 6rpx;
+  right: 6rpx;
+  top: 8rpx;
+  position: absolute;
+  background: linear-gradient(0deg, rgba(255, 157.71, 92.84, 0.20) 0%, rgba(195.21, 0, 35.79, 0.20) 100%), black;
+  outline: 0.6rpx rgba(255, 157.71, 92.84, 0.20) solid;
+  outline-offset: -0.3rpx;
+}
+
+.product-info {
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.product-name {
+  color: rgba(255, 157.71, 92.84, 0.20);
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 400;
+  letter-spacing: 8rpx;
+  word-wrap: break-word;
+}
+
+.product-sku {
+  color: rgba(255, 157.71, 92.84, 0.20);
+  font-size: 20rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  word-wrap: break-word;
+}
+
+.product-price {
+  color: rgba(255, 157.71, 92.84, 0.20);
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  word-wrap: break-word;
+}
+
+/* 宝石信息 */
+.gem-section {
+  align-self: stretch;
+  border-radius: 16rpx;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16rpx;
+  display: flex;
+}
+
+.gem-table {
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.gem-column {
+  width: 120rpx;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.gem-column:nth-child(2) {
+  flex: 1 1 0;
+  overflow: hidden;
+  border-right: 2rpx white solid;
+}
+
+.gem-column:nth-child(3) {
+  width: 120rpx;
+}
+
+.gem-column:nth-child(4) {
+  flex: 1 1 0;
+}
+
+.gem-row {
+  align-self: stretch;
+  padding-left: 16rpx;
+  padding-right: 16rpx;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20rpx;
+  display: inline-flex;
+}
+
+.gem-row.header {
+  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.10) 0%, rgba(193.96, 188.97, 204.73, 0.10) 100%), white;
+}
+
+.gem-cell {
+  color: #333333;
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 300;
+  letter-spacing: 8rpx;
+  word-wrap: break-word;
+}
+
+.gem-row.header .gem-cell {
+  font-weight: 500;
+}
+
+.gem-cell.underline {
+  text-decoration: underline;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  width: 750rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-top: 24rpx;
+  padding-bottom: 24rpx;
+  left: 0rpx;
+  top: 1448rpx;
+  position: absolute;
+  background: linear-gradient(0deg, white 0%, rgba(255, 255, 255, 0) 100%);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+}
+
+.action-group {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20rpx;
+  display: inline-flex;
+}
+
+.action-btn-round {
+  width: 108rpx;
+  height: 108rpx;
+  padding: 64rpx;
+  background: linear-gradient(0deg, black 0%, black 100%), #DAD8DD, rgba(193.96, 188.97, 204.73, 0.20);
+  overflow: hidden;
+  border-radius: 999rpx;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.share-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.share-icon::after {
+  content: '';
+  width: 32rpx;
+  height: 28rpx;
+  left: 6rpx;
+  top: 11rpx;
+  position: absolute;
+  outline: 4rpx white solid;
+  outline-offset: -2rpx;
+}
+
+.share-icon::before {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  left: 15rpx;
+  top: 4rpx;
+  position: absolute;
+  border-radius: 9999rpx;
+  outline: 4rpx white solid;
+  outline-offset: -2rpx;
+}
+
+.action-btn-large {
+  height: 108rpx;
+  padding-left: 64rpx;
+  padding-right: 64rpx;
+  background: linear-gradient(0deg, black 0%, black 100%), #DAD8DD, rgba(193.96, 188.97, 204.73, 0.20);
+  overflow: hidden;
+  border-radius: 999rpx;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.action-btn-large text {
+  color: white;
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+}
+
+.bottom-indicator {
+  width: 750rpx;
+  height: 68rpx;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.indicator-bar {
+  width: 268rpx;
+  height: 10rpx;
+  background: black;
+  border-radius: 200rpx;
+}

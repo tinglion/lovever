@@ -5,19 +5,13 @@
   <!-- 自定义导航栏 -->
   <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator 
-    current-step="{{currentStep}}"
-    total-steps="{{3}}"
-    step-text="{{stepText}}"
-    show-back-arrow="{{true}}"
-    bind:back="goBack"
-  ></steps-indicator>
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
   <!-- 主内容区 -->
   <view class="content">
     <!-- 环展示区 -->
     <view class="ring-display">
       <view class="ring-container-circle">
-        <image class="ring-image" src="{{selectedRingImage}}" mode="aspectFit"></image>
+        <image class="ring-image" src="{{jewelInfo.image}}" mode="aspectFit"></image>
       </view>
     </view>
     <!-- 抽拉式选项面板 -->
@@ -52,14 +46,14 @@
             </view>
             <view class="engraving-options" wx:if="{{item.type === 'input'}}">
               <view class="engraving-input-container">
-                <input class="engraving-input" type="text" placeholder="输入" value="{{engravingText}}" bindinput="onEngravingInput" maxlength="20" />
+                <input class="engraving-input" type="text" placeholder="输入" value="{{jewelInfo.designInfo.engraving}}" bindinput="onEngravingInput" maxlength="20" />
               </view>
             </view>
             <view class="description-container" wx:if="{{item.type === 'description'}}">
               <view class="description-header">
-                <view class="sku-code">SKU {{skuCode}}</view>
+                <view class="sku-code">SKU {{jewelInfo.sku}}</view>
               </view>
-              <textarea class="description-input" value="{{ringDescription}}" placeholder="请输入戒指描述..." bindinput="onDescriptionInput" maxlength="200" auto-height></textarea>
+              <textarea class="description-input" value="{{jewelInfo.designInfo.description}}" placeholder="请输入戒指描述..." bindinput="onDescriptionInput" maxlength="200" auto-height></textarea>
             </view>
           </view>
         </view>
@@ -72,7 +66,7 @@
       <view class="action-btn-round {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
         <view class="heart-icon fa fa-heart"></view>
       </view>
-      <view class="action-btn-large" bindtap="toggleDrawer">
+      <view class="action-btn-large" bindtap="completeDesign">
         <text>调整款式</text>
       </view>
     </view>

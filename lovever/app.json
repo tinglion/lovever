@@ -1,8 +1,11 @@
 {
+  "libVersion": "3.5.2",
   "pages": [
     "pages/index/index",
+    "pages/jewel/jewel",
     "pages/ring/ring",
     "pages/chat/chat",
+    "pages/chooseStone/chooseStone",
     "pages/stone/stone"
   ],
   "window": {

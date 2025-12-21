@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "header-nav": "../../components/header-nav/header-nav",
+    "bg-decoration": "../../components/bg-decoration/bg-decoration",
+    "steps-indicator": "../../components/steps-indicator/steps-indicator"
+  },
+  "navigationBarTitleText": "选择宝石",
+  "navigationStyle": "custom"
+}

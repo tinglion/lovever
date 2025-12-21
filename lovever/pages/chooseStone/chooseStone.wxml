@@ -1,0 +1,52 @@
+<!-- chooseStone.wxml - 选择宝石页面 -->
+<view class="choose-stone-container">
+  <!-- 背景装饰 -->
+  <bg-decoration></bg-decoration>
+  <!-- 自定义导航栏 -->
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <!-- 步骤指示器 -->
+  <steps-indicator current-step="2" total-steps="3" step-text="选择宝石" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
+  <!-- 主内容区 -->
+  <view class="content">
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-text">加载中...</view>
+    </view>
+    <!-- 错误状态 -->
+    <view wx:elif="{{error}}" class="error-container">
+      <view class="error-text">加载失败</view>
+      <button class="retry-btn" bindtap="retryLoad">重试</button>
+    </view>
+    <!-- 底部石头选择抽屉 -->
+    <view wx:else class="stone-drawer" style="transform: translateY({{drawerTranslateY}}px); transition: {{isDragging ? 'none' : 'transform 0.3s ease'}};">
+      <view class="drawer-header" bindtouchstart="onDrawerTouchStart" bindtouchmove="onDrawerTouchMove" bindtouchend="onDrawerTouchEnd">
+        <view class="handle-bar"></view>
+      </view>
+      <!-- 显示全局数据信息（调试用） -->
+      <view wx:if="{{jewelInfo}}" style="padding: 16rpx; background: rgba(0,0,0,0.05); border-radius: 8rpx; margin-bottom: 16rpx; font-size: 20rpx; color: #666;">
+        <text>当前设计: {{jewelInfo.designInfo.stoneShape || '未选择'}}</text>
+      </view>
+      <!-- 石头瀑布流 -->
+      <view class="scroll-container">
+        <scroll-view class="stone-grid" scroll-y="true" enhanced="true" show-scrollbar="false" bindtouchstart="onListTouchStart" bindtouchmove="onListTouchMove">
+          <view wx:for="{{stoneColumns}}" wx:key="columnIndex" wx:for-index="columnIndex" wx:for-item="columnStones" class="stone-column">
+            <view wx:for="{{columnStones}}" wx:key="id" class="stone-card" bindtap="onStoneTap" data-stone="{{item}}">
+              <view class="stone-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
+                <image src="{{item.image}}" mode="aspectFill" bindload="onImageLoad" data-id="{{item.id}}" />
+                <view class="ai-tag">
+                  <view class="heart-icon-small fa-heart" style="color: #888"></view>
+                </view>
+              </view>
+              <view class="stone-info">
+                <view class="stone-title">{{item.title}}</view>
+                <view class="stone-price-container">
+                  <view class="stone-price">${{item.price}}</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

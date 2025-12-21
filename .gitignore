@@ -42,3 +42,6 @@ temp/
 # 临时文件
 *.tmp
 *.temp
+
+# custom
+package-lock.json

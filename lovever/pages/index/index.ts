@@ -1,5 +1,8 @@
+/// <reference path="../../../typings/index.d.ts" />
+
 // index.ts
-import { AnyProduct, loadProductsAsync } from "../../mock/products";
+import { loadProductsAsync } from "../../mock/products";
+import { globalData } from "../../utils/globalData";
 
 Page({
   data: {
@@ -187,6 +190,17 @@ Page({
     const productId = e.currentTarget.dataset.id;
     const productType = e.currentTarget.dataset.type;
     const boxType = e.currentTarget.dataset.boxType;
+
+    // 查找完整产品信息
+    const allProducts = this.data.productsList.flat();
+    const product = allProducts.find((p: AnyProduct) => p.id === productId);
+
+    if (product) {
+      // 使用简化版方法，直接设置珠宝信息
+      globalData.setJewelByProduct(product);
+
+      console.log("产品信息已保存到全局jewel:", product);
+    }
 
     let url = `/pages/ring/ring?productId=${productId}&productType=${productType}`;
     if (productType === "stone") {

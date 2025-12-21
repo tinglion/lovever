@@ -1,5 +1,6 @@
 // ring.ts
-import { AnyProduct, getMockProduct } from "../../mock/products";
+import { getMockProduct } from "../../mock/products";
+import type { AnyProduct } from "../../../typings/domain";
 import { getRingOptions, RingOptionsSection } from "../../utils/api";
 
 interface Message {
@@ -36,9 +37,9 @@ Page({
     }>,
 
     // 保留原有数据以免破坏现有功能
-    selectedRingImage: "/assets/images/stone_001.png",
+    image: "/assets/images/stone_001.png",
     engravingText: "",
-    skuCode: "S08W14H01W14B",
+    sku: "S08W14H01W14B",
     ringDescription:
       "这款镶嵌密镶钻石的经典教堂式订婚戒指是表达爱意的完美之选。戒指饰有精致优雅的四爪镶嵌，尽显高贵气质。",
 
@@ -115,14 +116,14 @@ Page({
     const welcomeMessage: Message = {
       id: "ai-welcome",
       type: "ai",
-      content: product?.content,
+      content: product.content,
       timestamp: Date.now(),
     };
 
     this.setData({
       messages: [welcomeMessage],
       toView: "msg-0",
-      inputText: product?.content,
+      inputText: product.content,
     });
   },
 
@@ -213,7 +214,7 @@ Page({
 
     // 显示收藏状态提示
     const toggledRing = updatedRings.find(ring => ring.id === ringId);
-    if (toggledRing?.isFavorite) {
+    if (toggledRing && toggledRing.isFavorite) {
       wx.showToast({
         title: "已收藏",
         icon: "success",

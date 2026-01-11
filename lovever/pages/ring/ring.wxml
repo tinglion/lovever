@@ -1,13 +1,13 @@
 <!-- ring.wxml -->
-<view class="ring-container">
+<view class="page">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
-  <view class="content">
+  <view class="main-content">
     <!-- 环展示区 -->
     <view class="ring-display">
       <view class="ring-container-circle">
@@ -15,13 +15,16 @@
       </view>
     </view>
     <!-- 抽拉式选项面板 -->
-    <view class="drawer-mask" wx:if="{{isDrawerVisible}}" bindtap="toggleDrawer"></view>
-    <view class="options-drawer {{isDrawerVisible ? 'visible' : ''}}" style="{{drawerStyle}}" catchtap="noop">
-      <view class="drawer-header" catchtouchmove="handleDrawerMove" bindtouchend="handleDrawerEnd">
-        <view class="handle-bar {{isDrawerExpanded ? 'expanded' : ''}}"></view>
-      </view>
-      <scroll-view class="drawer-content" scroll-y="true" enhanced="true" show-scrollbar="{{true}}" bounces="{{true}}">
-        <view class="options-container">
+    <options-drawer 
+      visible="{{isDrawerVisible}}" 
+      show-scrollbar="{{true}}"
+      initial-top="{{50}}"
+      bind:toggle="onDrawerToggle"
+      bind:expand="onDrawerExpand"
+      bind:move="onDrawerMove"
+      bind:end="onDrawerEnd">
+      <!-- 默认 slot 内容 -->      
+      <view class="options-container">
           <view wx:for="{{optionsSections}}" wx:key="id" class="option-section">
             <view class="option-title">{{item.title}}</view>
             <view class="option-list shape-list" wx:if="{{item.type === 'icon' && item.id === 'stoneShape'}}">
@@ -57,20 +60,16 @@
             </view>
           </view>
         </view>
-      </scroll-view>
-    </view>
+    </options-drawer>
   </view>
+  
   <!-- 底部操作栏 -->
-  <view class="bottom-actions">
-    <view class="action-group">
-      <view class="action-btn-round {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
-        <view class="heart-icon fa fa-heart"></view>
-      </view>
-      <view class="action-btn-large" bindtap="completeDesign">
-        <text>调整款式</text>
-      </view>
-    </view>
-    <!-- 底部安全区域指示器 -->
-    <view class="bottom-indicator"></view>
-  </view>
+  <bottom-actions 
+    showRoundButton="{{true}}" 
+    roundButtonIcon="heart-icon fa fa-heart"
+    roundButtonClass="{{isFavorite ? 'active' : ''}}"
+    mainButtonText="调整款式"
+    bind:roundButtonClick="toggleFavorite"
+    bind:mainButtonClick="completeDesign">
+  </bottom-actions>
 </view>

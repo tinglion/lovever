@@ -1,4 +1,6 @@
 // header-nav.ts
+import { navigateToHome, navigateToMine } from "../../utils/navigation";
+
 Component({
   properties: {
     // 安全区域顶部距离（可选，组件会自动获取）
@@ -26,8 +28,8 @@ Component({
       type: Boolean,
       value: true,
     },
-    // 是否显示搜索按钮
-    showSearch: {
+    // 是否显示用户按钮
+    showUser: {
       type: Boolean,
       value: true,
     },
@@ -68,6 +70,10 @@ Component({
     capsuleTop: 0,
   },
   methods: {
+    onBrandTap() {
+      console.log("品牌名称点击 - 跳转首页");
+      navigateToHome();
+    },
     onShareTap() {
       this.triggerEvent("share");
     },
@@ -76,6 +82,10 @@ Component({
     },
     onSearchTap() {
       this.triggerEvent("search");
+    },
+    onUserTap() {
+      console.log("用户图标点击 - 跳转个人中心");
+      navigateToMine();
     },
     getSystemInfo() {
       try {
@@ -99,7 +109,8 @@ Component({
         // 如果是小程序环境，获取胶囊按钮信息
         if (this.data.enableMiniProgramAdapt && typeof wx.getMenuButtonBoundingClientRect === "function") {
           const capsuleInfo = wx.getMenuButtonBoundingClientRect();
-          // console.log("胶囊按钮信息:", capsuleInfo);
+          console.log("胶囊按钮信息:", capsuleInfo);
+
           const capsuleTop = Math.round(capsuleInfo.top * 2); // px转rpx
           this.setData({
             capsuleInfo: capsuleInfo,
@@ -117,14 +128,15 @@ Component({
               capsuleHeight: capsuleHeightRpx,
             });
 
-            // 头部现在直接使用胶囊按钮的top和height，无需额外计算
-            const headerTop = this.data.capsuleTop;
-            const headerHeight = capsuleHeightRpx;
+            // 计算实际的 header 底部位置
+            const headerBottom = capsuleInfo.top + capsuleInfo.height;
 
             // 通知页面头部尺寸已更新
             this.triggerEvent("headerReady", {
-              headerHeight: headerHeight,
-              headerTop: headerTop
+              headerHeight: capsuleInfo.height,
+              headerTop: capsuleInfo.top,
+              headerBottom: headerBottom, // header 底部位置,主内容区应该从这里开始
+              statusBarHeight: statusBarHeight,
             });
 
             // 计算右侧按钮区域的可用宽度
@@ -136,8 +148,6 @@ Component({
 
             console.log("胶囊按钮信息:", {
               position: capsuleInfo,
-              headerTop: headerTop,
-              headerHeight: headerHeight,
               availableWidth,
             });
           }
@@ -148,6 +158,14 @@ Component({
         this.setData({
           statusBarHeight: 100,
           safeAreaInsetTop: 0,
+        });
+
+        // 降级处理:发送默认高度
+        this.triggerEvent("headerReady", {
+          headerHeight: 32,
+          headerTop: 0,
+          headerBottom: 44, // 默认 header 底部位置
+          statusBarHeight: 20,
         });
       }
     },

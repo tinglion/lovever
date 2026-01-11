@@ -1,5 +1,24 @@
 // 产品数据Mock接口
-import { ProductType, BoxType } from "../utils/enum";
+import {
+  ProductType,
+  BoxType,
+  StoneShape,
+  StoneColor,
+  StoneClarity,
+  StoneCut,
+  StonePolish,
+  StoneSymmetry,
+  StoneFluorescence,
+  MetalType,
+  CrownStyle,
+  RingStyle,
+  getStoneShapeName,
+  getMetalTypeName,
+  getCrownStyleName,
+  getRingStyleName,
+} from "../utils/enum";
+
+const host = "https://sting-test.oss-cn-beijing.aliyuncs.com";
 
 // 生成1000~100000之间的随机数
 function generateRandomPrice(): number {
@@ -10,12 +29,12 @@ function generateRandomPrice(): number {
 
 // 基础设计信息
 const defaultDesignInfo: DesignInfo = {
-  stoneShape: "椭圆形",
+  stoneShape: getStoneShapeName(StoneShape.OVAL),
   stoneWeight: "1.0",
   crownStyle: "四爪镶嵌",
-  crownMaterial: "18K白金",
+  crownMaterial: getMetalTypeName(MetalType.GOLD_18K_WHITE),
   ringStyle: "经典",
-  ringMaterial: "18K白金",
+  ringMaterial: getMetalTypeName(MetalType.GOLD_18K_WHITE),
   selectedSize: "14",
   description: "经典四爪镶嵌",
 };
@@ -24,14 +43,14 @@ const defaultDesignInfo: DesignInfo = {
 const defaultStoneInfo: StoneInfo = {
   certificate: "IGI",
   certificateUrl: "#",
-  shape: "圆形",
+  shape: getStoneShapeName(StoneShape.ROUND),
   carat: "1.0",
-  color: "H",
-  clarity: "VS2",
-  cut: "Very Good",
-  polish: "Excellent",
-  symmetry: "Excellent",
-  fluorescence: "无",
+  color: StoneColor.H,
+  clarity: StoneClarity.VS2,
+  cut: StoneCut.VERY_GOOD,
+  polish: StonePolish.EXCELLENT,
+  symmetry: StoneSymmetry.EXCELLENT,
+  fluorescence: StoneFluorescence.NONE,
   table: "57.0",
   pavilion: "43.0",
   depth: "62.5",
@@ -47,7 +66,7 @@ const productsAll: AnyProduct[] = [
     id: 1,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 3.png",
+    image: host + "/aid/lovever/assets/images/image 3.png",
     hasHeartIcon: true,
     sku: "S08W14H01W14B",
     price: 28800,
@@ -61,7 +80,7 @@ const productsAll: AnyProduct[] = [
     id: 2,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 9.png",
+    image: host + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H02W14B",
     price: 25800,
@@ -69,13 +88,13 @@ const productsAll: AnyProduct[] = [
     currency: "CNY",
     tags: ["简约", "四爪"],
     designInfo: { ...defaultDesignInfo, ringStyle: "经典四爪" },
-    stoneInfo: { ...defaultStoneInfo, carat: "1.0", shape: "公主方形" },
+    stoneInfo: { ...defaultStoneInfo, carat: "1.0", shape: getStoneShapeName(StoneShape.PRINCESS) },
   },
   {
     id: 3,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 8.png",
+    image: host + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H03W14B",
     price: 35800,
@@ -103,7 +122,7 @@ const productsAll: AnyProduct[] = [
     id: 5,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 9.png",
+    image: host + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H05W14B",
     price: 22800,
@@ -117,7 +136,7 @@ const productsAll: AnyProduct[] = [
     id: 6,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 8.png",
+    image: host + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H06W14B",
     price: 30800,
@@ -125,7 +144,7 @@ const productsAll: AnyProduct[] = [
     currency: "CNY",
     tags: ["现代", "简约"],
     designInfo: { ...defaultDesignInfo, ringStyle: "现代简约" },
-    stoneInfo: { ...defaultStoneInfo, carat: "1.3", shape: "椭圆形" },
+    stoneInfo: { ...defaultStoneInfo, carat: "1.3", shape: getStoneShapeName(StoneShape.OVAL) },
   },
   {
     id: 7,
@@ -146,7 +165,7 @@ const productsAll: AnyProduct[] = [
     id: 8,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 9.png",
+    image: host + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H08W14B",
     price: 48800,
@@ -160,7 +179,7 @@ const productsAll: AnyProduct[] = [
     id: 9,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 8.png",
+    image: host + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H09W14B",
     price: 32800,
@@ -174,7 +193,7 @@ const productsAll: AnyProduct[] = [
     id: 10,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/image 9.png",
+    image: host + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H10W14B",
     price: 42800,
@@ -182,15 +201,34 @@ const productsAll: AnyProduct[] = [
     currency: "CNY",
     tags: ["皇家", "复古"],
     designInfo: { ...defaultDesignInfo, ringStyle: "复古皇家" },
-    stoneInfo: { ...defaultStoneInfo, carat: "1.8", shape: "枕形" },
+    stoneInfo: { ...defaultStoneInfo, carat: "1.8", shape: getStoneShapeName(StoneShape.CUSHION) },
   },
 ];
 for (let i = 0; i < 10; i++) {
   const carat = (1.0 + i * 0.1).toFixed(2);
-  const shapes = ["圆形", "公主方形", "椭圆形", "梨形", "枕形", "雷地恩形", "马眼形", "心形", "阿斯切形", "祖母绿形"];
-  const colors = ["D", "E", "F", "G", "H", "I", "J"];
-  const clarities = ["IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2"];
-  const cuts = ["Excellent", "Very Good", "Good", "Fair", "Poor"];
+  const shapes = [
+    getStoneShapeName(StoneShape.ROUND),
+    getStoneShapeName(StoneShape.PRINCESS),
+    getStoneShapeName(StoneShape.OVAL),
+    getStoneShapeName(StoneShape.PEAR),
+    getStoneShapeName(StoneShape.CUSHION),
+    getStoneShapeName(StoneShape.RADIANT),
+    getStoneShapeName(StoneShape.MARQUISE),
+    getStoneShapeName(StoneShape.HEART),
+    getStoneShapeName(StoneShape.ASSCHER),
+    getStoneShapeName(StoneShape.EMERALD),
+  ];
+  const colors = [StoneColor.D, StoneColor.E, StoneColor.F, StoneColor.G, StoneColor.H, StoneColor.I, StoneColor.J];
+  const clarities = [
+    StoneClarity.IF,
+    StoneClarity.VVS1,
+    StoneClarity.VVS2,
+    StoneClarity.VS1,
+    StoneClarity.VS2,
+    StoneClarity.SI1,
+    StoneClarity.SI2,
+  ];
+  const cuts = [StoneCut.EXCELLENT, StoneCut.VERY_GOOD, StoneCut.GOOD, StoneCut.FAIR, StoneCut.POOR];
 
   const stoneInfo: StoneInfo = {
     certificate: "IGI",
@@ -217,37 +255,17 @@ for (let i = 0; i < 10; i++) {
     id: i + 100,
     type: ProductType.STONE,
     boxType: BoxType.IMAGE,
-    image: "../../assets/images/stone_001.png",
+    image: host + "/aid/lovever/assets/images/stone_001.png",
     title: `GL ${carat} 克拉 ${stoneInfo.color}-${stoneInfo.clarity} ${stoneInfo.cut}切工${stoneInfo.shape}钻石`,
     price: generateRandomPrice(),
     originalPrice: Math.floor(generateRandomPrice() * 1.2),
     currency: "CNY",
     sku: "STONE" + String(1000 + i),
     tags: ["真品", "稀有", "天然", "IGI证书"],
-    color: stoneInfo.color + " Color",
-    clarity: stoneInfo.clarity + " Clarity",
-    cut: stoneInfo.cut + " Cut",
+    name: `${stoneInfo.shape}钻石 ${stoneInfo.carat}克拉`,
     description: `这颗${carat}克拉的${stoneInfo.shape}钻石，颜色为${stoneInfo.color}色，净度为${stoneInfo.clarity}，${stoneInfo.cut}切工，比例极佳，并附有IGI钻石鉴定证书。`,
-    // 添加新的数据结构
-    designInfo: defaultDesignInfo, // 石头产品也可以有默认设计信息
-    stoneInfo: stoneInfo,
-    details: [
-      { name: "证书", value: "查看证书", highlighted: true, clickable: true },
-      { name: "形状", value: stoneInfo.shape, highlighted: false },
-      { name: "克拉", value: stoneInfo.carat, highlighted: true },
-      { name: "颜色", value: stoneInfo.color, highlighted: false },
-      { name: "净度", value: stoneInfo.clarity, highlighted: true },
-      { name: "切工", value: stoneInfo.cut, highlighted: false },
-      { name: "抛光", value: stoneInfo.polish, highlighted: true },
-      { name: "对称", value: stoneInfo.symmetry, highlighted: false },
-      { name: "荧光", value: stoneInfo.fluorescence, highlighted: true },
-      { name: "台面", value: stoneInfo.table, highlighted: false },
-      { name: "底小面", value: stoneInfo.pavilion, highlighted: true },
-      { name: "深度", value: stoneInfo.depth, highlighted: false },
-      { name: "腰棱", value: stoneInfo.girdle, highlighted: true },
-      { name: "长/宽", value: stoneInfo.dimensions, highlighted: false },
-      { name: "长/宽比", value: stoneInfo.ratio, highlighted: true },
-    ],
+    designInfo: undefined, // 石头产品不需要设计信息
+    stoneInfo: stoneInfo, // 石头信息统一放在 stoneInfo 中
   };
   productsAll.push(item);
 }
@@ -270,7 +288,7 @@ export function getMockProduct(id: number) {
 
 export function getStoneProduct(id: number): StoneProduct | undefined {
   const product = productsAll.find((item) => item.id == id);
-  return product && product.type === "stone" ? (product as StoneProduct) : undefined;
+  return product && product.type === ProductType.STONE ? (product as StoneProduct) : undefined;
 }
 
 // 模拟异步加载产品数据
@@ -283,3 +301,29 @@ export function loadProductsAsync(type: string | string[]): Promise<AnyProduct[]
     }, 100);
   });
 }
+
+// 默认配置生成器
+export const createDefaultRingDesignInfo = () => ({
+  stoneShape: getStoneShapeName(StoneShape.ROUND),
+  stoneWeight: "1-1.5ct",
+  crownStyle: getCrownStyleName(CrownStyle.FOUR_PRONG),
+  crownMaterial: getMetalTypeName(MetalType.GOLD_14K_WHITE),
+  ringStyle: getRingStyleName(RingStyle.SINGLE_DIAMOND),
+  ringMaterial: getMetalTypeName(MetalType.GOLD_14K_WHITE),
+  engraving: "love forever",
+  description: "这款镶嵌密镶钻石的经典教堂式订婚戒指是表达爱意的完美之选。戒指饰有精致优雅的四爪镶嵌，尽显高贵气质。",
+});
+
+// 默认选项值映射
+export const getDefaultOptionValues = () => ({
+  stoneShape: "circle",
+  stoneWeight: "1to15",
+  stoneColor: StoneColor.H,
+  stoneClarity: StoneClarity.VS2,
+  stoneCut: StoneCut.VERY_GOOD,
+  stoneFluorescence: StoneFluorescence.NONE,
+  crownStyle: "four-prong",
+  crownMaterial: "14k-white",
+  ringStyle: "single-diamond",
+  ringMaterial: "ring-14k-white",
+});

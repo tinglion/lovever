@@ -1,5 +1,6 @@
 /**index.wxss**/
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/common-layout.wxss";
 page {
   width: 100%;
   height: 100vh;
@@ -26,10 +27,7 @@ page {
 
 /* 主内容区 */
 .main-content {
-  position: absolute;
-  left: 0;
-  right: 0;
-  padding: 0rpx 24rpx;
+  padding: 0rpx 24rpx 0rpx 24rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -75,7 +73,7 @@ page {
 }
 
 .entry-title {
-  color: rgba(255, 157.71, 92.84, 0.9);
+  color: #000000;
   font-size: 18rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 700;
@@ -142,14 +140,47 @@ page {
 .category-tabs {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  margin-top: 24rpx;
+  height: 72rpx;
+  padding: 0 32rpx;
+}
+
+.tab-indicator {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+}
+
+.tab-indicator-track {
+  flex: 1 1 0;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 3rpx rgba(193.96, 188.97, 204.73, 0.50) solid;
+}
+
+.tab-indicator-item {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0 8rpx ;
+  color: black;
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 400;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.tab-indicator-item.active {
+  border-bottom: 3rpx black solid;
+  margin-bottom: -3rpx;
 }
 
 .category-tabs-left {
   display: flex;
-  gap: 16rpx;
+  align-items: center;
 }
 
 .category-tab {
@@ -161,6 +192,7 @@ page {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-right: 12rpx;
 }
 
 .category-tab.active {
@@ -192,22 +224,32 @@ page {
   justify-content: center;
 }
 
-.product-grid {
-  padding: 24rpx 0;
+.sub-category-tabs {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16rpx 0;
+}
+
+.product-grid {    
+  width: 100%;
   background: rgba(255, 255, 255, 0);
   backdrop-filter: blur(6rpx);
   display: flex;
   gap: 24rpx;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  margin-bottom: 24rpx;
 }
 
 .product-column {
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
-  width: calc(50% - 24rpx - 24rpx -24rpx );
+  /* gap: 24rpx; */
+  width: calc(50% - 24rpx - 24rpx );
   flex: 1;
+  margin-bottom: 60rpx;
 }
 
 .product-card {
@@ -221,11 +263,11 @@ page {
   align-items: center;
   gap: 8rpx;
   display: inline-flex;
+  margin-bottom: 24rpx;
 }
 
 .product-image {
   align-self: stretch;
-  height: 300rpx;
   position: relative;
   overflow: hidden;
   border-radius: 0;
@@ -247,6 +289,8 @@ page {
   align-items: flex-start;
   gap: 8rpx;
   display: flex;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
 }
 
 .product-title {
@@ -283,11 +327,11 @@ page {
 }
 
 .product-grid.stone-mode .product-title {
-  color: rgba(255, 157.71, 92.84, 0.8);
+  color: #000000;
 }
 
 .product-grid.stone-mode .product-price {
-  color: rgba(255, 157.71, 92.84, 0.9);
+  color: #000000;
 }
 
 .ai-tag {

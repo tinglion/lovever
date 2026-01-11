@@ -1,24 +1,28 @@
-/* ring.wxss */
+/* chat.wxss */
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/common-layout.wxss";
 
-.ring-container {
-  width: 100vw;
+page {
+  width: 100%;
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
   height: 100vh;
   position: relative;
   background: white;
-  overflow: hidden;
 }
 
-
-
 /* 主内容区 */
-.content {
-  position: absolute;
-  left: 0;
-  top: 142px;
-  width: 100%;
-  height: calc(100vh - 142px);
-  z-index: 5;
+.main-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* 聊天容器 */

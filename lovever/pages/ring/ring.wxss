@@ -1,25 +1,29 @@
 /* ring.wxss */
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/common-layout.wxss";
 
-.ring-container {
-  width: 100vw;
+page {
+  width: 100%;
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
   height: 100vh;
   position: relative;
   background: white;
-  overflow: hidden;
 }
 
-
-
 /* 主内容区 */
-.content {
-  position: absolute;
-  left: 0;
-  top: 142px;
-  width: 100%;
-  height: calc(100vh - 142px);
-  z-index: 5;
+.main-content {
   padding-bottom: 120rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* 环展示区 */
@@ -52,125 +56,7 @@
   object-fit: contain; /* 确保图片完整显示且比例正确 */
 }
 
-/* 抽屉遮罩层 */
-.drawer-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 30;
-  transition: opacity 0.3s ease;
-}
 
-/* 抽拉式选项面板 */
-.options-drawer {
-  position: fixed;
-  left: 0;
-  top: 100vh; /* 默认在屏幕外 */
-  width: 100vw;
-  height: 100vh; /* 默认高度，会通过JS动态调整 */
-  background: linear-gradient(0deg, white 0%, rgba(255, 255, 255, 0.95) 100%);
-  border-top-left-radius: 32rpx;
-  border-top-right-radius: 32rpx;
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
-  z-index: 35;
-  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.options-drawer.visible {
-  top: 50vh; /* 默认显示到50%位置（屏幕底部50%可见） */
-}
-
-
-
-.drawer-header {
-  width: 100%;
-  padding: 20rpx 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8rpx;
-  touch-action: none;
-  cursor: pointer;
-}
-
-.handle-bar {
-  width: 60rpx;
-  height: 6rpx;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 10rpx;
-  transition: all 0.3s ease;
-}
-
-.handle-bar.expanded {
-  width: 80rpx;
-  background: rgba(255, 68, 88, 0.6);
-}
-
-.expand-text {
-  font-size: 20rpx;
-  color: rgba(0, 0, 0, 0.5);
-  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
-  font-weight: 400;
-  transition: all 0.3s ease;
-}
-
-.handle-bar:active + .expand-text {
-  color: rgba(255, 68, 88, 0.8);
-}
-
-/* 小程序滚动条样式 */
-.drawer-content {
-  flex: 1;
-  padding: 0 16rpx 20rpx;
-  width: calc(100vw - 32rpx);
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  /* 强制显示滚动条 */
-  --scrollbar-width: 6rpx;
-  --scrollbar-thumb-color: rgba(0, 0, 0, 0.5);
-  --scrollbar-track-color: rgba(0, 0, 0, 0.1);
-}
-
-/* 滚动条样式 - 小程序增强模式 */
-.drawer-content {
-  /* 小程序自定义滚动条样式 */
-  --scroll-bar-color: rgba(0, 0, 0, 0.4);
-  --scroll-bar-background-color: rgba(0, 0, 0, 0.1);
-}
-
-/* 滚动条样式 - webkit浏览器（开发者工具中显示） */
-.drawer-content::-webkit-scrollbar {
-  width: 8rpx;
-  background: transparent;
-}
-
-.drawer-content::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 4rpx;
-}
-
-.drawer-content::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 4rpx;
-  border: none;
-}
-
-.drawer-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.drawer-content::-webkit-scrollbar-corner {
-  background: transparent;
-}
 
 .options-container {
   display: flex;
@@ -580,95 +466,7 @@
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
 }
 
-/* 底部操作栏 */
-.bottom-actions {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  padding: 16rpx;
-  background: linear-gradient(0deg, white 0%, rgba(255, 255, 255, 0) 100%);
-  z-index: 25;
-  /* box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.1); */
-}
-
-.action-group {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20rpx;
-  max-width: 400rpx;
-  margin: 0 auto;
-}
-
-.action-btn-round {
-  width: 54rpx;
-  height: 54rpx;
-  padding: 16rpx;
-  background: linear-gradient(0deg, black 0%, black 100%);
-  overflow: hidden;
-  border-radius: 999rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: all 0.3s ease;
-}
-
-.action-btn-round.active {
-  background: linear-gradient(0deg, #ffffff 0%, #ffffff 100%);
-}
-
-.heart-icon {
-  font-size: 48rpx;
-  color: white;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-
-.action-btn-round.active .heart-icon {
-  color: #000000;
-  animation: heartBeat 0.6s ease;
-}
-
-@keyframes heartBeat {
-  0% { transform: scale(1); }
-  25% { transform: scale(1.2); }
-  50% { transform: scale(1); }
-  75% { transform: scale(1.1); }
-  100% { transform: scale(1); }
-}
-
-.action-btn-large {
-  height: 54rpx;
-  padding: 16rpx 32rpx;
-  background: linear-gradient(0deg, black 0%, black 100%);
-  overflow: hidden;
-  border-radius: 999rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.action-btn-large text {
-  color: white;
-  font-size: 24rpx;
-  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.4rpx;
-}
-
-.bottom-indicator {
-  width: 100%;
-  height: 34rpx;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+/* 底部操作栏已移至 bottom-actions 通用组件 */
 
 .indicator-bar {
   width: 134rpx;

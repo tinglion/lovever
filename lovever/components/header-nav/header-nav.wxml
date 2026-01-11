@@ -1,12 +1,12 @@
 <!-- header-nav.wxml -->
-<view class="header" style="top: {{capsuleTop/2}}px; height: {{capsuleHeight/2}}px;">
+<view class="header" style="margin-top: {{capsuleTop/2 || 0}}px; height: {{capsuleHeight/2 || 32}}px;">
   <view class="status-bar">
     <!-- 左侧品牌名称 -->
     <view class="status-left">
-      <view class="brand-name">{{brandName}}</view>
+      <view class="brand-name" bindtap="onBrandTap">{{brandName}}</view>
     </view>
     <!-- 右侧区域，基于胶囊按钮位置精确定位 -->
-    <view wx:if="{{enableMiniProgramAdapt && capsuleInfo}}" class="status-right-container" style="padding-right: {{capsuleWidth + capsuleRightMargin}}rpx;">
+    <view wx:if="{{enableMiniProgramAdapt && capsuleInfo}}" class="status-right-container" style="padding-right: {{(capsuleWidth-24)/2}}px;">
       <!-- 右侧导航按钮，在胶囊按钮左侧的可用空间内 -->
       <view class="status-right">
         <view wx:if="{{showShare}}" class="nav-btn" bindtap="onShareTap">
@@ -15,7 +15,7 @@
         <view wx:if="{{showFavorite}}" class="nav-btn" bindtap="onFavoriteTap">
           <view class="heart-icon fa-heart-o"></view>
         </view>
-        <view wx:if="{{showSearch}}" class="nav-btn" bindtap="onSearchTap">
+        <view wx:if="{{showUser}}" class="nav-btn" bindtap="onUserTap">
           <view class="user-icon"></view>
         </view>
         <view wx:if="{{showDivider}}" class="divider"></view>

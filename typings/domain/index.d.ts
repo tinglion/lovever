@@ -54,91 +54,69 @@ interface Product {
   id: string | number;
   type: ProductType;
   sku?: string;
-  
+
   // 展示内容
   boxType: BoxType;
   image?: string;
   content?: string;
   title?: string;
   description?: string;
-  
+
   // 价格信息
   price?: number;
   originalPrice?: number;
   currency?: string;
-  
+
   // 标记和状态
   hasHeartIcon?: boolean;
   aiGenerated?: boolean;
   tags?: string[];
   isActive?: boolean;
-  
+
   // 时间信息
   createdAt?: Date;
   updatedAt?: Date;
-  
+
   // 包含设计信息和宝石信息
   designInfo?: DesignInfo;
   stoneInfo?: StoneInfo;
 }
 
-// Mock产品扩展接口（用于mock数据）
 interface StoneProduct extends Product {
   type: ProductType.STONE;
-  image: string;
+  boxType: BoxType.IMAGE;
   title: string;
   price: number;
   name?: string;
   tags?: string[];
-  color?: string;
-  clarity?: string;
-  cut?: string;
-  certificate?: string;
-  shape?: string;
-  carat?: string;
-  polish?: string;
-  symmetry?: string;
-  fluorescence?: string;
-  table?: string;
-  pavilion?: string;
-  depth?: string;
-  girdle?: string;
-  dimensions?: string;
-  ratio?: string;
-  details?: StoneDetail[];
 }
 
-interface StoneDetail {
-  name: string;
-  value: string;
-  highlighted?: boolean;
-  clickable?: boolean;
-}
-
-interface ImageProduct extends Product {
+interface DesignProduct extends Product {
   type: ProductType.RING;
+}
+interface ImageProduct extends DesignProduct {
   boxType: BoxType.IMAGE;
-  image: string;
   hasHeartIcon?: boolean;
 }
 
-interface TextProduct extends Product {
-  type: ProductType.RING;
+interface TextProduct extends DesignProduct {
   boxType: BoxType.TEXT;
   content: string;
   aiGenerated?: boolean;
 }
 
-type AnyProduct = StoneProduct | ImageProduct | TextProduct;
+type AnyProduct = StoneProduct | DesignProduct | ImageProduct | TextProduct;
 
 // 完整珠宝信息 - 继承自Product并增加referProduct属性
 interface Jewel extends Product {
   userId?: string;
-  referProduct: AnyProduct;
   totalPrice?: number;
   status?: "draft" | "saved" | "ordered";
   previewImages?: string[];
   designCode?: string;
+  // 参考产品，保存原对象
+  referProduct: AnyProduct;
+  referStone: StoneProduct;
 }
 
 // 用户相关接口

@@ -45,3 +45,5 @@ temp/
 
 # custom
 package-lock.json
+test
+database

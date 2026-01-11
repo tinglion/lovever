@@ -2,210 +2,102 @@
 <view class="jewel-container">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
-  
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
-  
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bind:headerReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator 
-    current-step="{{currentStep}}"
-    total-steps="{{3}}"
-    step-text="{{stepText}}"
-    show-back-arrow="{{true}}"
-    bind:back="goBack"
-  ></steps-indicator>
-  
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
   <view class="content">
-    <!-- 戒指展示区 -->
     <view class="ring-display">
       <view class="ring-container-circle">
-        <image class="ring-image" src="{{image}}" mode="aspectFit"></image>
+        <image class="ring-image" src="{{jewelInfo.image || '/assets/images/stone_001.png'}}" mode="aspectFit"></image>
       </view>
       <!-- 快捷操作栏 -->
       <view class="quick-actions">
-        <view class="action-btn" bindtap="noop">
+        <view class="action-btn" bindtap="resetDesign">
           <view class="reset-icon"></view>
         </view>
-        <view class="action-btn" bindtap="noop">
-          <image class="view-icon" src="/assets/icons/view.png"></image>
+        <view class="action-btn" bindtap="viewDetails">
+          <view class="view-icon"></view>
         </view>
-        <view class="action-btn" bindtap="noop">
-          <image class="favorite-icon" src="/assets/icons/favorite.png"></image>
+        <view class="action-btn" bindtap="toggleFavorite">
+          <view class="favorite-icon {{isFavorite ? 'active' : ''}}"></view>
         </view>
-        <view class="action-btn" bindtap="noop">
-          <image class="view-3d-icon" src="/assets/icons/3d.png"></image>
+        <view class="action-btn" bindtap="view3D">
+          <view class="view-3d-icon"></view>
         </view>
-        <view class="action-btn" bindtap="noop">
-          <image class="view-icon" src="/assets/icons/compare.png"></image>
+        <view class="action-btn" bindtap="zoomIn">
+          <view class="zoom-icon"></view>
         </view>
-        <view class="action-btn" bindtap="noop">
-          <image class="view-icon" src="/assets/icons/more.png"></image>
-        </view>
-      </view>
-    </view>
-  </view>
-  
-  <!-- 底部详情抽屉 -->
-  <view class="details-drawer">
-    <view class="drawer-header">
-      <view class="handle-bar"></view>
-    </view>
-    
-    <!-- 戒指尺寸选择 -->
-    <view class="size-section">
-      <view class="section-title">选择戒指尺寸</view>
-      <view class="size-options">
-        <view wx:for="{{ringSizes}}" wx:key="*this" 
-              class="size-tag {{selectedSize === item ? 'selected' : ''}}" 
-              bindtap="selectSize" 
-              data-size="{{item}}">
-          {{item}}
+        <view class="action-btn" bindtap="rotateDesign">
+          <view class="rotate-icon"></view>
         </view>
       </view>
     </view>
-    
-    <!-- 产品明细 -->
-    <view class="details-section">
-      <view class="section-title">戒指明细</view>
-      <view class="product-list">
-        <view wx:for="{{productDetails}}" wx:key="id" class="product-item">
-          <view class="product-icon {{item.icon}}"></view>
-          <view class="product-info">
-            <view class="product-name">{{item.name}}</view>
-            <view class="product-sku">SKU {{item.sku}}</view>
-          </view>
-          <view class="product-price">{{item.price}}</view>
-        </view>
-      </view>
-    </view>
-    
-    <!-- 宝石信息 -->
-    <view class="gem-section">
-      <view class="section-title">宝石信息</view>
-      <view class="gem-table">
-        <!-- 左列 -->
-        <view class="gem-column">
-          <view class="gem-row header">
-            <view class="gem-cell">证书</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">形状</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">克拉</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">颜色</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">净度</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">切工</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">抛光</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">对称</view>
+    <!-- 底部详情抽屉 -->
+    <options-drawer visible="{{isDrawerVisible}}" initial-top="{{60}}" minRange="{{20}}" maxRange="{{80}}" show-scrollbar="{{true}}">
+      <view class="options-container">
+        <!-- 戒指尺寸选择 -->
+        <view class="size-section">
+          <view class="section-title">选择戒指尺寸</view>
+          <view class="size-options">
+            <view wx:for="{{ringSizes}}" wx:key="*this" class="size-tag {{jewelInfo.designInfo.selectedSize === item ? 'selected' : ''}}" bindtap="selectSize" data-size="{{item}}">
+              {{item}}
+            </view>
           </view>
         </view>
-        
-        <!-- 中列 -->
-        <view class="gem-column">
-          <view class="gem-row header">
-            <view class="gem-cell underline" bindtap="viewCertificate">{{gemInfo.certificate.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.shape.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.carat.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.color.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.clarity.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.cut.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.polish.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.symmetry.value}}</view>
+        <!-- 产品明细 -->
+        <view class="details-section">
+          <view class="section-title">戒指明细</view>
+          <view class="product-list">
+            <view wx:for="{{productDetails}}" wx:key="id" class="product-item">
+              <view class="product-icon {{item.icon}}"></view>
+              <view class="product-info">
+                <view class="product-name">{{item.name}}</view>
+                <view class="product-sku">SKU {{jewelInfo.sku}}</view>
+              </view>
+              <view class="product-price">{{item.price}}</view>
+            </view>
           </view>
         </view>
-        
-        <!-- 右列 -->
-        <view class="gem-column">
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.fluorescence.label}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.table.label}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.pavilion.label}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.depth.label}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.girdle.label}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.dimensions.label}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.ratio.label}}</view>
+        <!-- 宝石信息 -->
+        <view class="gem-section">
+          <view class="section-title">宝石信息</view>
+          <view class="gem-grid">
+            <view wx:for="{{gemSpecifications}}" wx:for-index="idx" wx:key="idx" class="gem-item {{idx % 4 === 0 || idx % 4 === 1 ? 'bg-light' : ''}}">
+              <view class="gem-row">
+                <view class="gem-cell label">{{item.label}}</view>
+                <view class="gem-cell value {{item.isClickable ? 'underline' : ''}}" bindtap="{{item.isClickable ? 'viewCertificate' : ''}}" data-item="{{item}}">
+                  {{item.value}}
+                </view>
+              </view>
+            </view>
           </view>
         </view>
-        
-        <!-- 最右列 -->
-        <view class="gem-column">
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.fluorescence.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.table.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.pavilion.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.depth.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.girdle.value}}</view>
-          </view>
-          <view class="gem-row">
-            <view class="gem-cell">{{gemInfo.dimensions.value}}</view>
-          </view>
-          <view class="gem-row header">
-            <view class="gem-cell">{{gemInfo.ratio.value}}</view>
+        <!-- 设计信息 -->
+        <view class="gem-section">
+          <view class="section-title">设计信息</view>
+          <view class="gem-grid">
+            <view wx:for="{{designSpecifications}}" wx:for-index="idx" wx:key="idx" class="gem-item {{idx % 4 === 0 || idx % 4 === 1 ? 'bg-light' : ''}}">
+              <view class="gem-row">
+                <view class="gem-cell label">{{item.label}}</view>
+                <view class="gem-cell value {{item.isClickable ? 'underline' : ''}}" bindtap="{{item.isClickable ? 'viewCertificate' : ''}}" data-item="{{item}}">
+                  {{item.value}}
+                </view>
+              </view>
+            </view>
           </view>
         </view>
       </view>
-    </view>
-  </view>
-  
-  <!-- 底部操作栏 -->
-  <view class="bottom-actions">
-    <view class="action-group">
-      <view class="action-btn-round" bindtap="shareDesign">
-        <view class="share-icon"></view>
-      </view>
-      <view class="action-btn-large" bindtap="confirmOrder">
-        <text>确认条款并下单</text>
-      </view>
-    </view>
-    <!-- 底部安全区域指示器 -->
-    <view class="bottom-indicator">
-      <view class="indicator-bar"></view>
-    </view>
+    </options-drawer>
+    <!-- 底部操作栏 -->
+    <bottom-actions 
+      showRoundButton="{{true}}" 
+      roundButtonIcon="share-icon"
+      mainButtonText="确认条款并下单"
+      mainButtonClass=""
+      bind:roundButtonClick="shareDesign"
+      bind:mainButtonClick="confirmOrder">
+    </bottom-actions>
   </view>
 </view>

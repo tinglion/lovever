@@ -1,0 +1,262 @@
+/* address.wxss */
+@import "../../styles/common-layout.wxss";
+
+page {
+  width: 100%;
+  height: 100vh;
+  background: #f5f5f5;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f5;
+  position: relative;
+}
+
+/* 主内容区 */
+.main-content {
+  background: #f5f5f5;
+  padding: 24rpx;
+}
+
+/* 添加地址按钮 */
+.add-address-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32rpx 0;
+}
+
+.add-btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: white;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.add-btn:active {
+  transform: scale(0.95);
+  background: #fafafa;
+}
+
+.add-icon {
+  color: #ff9d5c;
+  font-size: 48rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 地址列表 */
+.address-list {
+  width: 100%;
+  margin-top: 24rpx;
+}
+
+.address-item {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16rpx;
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.address-item.default {
+  border: 2rpx solid rgba(255, 157, 92, 0.3);
+}
+
+.address-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: white;
+  position: relative;
+  z-index: 2;
+}
+
+.address-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.address-text {
+  color: rgba(255, 157, 92, 0.8);
+  font-size: 28rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+  line-height: 1.5;
+}
+
+.contact-info {
+  display: flex;
+  gap: 24rpx;
+  align-items: center;
+}
+
+.contact-name,
+.contact-phone {
+  color: rgba(51, 51, 51, 0.6);
+  font-size: 24rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.8rpx;
+}
+
+.edit-icon {
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.arrow {
+  width: 23.32rpx;
+  height: 22.74rpx;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 157, 92, 0) 0%,
+    rgba(195, 0, 35, 0.2) 100%
+  );
+  position: relative;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 2rpx solid rgba(51, 51, 51, 0.4);
+  border-right: 2rpx solid rgba(51, 51, 51, 0.4);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 删除按钮 */
+.delete-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 150rpx;
+  background: linear-gradient(90deg, #ff6b6b 0%, #ff5252 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 28rpx;
+  font-weight: 500;
+  z-index: 1;
+}
+
+/* 空状态 */
+.empty-state {
+  width: 100%;
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.empty-text {
+  color: #999999;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.empty-hint {
+  color: #cccccc;
+  font-size: 24rpx;
+}
+
+/* 删除确认弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-dialog {
+  width: 560rpx;
+  background: white;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.modal-title {
+  color: #000000;
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.modal-content {
+  color: #666666;
+  font-size: 28rpx;
+  text-align: center;
+  margin-bottom: 48rpx;
+  line-height: 1.6;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666666;
+}
+
+.modal-btn.cancel:active {
+  background: #e8e8e8;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(90deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+}
+
+.modal-btn.confirm:active {
+  opacity: 0.9;
+}

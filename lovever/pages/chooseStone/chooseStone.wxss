@@ -1,12 +1,21 @@
 /* chooseStone.wxss - 选择宝石页面样式 */
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/common-layout.wxss";
 
-.choose-stone-container {
-  width: 100vw;
+page {
+  width: 100%;
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
   height: 100vh;
   position: relative;
   background: white;
-  overflow: hidden;
 }
 
 /* 加载状态 */
@@ -34,19 +43,11 @@
 }
 
 /* 主内容区 */
-.content {
-  position: absolute;
-  left: 0;
-  top: 142px;
-  width: 100%;
-  height: calc(100vh - 142px);
-  z-index: 5;
-  padding-bottom: 120rpx;
+.main-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 10rpx;
-  padding-bottom: 10rpx;
+  overflow: hidden;
 }
 
 /* 底部石头选择抽屉 */

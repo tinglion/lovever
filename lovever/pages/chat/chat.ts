@@ -12,6 +12,10 @@ interface Message {
 
 Page({
   data: {
+    // 布局相关
+    contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
+    headerBottom: 44, // header 底部位置 (默认值)
+
     // AI聊天相关数据
     messages: [] as Message[],
     inputText: "",
@@ -28,7 +32,7 @@ Page({
     isSending: false,
     sentMessage: "",
     showResult: false,
-    
+
     // 生成结果数据
     generatedRings: [] as Array<{
       id: string;
@@ -67,6 +71,32 @@ Page({
       productId,
     });
     this.initChat();
+  },
+
+  // 接收头部组件传递的尺寸信息
+  onHeaderReady(e: any) {
+    const { headerBottom } = e.detail;
+    this.setData({ headerBottom }); // 保存 headerBottom 供 steps-indicator 使用
+    this.updateContentTop(headerBottom, this.data.contentTop - 44); // 减去默认 header 高度,得到 steps 高度
+  },
+
+  // 接收步骤指示器组件传递的尺寸信息
+  onStepsReady(e: any) {
+    const { stepsHeight } = e.detail;
+    this.updateContentTop(this.data.contentTop - 42, stepsHeight); // 减去默认 steps 高度
+  },
+
+  // 更新主内容区顶部位置
+  updateContentTop(headerBottom?: number, stepsHeight?: number) {
+    const actualHeaderBottom = headerBottom !== undefined ? headerBottom : 44;
+    const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
+    const newContentTop = actualHeaderBottom + actualStepsHeight;
+
+    console.log('更新主内容区位置:', { headerBottom: actualHeaderBottom, stepsHeight: actualStepsHeight, contentTop: newContentTop });
+
+    this.setData({
+      contentTop: newContentTop
+    });
   },
 
   // 加载戒指选项配置

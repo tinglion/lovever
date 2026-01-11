@@ -1,0 +1,71 @@
+<!-- address.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <bg-decoration />
+  <!-- 头部导航 -->
+  <header-nav brand-name="LingLong" show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
+
+  <!-- 步骤指示器 -->
+  <steps-indicator current-step="0" total-steps="0" step-text="收货地址" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady" />
+
+  <view class="main-content">
+    <!-- 添加地址按钮 -->
+    <view class="add-address-section">
+      <view class="add-btn" bindtap="onAddAddress">
+        <view class="add-icon">+</view>
+      </view>
+    </view>
+
+    <!-- 地址列表 -->
+    <view class="address-list">
+      <view
+        wx:for="{{addressList}}"
+        wx:key="id"
+        class="address-item {{item.isDefault ? 'default' : ''}}"
+        data-id="{{item.id}}"
+        bindlongpress="onLongPress"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        style="transform: translateX({{item.translateX || 0}}rpx)">
+
+        <!-- 地址信息 -->
+        <view class="address-info" bindtap="onEditAddress" data-id="{{item.id}}">
+          <view class="address-detail">
+            <text class="address-text">{{item.address}}</text>
+            <view class="contact-info">
+              <text class="contact-name">{{item.name}}</text>
+              <text class="contact-phone">{{item.phone}}</text>
+            </view>
+          </view>
+          <view class="edit-icon">
+            <view class="arrow"></view>
+          </view>
+        </view>
+
+        <!-- 删除按钮 (滑动显示) -->
+        <view class="delete-btn" bindtap="onDeleteAddress" data-id="{{item.id}}">
+          删除
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{addressList.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无收货地址</text>
+        <text class="empty-hint">点击上方 + 添加地址</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认弹窗 -->
+  <view wx:if="{{showDeleteModal}}" class="modal-mask" bindtap="onCancelDelete">
+    <view class="modal-dialog" catchtap="stopPropagation">
+      <view class="modal-title">确认删除</view>
+      <view class="modal-content">确定要删除这个收货地址吗?</view>
+      <view class="modal-buttons">
+        <view class="modal-btn cancel" bindtap="onCancelDelete">取消</view>
+        <view class="modal-btn confirm" bindtap="onConfirmDelete">删除</view>
+      </view>
+    </view>
+  </view>
+</view>

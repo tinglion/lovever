@@ -1,13 +1,13 @@
-<!-- ring.wxml -->
-<view class="ring-container">
+<!-- chat.wxml -->
+<view class="page">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
-  <view class="content">
+  <view class="main-content">
     <!-- AI聊天界面 -->
     <view class="chat-container">
       <!-- 发送状态显示区域 -->

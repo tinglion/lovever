@@ -37,16 +37,14 @@ declare module {} {
 
 ### 2. 首饰信息接口 (Jewel)
 
-使用 `domain/index.d.ts` 中已定义的 Jewel 接口：
+统一使用 `Jewel` 接口管理首饰信息：
 
 ```typescript
-interface Jewel extends Product {
-  userId?: string;
-  referProduct: AnyProduct;
-  totalPrice?: number;
-  status?: "draft" | "saved" | "ordered";
-  previewImages?: string[];
-  designCode?: string;
+interface Jewel {
+  referProduct?: AnyProduct;
+  designInfo?: DesignInfo;
+  stoneInfo?: StoneInfo;
+  // 其他扩展属性
 }
 ```
 
@@ -101,13 +99,13 @@ interface WxAPIExtension {
 // 直接使用全局函数
 Page({
   data: {
-    jewel: undefined as Jewel | undefined
+    jewelInfo: undefined as any
   },
   
   onLoad() {
     const app = getApp<IAppOption>();
     this.setData({
-      jewel: app.globalData.jewel
+      jewelInfo: app.globalData.jewelInfo
     });
   }
 });
@@ -253,7 +251,7 @@ Page({
   
   onLoad() {
     const app = getApp<IAppOption>();
-    const jewel = app.globalData.jewel;
+    const jewelInfo = app.globalData.jewelInfo;
     
     wx.showToast({
       title: '加载完成',

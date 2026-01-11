@@ -1,34 +1,28 @@
 <!-- chooseStone.wxml - 选择宝石页面 -->
-<view class="choose-stone-container">
+<view class="page">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator current-step="2" total-steps="3" step-text="选择宝石" show-back-arrow="{{true}}" bind:back="goBack"></steps-indicator>
+  <steps-indicator current-step="2" total-steps="3" step-text="选择宝石" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
-  <view class="content">
-    <!-- 加载状态 -->
-    <view wx:if="{{loading}}" class="loading-container">
-      <view class="loading-text">加载中...</view>
-    </view>
-    <!-- 错误状态 -->
-    <view wx:elif="{{error}}" class="error-container">
-      <view class="error-text">加载失败</view>
-      <button class="retry-btn" bindtap="retryLoad">重试</button>
+  <view class="main-content">
+    <!-- 环展示区 -->
+    <view class="ring-display">
+      <view class="ring-container-circle">
+        <image class="ring-image" src="{{jewelInfo.image}}" mode="aspectFit"></image>
+      </view>
     </view>
     <!-- 底部石头选择抽屉 -->
-    <view wx:else class="stone-drawer" style="transform: translateY({{drawerTranslateY}}px); transition: {{isDragging ? 'none' : 'transform 0.3s ease'}};">
-      <view class="drawer-header" bindtouchstart="onDrawerTouchStart" bindtouchmove="onDrawerTouchMove" bindtouchend="onDrawerTouchEnd">
-        <view class="handle-bar"></view>
-      </view>
-      <!-- 显示全局数据信息（调试用） -->
-      <view wx:if="{{jewelInfo}}" style="padding: 16rpx; background: rgba(0,0,0,0.05); border-radius: 8rpx; margin-bottom: 16rpx; font-size: 20rpx; color: #666;">
-        <text>当前设计: {{jewelInfo.designInfo.stoneShape || '未选择'}}</text>
-      </view>
+    <options-drawer visible="{{drawerVisible}}" show-scrollbar="{{true}}" initial-top="{{50}}" show-mask="{{false}}" bind:toggle="onDrawerToggle" bind:expand="onDrawerExpand" bind:move="onDrawerMove" bind:end="onDrawerEnd">
       <!-- 石头瀑布流 -->
-      <view class="scroll-container">
-        <scroll-view class="stone-grid" scroll-y="true" enhanced="true" show-scrollbar="false" bindtouchstart="onListTouchStart" bindtouchmove="onListTouchMove">
+      <view class="options-container">
+        <!-- 显示全局数据信息（调试用） -->
+        <view wx:if="{{jewelInfo}}" style="padding: 16rpx; background: rgba(0,0,0,0.05); border-radius: 8rpx; margin-bottom: 16rpx; font-size: 20rpx; color: #666;">
+          <text>当前设计: {{jewelInfo.designInfo.stoneShape || '未选择'}}</text>
+        </view>
+        <view class="stone-grid">
           <view wx:for="{{stoneColumns}}" wx:key="columnIndex" wx:for-index="columnIndex" wx:for-item="columnStones" class="stone-column">
             <view wx:for="{{columnStones}}" wx:key="id" class="stone-card" bindtap="onStoneTap" data-stone="{{item}}">
               <view class="stone-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
@@ -45,8 +39,8 @@
               </view>
             </view>
           </view>
-        </scroll-view>
+        </view>
       </view>
-    </view>
+    </options-drawer>
   </view>
 </view>

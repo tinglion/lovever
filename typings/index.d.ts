@@ -12,7 +12,6 @@ import type {
   ImageProduct, 
   TextProduct, 
   AnyProduct,
-  StoneDetail,
   FavoriteDesign,
   CartItem,
   Notification,
@@ -33,7 +32,6 @@ export type {
   ImageProduct, 
   TextProduct, 
   AnyProduct,
-  StoneDetail,
   Jewel,
   ProductType,
   BoxType,
@@ -55,7 +53,7 @@ declare global {
   type ImageProduct = ImageProduct;
   type TextProduct = TextProduct;
   type AnyProduct = StoneProduct | ImageProduct | TextProduct;
-  type StoneDetail = StoneDetail;
+
   type Jewel = Jewel;
   type Design = Design;
   type DesignInfo = Design;
@@ -69,7 +67,7 @@ declare global {
 interface IAppOption {
   globalData: {
     userInfo?: any;
-    jewel?: Jewel; // 使用domain中已定义的Jewel类型
+    jewelInfo?: any; // 统一使用jewelInfo
     ringOptions?: RingOptionsSection[];
     favorites?: FavoriteDesign[];
     cart?: CartItem[];
@@ -88,10 +86,10 @@ interface IAppOption {
   onError?: (error: string) => void;
   onPageNotFound?: (options: any) => void;
   
-  // Jewel数据结构管理方法（直接使用Jewel类型）
-  setJewel?(jewel: Partial<Jewel>): void;
-  getJewel?(): Jewel | undefined;
-  clearJewel?(): void;
+  // 首饰信息管理方法（统一使用jewelInfo）
+  setJewelInfo?(jewelInfo: any): void;
+  getJewelInfo?(): any | undefined;
+  clearJewelInfo?(): void;
   updateDesignInfo?(designInfo: Partial<Design>): void;
   updateStoneInfo?(stoneInfo: Partial<any>): void;
   
@@ -105,12 +103,12 @@ interface IAppOption {
   clearUserInfo?(): void;
   
   // 收藏相关方法
-  addToFavorites?(jewel: Jewel): Promise<void>;
+  addToFavorites?(jewelInfo: any): Promise<void>;
   removeFromFavorites?(jewelId: string): Promise<void>;
   getFavorites?(): FavoriteDesign[];
   
   // 购物车相关方法
-  addToCart?(jewel: Jewel): Promise<void>;
+  addToCart?(jewelInfo: any): Promise<void>;
   removeFromCart?(cartItemId: string): Promise<void>;
   getCart?(): CartItem[];
   clearCart?(): Promise<void>;

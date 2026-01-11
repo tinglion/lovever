@@ -2,18 +2,37 @@
 import { getRingOptions, RingOptionsSection } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
 import { getMockProduct } from "../../mock/products";
+import { 
+  getStoneShapeName, 
+  getMetalTypeName,
+  getStoneColorName,
+  getStoneClarityName,
+  getStoneCutName,
+  getFluorescenceName,
+  getCrownStyleName,
+  getRingStyleName,
+  StoneShape,
+  MetalType,
+  StoneColor,
+  StoneClarity,
+  StoneCut,
+  StoneFluorescence,
+  CrownStyle,
+  RingStyle
+} from "../../utils/enum";
+import { createDefaultRingDesignInfo, getDefaultOptionValues } from "../../mock/products";
 
 Page({
   data: {
+    // 布局相关
+    contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
+    headerBottom: 44, // header 底部位置 (默认值)
+
     // 本地珠宝信息变量 - 统一管理所有数据
     jewelInfo: null as any,
 
     // 抽屉状态
     isDrawerVisible: false,
-    drawerTop: 50, // 默认位置百分比50vh
-    isDrawerExpanded: false, // 是否展开状态
-    drawerStyle: "", // 动态样式
-    currentTop: 50, // 当前拖拽位置
 
     // 所有选项整合到一个数组 - 初始为空，将从接口加载
     optionsSections: [] as RingOptionsSection[],
@@ -26,10 +45,7 @@ Page({
     isFavorite: false,
     is3DView: false,
 
-    // 拖拽相关
-    isDragging: false,
-    startY: 0,
-    currentHeight: 70,
+
 
     // 加载状态
     isLoadingOptions: false,
@@ -44,7 +60,55 @@ Page({
     // 加载选项配置
     this.loadRingOptions().then(() => {
       this.applyDesignToOptions();
-      this.updateDrawerPosition();
+
+      // 确保数据加载完成后显示抽屉
+      console.log("数据加载完成，准备显示抽屉");
+      console.log("选项数据:", this.data.optionsSections);
+      console.log("jewelInfo:", this.data.jewelInfo);
+      console.log("选项数据长度:", this.data.optionsSections.length);
+
+      // 确保数据完全渲染后再显示抽屉
+      setTimeout(() => {
+        console.log("=== 开始显示抽屉 ===");
+        console.log("显示前状态 - isDrawerVisible:", this.data.isDrawerVisible);
+        console.log("显示前状态 - optionsSections.length:", this.data.optionsSections.length);
+
+        this.setData({
+          isDrawerVisible: true,
+          // 强制触发视图更新
+          'optionsSections': [...this.data.optionsSections]
+        });
+
+        setTimeout(() => {
+          console.log("显示后状态 - isDrawerVisible:", this.data.isDrawerVisible);
+        }, 50);
+      }, 200);
+    });
+  },
+
+  // 接收头部组件传递的尺寸信息
+  onHeaderReady(e: any) {
+    const { headerBottom } = e.detail;
+    this.setData({ headerBottom }); // 保存 headerBottom 供 steps-indicator 使用
+    this.updateContentTop(headerBottom, this.data.contentTop - 44); // 减去默认 header 高度,得到 steps 高度
+  },
+
+  // 接收步骤指示器组件传递的尺寸信息
+  onStepsReady(e: any) {
+    const { stepsHeight } = e.detail;
+    this.updateContentTop(this.data.contentTop - 42, stepsHeight); // 减去默认 steps 高度
+  },
+
+  // 更新主内容区顶部位置
+  updateContentTop(headerBottom?: number, stepsHeight?: number) {
+    const actualHeaderBottom = headerBottom !== undefined ? headerBottom : 44;
+    const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
+    const newContentTop = actualHeaderBottom + actualStepsHeight;
+
+    console.log('更新主内容区位置:', { headerBottom: actualHeaderBottom, stepsHeight: actualStepsHeight, contentTop: newContentTop });
+
+    this.setData({
+      contentTop: newContentTop
     });
   },
 
@@ -68,8 +132,8 @@ Page({
     } else if (product) {
       console.log("优先级3: 从productId创建本地数据");
 
-      // 使用 globalData 的 setJewelByProduct 方法初始化
-      globalData.setJewelByProduct(product);
+      // 使用 globalData 的 setJewelInfoByProduct 方法初始化
+      globalData.setJewelInfoByProduct(product);
 
       // 获取初始化后的 jewelInfo
       localJewelInfo = globalData.getJewelInfo();
@@ -101,19 +165,9 @@ Page({
     };
   },
 
-  // 创建默认设计信息
+  // 创建默认设计信息 - 使用枚举工具函数
   createDefaultDesignInfo() {
-    return {
-      stoneShape: "圆形",
-      stoneWeight: "1-1.5ct",
-      crownStyle: "四爪镶",
-      crownMaterial: "14K白金",
-      ringStyle: "单钻",
-      ringMaterial: "14K白金",
-      engraving: "love forever",
-      description:
-        "这款镶嵌密镶钻石的经典教堂式订婚戒指是表达爱意的完美之选。戒指饰有精致优雅的四爪镶嵌，尽显高贵气质。",
-    };
+    return createDefaultRingDesignInfo();
   },
 
   // 将设计信息应用到选项配置
@@ -132,6 +186,18 @@ Page({
           break;
         case "stoneWeight":
           selectedValue = this.mapDesignValueToOptionId(designInfo.stoneWeight, section) || "";
+          break;
+        case "stoneColor":
+          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneColor, section) || "";
+          break;
+        case "stoneClarity":
+          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneClarity, section) || "";
+          break;
+        case "stoneCut":
+          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneCut, section) || "";
+          break;
+        case "stoneFluorescence":
+          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneFluorescence, section) || "";
           break;
         case "crownStyle":
           selectedValue = this.mapDesignValueToOptionId(designInfo.crownStyle, section) || "";
@@ -240,41 +306,84 @@ Page({
       return matchedOption.id;
     }
 
-    // 特殊映射规则
+    // 使用标准枚举的特殊映射规则
     const specialMappings: Record<string, Record<string, string>> = {
       stoneShape: {
-        圆形: "circle",
-        公主方形: "princess",
-        椭圆形: "oval",
-        枕形: "cushion",
-        雷地恩形: "emerald",
+        [getStoneShapeName(StoneShape.ROUND)]: "circle",
+        [getStoneShapeName(StoneShape.PRINCESS)]: "princess",
+        [getStoneShapeName(StoneShape.OVAL)]: "oval",
+        [getStoneShapeName(StoneShape.CUSHION)]: "cushion",
+        [getStoneShapeName(StoneShape.EMERALD)]: "emerald",
+        [getStoneShapeName(StoneShape.ASSCHER)]: "asscher",
+        [getStoneShapeName(StoneShape.MARQUISE)]: "marquise",
+        [getStoneShapeName(StoneShape.PEAR)]: "pear",
+        [getStoneShapeName(StoneShape.HEART)]: "heart",
+        [getStoneShapeName(StoneShape.RADIANT)]: "radiant",
+      },
+      stoneColor: {
+        [getStoneColorName(StoneColor.D)]: StoneColor.D,
+        [getStoneColorName(StoneColor.E)]: StoneColor.E,
+        [getStoneColorName(StoneColor.F)]: StoneColor.F,
+        [getStoneColorName(StoneColor.G)]: StoneColor.G,
+        [getStoneColorName(StoneColor.H)]: StoneColor.H,
+        [getStoneColorName(StoneColor.I)]: StoneColor.I,
+        [getStoneColorName(StoneColor.J)]: StoneColor.J,
+      },
+      stoneClarity: {
+        [getStoneClarityName(StoneClarity.FL)]: StoneClarity.FL,
+        [getStoneClarityName(StoneClarity.IF)]: StoneClarity.IF,
+        [getStoneClarityName(StoneClarity.VVS1)]: StoneClarity.VVS1,
+        [getStoneClarityName(StoneClarity.VVS2)]: StoneClarity.VVS2,
+        [getStoneClarityName(StoneClarity.VS1)]: StoneClarity.VS1,
+        [getStoneClarityName(StoneClarity.VS2)]: StoneClarity.VS2,
+        [getStoneClarityName(StoneClarity.SI1)]: StoneClarity.SI1,
+        [getStoneClarityName(StoneClarity.SI2)]: StoneClarity.SI2,
+      },
+      stoneCut: {
+        [getStoneCutName(StoneCut.EXCELLENT)]: StoneCut.EXCELLENT,
+        [getStoneCutName(StoneCut.VERY_GOOD)]: StoneCut.VERY_GOOD,
+        [getStoneCutName(StoneCut.GOOD)]: StoneCut.GOOD,
+        [getStoneCutName(StoneCut.FAIR)]: StoneCut.FAIR,
+        [getStoneCutName(StoneCut.POOR)]: StoneCut.POOR,
+      },
+      stoneFluorescence: {
+        [getFluorescenceName(StoneFluorescence.NONE)]: StoneFluorescence.NONE,
+        [getFluorescenceName(StoneFluorescence.FAINT)]: StoneFluorescence.FAINT,
+        [getFluorescenceName(StoneFluorescence.MEDIUM)]: StoneFluorescence.MEDIUM,
+        [getFluorescenceName(StoneFluorescence.STRONG)]: StoneFluorescence.STRONG,
+        [getFluorescenceName(StoneFluorescence.VERY_STRONG)]: StoneFluorescence.VERY_STRONG,
       },
       crownStyle: {
-        四爪镶: "four-prong",
-        六爪镶: "six-prong",
-        经典: "classic",
-        围镶: "pave",
-        奇异: "unique",
+        [getCrownStyleName(CrownStyle.FOUR_PRONG)]: "four-prong",
+        [getCrownStyleName(CrownStyle.SIX_PRONG)]: "six-prong",
+        [getCrownStyleName(CrownStyle.CLASSIC)]: "classic",
+        [getCrownStyleName(CrownStyle.PAVE)]: "pave",
+        [getCrownStyleName(CrownStyle.UNIQUE)]: "unique",
       },
       crownMaterial: {
-        "14K白金": "14k-white",
-        "18K白金": "18k-white",
-        "14k白金": "14k-white",
-        "18k白金": "18k-white",
-        铂金: "14k-white", // 铂金映射到白色
+        [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "14k-white",
+        [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "18k-white",
+        [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "14k-yellow",
+        [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "18k-yellow",
+        [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "14k-rose",
+        [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "18k-rose",
+        [getMetalTypeName(MetalType.PLATINUM)]: "14k-white", // 铂金映射到白色
       },
       ringStyle: {
-        单钻: "single-diamond",
-        法式微镶: "french-micro",
-        虎爪镶: "tiger-claw",
-        起钉镶: "nail-set",
-        刀锋单钻: "knife-single",
+        [getRingStyleName(RingStyle.SINGLE_DIAMOND)]: "single-diamond",
+        [getRingStyleName(RingStyle.FRENCH_MICRO)]: "french-micro",
+        [getRingStyleName(RingStyle.TIGER_CLAW)]: "tiger-claw",
+        [getRingStyleName(RingStyle.NAIL_SET)]: "nail-set",
+        [getRingStyleName(RingStyle.KNIFE_SINGLE)]: "knife-single",
       },
       ringMaterial: {
-        "14K白金": "ring-14k-white",
-        "18K白金": "ring-18k-white",
-        "14k白金": "ring-14k-white",
-        "18k白金": "ring-18k-white",
+        [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "ring-14k-white",
+        [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "ring-18k-white",
+        [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "ring-14k-yellow",
+        [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "ring-18k-yellow",
+        [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "ring-14k-rose",
+        [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "ring-18k-rose",
+        [getMetalTypeName(MetalType.PLATINUM)]: "ring-14k-white",
       },
     };
 
@@ -396,14 +505,7 @@ Page({
     }
   },
 
-  // 更新抽屉位置和高度
-  updateDrawerPosition() {
-    const top = this.data.drawerTop;
-    const height = 100 - top; // 计算抽屉可见高度
-    this.setData({
-      drawerStyle: `top: ${top}vh; height: ${height}vh;`,
-    });
-  },
+
 
   // 导航栏事件处理
   onShare() {
@@ -440,7 +542,7 @@ Page({
     const optionId = e.currentTarget.dataset.id;
 
     const optionsSections = this.data.optionsSections.map((section) => {
-      if (section.id === sectionId) {
+      if (section.id === sectionId && section.options) {
         const selectedOption = section.options.find((opt: any) => opt.id === optionId);
         console.log(`选择${sectionId}: ${optionId}`, selectedOption);
 
@@ -479,63 +581,25 @@ Page({
     this.updateDesignInfo("description", value);
   },
 
-  // 抽屉头部点击展开/收起
-  toggleDrawerExpand() {
-    const isExpanded = !this.data.isDrawerExpanded;
-    const newTop = isExpanded ? 20 : 50; // 20对应80%显示，50对应50%显示
-    const height = 100 - newTop; // 计算抽屉可见高度
-    this.setData({
-      isDrawerExpanded: isExpanded,
-      drawerTop: newTop,
-      currentTop: newTop,
-      drawerStyle: `top: ${newTop}vh; height: ${height}vh;`,
-    });
+  // 抽屉组件事件处理
+  onDrawerToggle(e: any) {
+    const { visible } = e.detail;
+    this.setData({ isDrawerVisible: visible });
   },
 
-  // 拖拽处理
-  handleDrawerMove(e: any) {
-    const touch = e.touches[0];
-    const clientY = touch.clientY;
-    const systemInfo = wx.getSystemInfoSync();
-    const windowHeight = systemInfo.windowHeight;
-    // const windowInfo = wx.getWindowInfo();
-
-    // 计算新的位置（20% - 50%），使用clientY计算top位置
-    // 20vh = 底部80%显示，50vh = 底部50%显示
-    let newTop = (clientY / windowHeight) * 100;
-    newTop = Math.max(20, Math.min(50, newTop)); // 限制在20vh-50vh之间
-
-    const isExpanded = newTop < 35; // 35作为判断展开/收起的阈值
-    const height = 100 - newTop; // 计算抽屉可见高度
-
-    this.setData({
-      currentTop: newTop,
-      isDrawerExpanded: isExpanded,
-      drawerTop: newTop,
-      drawerStyle: `top: ${newTop}vh; height: ${height}vh;`,
-    });
+  onDrawerExpand(e: any) {
+    const { isExpanded, top } = e.detail;
+    console.log('抽屉展开状态:', isExpanded, top);
   },
 
-  handleDrawerEnd() {
-    // 结束拖拽时设置最终位置，添加吸附效果
-    let finalTop = this.data.currentTop;
+  onDrawerMove(e: any) {
+    const { top, isExpanded } = e.detail;
+    console.log('抽屉移动:', top, isExpanded);
+  },
 
-    // 根据拖拽位置吸附到最近的预设位置
-    if (finalTop < 35) {
-      finalTop = 20; // 吸附到80%显示位置
-    } else {
-      finalTop = 50; // 吸附到50%显示位置
-    }
-
-    const isExpanded = finalTop < 35;
-    const height = 100 - finalTop; // 计算抽屉可见高度
-
-    this.setData({
-      drawerTop: finalTop,
-      currentTop: finalTop,
-      isDrawerExpanded: isExpanded,
-      drawerStyle: `top: ${finalTop}vh; height: ${height}vh;`,
-    });
+  onDrawerEnd(e: any) {
+    const { top, isExpanded } = e.detail;
+    console.log('抽拖拽结束:', top, isExpanded);
   },
 
   // 获取当前设计摘要 - 使用本地jewelInfo
@@ -557,10 +621,23 @@ Page({
       price: "待定",
     };
 
-    // 构建描述
+    // 构建描述 - 使用所有可用的设计信息
     const parts: string[] = [];
     if (jewelInfo.designInfo.stoneShape && jewelInfo.designInfo.stoneWeight) {
       parts.push(`${jewelInfo.designInfo.stoneShape} ${jewelInfo.designInfo.stoneWeight}`);
+    }
+    // 添加宝石属性信息
+    if (jewelInfo.designInfo.stoneColor) {
+      parts.push(`颜色: ${jewelInfo.designInfo.stoneColor}`);
+    }
+    if (jewelInfo.designInfo.stoneClarity) {
+      parts.push(`净度: ${jewelInfo.designInfo.stoneClarity}`);
+    }
+    if (jewelInfo.designInfo.stoneCut) {
+      parts.push(`切工: ${jewelInfo.designInfo.stoneCut}`);
+    }
+    if (jewelInfo.designInfo.stoneFluorescence && jewelInfo.designInfo.stoneFluorescence !== getFluorescenceName(StoneFluorescence.NONE)) {
+      parts.push(`荧光: ${jewelInfo.designInfo.stoneFluorescence}`);
     }
     if (jewelInfo.designInfo.crownMaterial) {
       parts.push(jewelInfo.designInfo.crownMaterial);
@@ -583,25 +660,40 @@ Page({
   // 显示/隐藏抽屉
   toggleDrawer() {
     const isVisible = !this.data.isDrawerVisible;
-    const top = isVisible ? 50 : 100; // 显示时50vh，隐藏时100vh
-    const height = isVisible ? 50 : 0; // 显示时50vh高度，隐藏时0高度
+    this.setData({ isDrawerVisible: isVisible });
+    console.log("手动切换抽屉状态:", isVisible);
+  },
 
-    this.setData({
-      isDrawerVisible: isVisible,
-      isDrawerExpanded: false, // 重置展开状态
-      drawerTop: top,
-      currentTop: top,
-      drawerStyle: `top: ${top}vh; height: ${height}vh;`,
+  // 测试抽屉功能
+  testToggleDrawer() {
+    const newState = !this.data.isDrawerVisible;
+    console.log("=== 测试抽屉切换 ===");
+    console.log("当前状态:", this.data.isDrawerVisible);
+    console.log("目标状态:", newState);
+    console.log("optionsSections 长度:", this.data.optionsSections.length);
+    console.log("jewelInfo:", this.data.jewelInfo);
+    
+    this.setData({ 
+      isDrawerVisible: newState,
+      'optionsSections': this.data.optionsSections.length > 0 ? this.data.optionsSections : []
     });
+    
+    setTimeout(() => {
+      console.log("设置完成后的 isDrawerVisible:", this.data.isDrawerVisible);
+    }, 100);
   },
 
   // 快捷操作
   resetSelection() {
     console.log("重置选择");
-    const defaultOptions = ["circle", "1to15", "four-prong", "14k-white", "single-diamond", "ring-14k-white"];
-    const optionsSections = this.data.optionsSections.map((section, index) => {
+    
+    // 使用枚举工具函数获取默认值
+    const defaultOptionsMap = getDefaultOptionValues();
+
+    const optionsSections = this.data.optionsSections.map((section) => {
       if (section.type !== "input" && section.type !== "description") {
-        return { ...section, selected: defaultOptions[index] };
+        const defaultValue = defaultOptionsMap[section.id as keyof typeof defaultOptionsMap] || "";
+        return { ...section, selected: defaultValue };
       }
       return section;
     });
@@ -653,13 +745,21 @@ Page({
       // 收藏时保存设计到收藏列表
       const getSelectedValue = (sectionId: string) => {
         const section = this.data.optionsSections.find((s) => s.id === sectionId);
-        return section.selected || "";
+        if (section) {
+          return section.selected || "";
+        }
+        return "";
       };
 
       const getOptionName = (sectionId: string, optionId: string) => {
         const section = this.data.optionsSections.find((s) => s.id === sectionId);
-        const option = section.options.find((o) => o.id === optionId);
-        return option.name || option.label || "";
+        if (section && section.options) {
+          const option = section.options.find((o) => o.id === optionId);
+          if (option) {
+            return option.name || option.label || "";
+          }
+        }
+        return "";
       };
 
       const favoriteDesign = {
@@ -704,12 +804,12 @@ Page({
       try {
         let favorites = wx.getStorageSync("favorites") || [];
         const currentDesign = {
-          stoneShape: this.data.optionsSections.find((s) => s.id === "stoneShape").selected,
-          stoneWeight: this.data.optionsSections.find((s) => s.id === "stoneWeight").selected,
-          crownStyle: this.data.optionsSections.find((s) => s.id === "crownStyle").selected,
-          crownMaterial: this.data.optionsSections.find((s) => s.id === "crownMaterial").selected,
-          ringStyle: this.data.optionsSections.find((s) => s.id === "ringStyle").selected,
-          ringMaterial: this.data.optionsSections.find((s) => s.id === "ringMaterial").selected,
+          stoneShape: (this.data.optionsSections.find((s) => s.id === "stoneShape") || {}).selected,
+          stoneWeight: (this.data.optionsSections.find((s) => s.id === "stoneWeight") || {}).selected,
+          crownStyle: (this.data.optionsSections.find((s) => s.id === "crownStyle") || {}).selected,
+          crownMaterial: (this.data.optionsSections.find((s) => s.id === "crownMaterial") || {}).selected,
+          ringStyle: (this.data.optionsSections.find((s) => s.id === "ringStyle") || {}).selected,
+          ringMaterial: (this.data.optionsSections.find((s) => s.id === "ringMaterial") || {}).selected,
         };
 
         // 简单的匹配逻辑（实际应用中可能需要更复杂的匹配）
@@ -743,20 +843,26 @@ Page({
 
     // 从optionsSections中提取选中的值和名称
     /**
- * 根据sectionId获取选中的选项信息
- * @param {string} sectionId - 选项分区的ID
- * @returns {{value: string, name: string}} 包含选中选项的value和name的对象
- */
-const getSectionData = (sectionId: string) => {
+     * 根据sectionId获取选中的选项信息
+     * @param {string} sectionId - 选项分区的ID
+     * @returns {{value: string, name: string}} 包含选中选项的value和name的对象
+     */
+    const getSectionData = (sectionId: string) => {
       const section = this.data.optionsSections.find((s) => s.id === sectionId);
       if (section) {
         const selectedId = section.selected || "";
-        const option = section.options.find((o) => o.id === selectedId);
-        return {
-          value: selectedId,
-          name: option.name || option.label || "",
-        };
+        const option = (section.options || []).find((o) => o.id === selectedId);
+        if (option) {
+          return {
+            value: selectedId,
+            name: option.name || option.label || "",
+          };
+        }
       }
+      return {
+        value: "",
+        name: "",
+      };
     };
 
     const stoneShape = getSectionData("stoneShape");
@@ -892,6 +998,14 @@ const getSectionData = (sectionId: string) => {
 
   onReady() {
     console.log("戒指定制页面准备完成");
+    
+    // 检查数据是否已加载，如果没有则显示抽屉
+    if (this.data.optionsSections.length > 0) {
+      console.log("选项数据已存在，显示抽屉");
+      this.setData({ isDrawerVisible: true });
+    } else {
+      console.log("选项数据未加载，等待加载完成");
+    }
   },
 
   onShow() {

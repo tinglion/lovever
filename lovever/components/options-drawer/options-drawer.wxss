@@ -1,0 +1,113 @@
+/* options-drawer.wxss */
+
+/* 抽屉遮罩层 */
+.drawer-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 30;
+  transition: opacity 0.3s ease;
+}
+
+/* 抽拉式选项面板 */
+.options-drawer {
+  position: fixed;
+  left: 0;
+  top: 100vh; /* 默认在屏幕外 */
+  width: 100vw;
+  height: 100vh; /* 默认高度，会通过JS动态调整 */
+  background: linear-gradient(0deg, white 0%, rgba(255, 255, 255, 0.95) 100%);
+  border-top-left-radius: 32rpx;
+  border-top-right-radius: 32rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  z-index: 35;
+  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 可见状态样式 - 由内联样式控制位置 */
+
+.drawer-header {
+  width: 100%;
+  padding: 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8rpx;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.handle-bar {
+  width: 60rpx;
+  height: 6rpx;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10rpx;
+  transition: all 0.3s ease;
+}
+
+.handle-bar.expanded {
+  width: 80rpx;
+  background: rgba(255, 68, 88, 0.6);
+}
+
+/* 小程序滚动条样式 */
+.drawer-content {
+  flex: 1;
+  padding: 0 16rpx 20rpx;
+  width: calc(100vw - 32rpx);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  /* 强制显示滚动条 */
+  --scrollbar-width: 6rpx;
+  --scrollbar-thumb-color: rgba(0, 0, 0, 0.5);
+  --scrollbar-track-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 滚动条样式 - 小程序增强模式 */
+.drawer-content {
+  /* 小程序自定义滚动条样式 */
+  --scroll-bar-color: rgba(0, 0, 0, 0.4);
+  --scroll-bar-background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 插槽包装器 */
+.slot-wrapper {
+  padding: 20rpx;
+  min-height: 300rpx;
+  position: relative;
+  z-index: 10;
+}
+
+/* 滚动条样式 - webkit浏览器（开发者工具中显示） */
+.drawer-content::-webkit-scrollbar {
+  width: 8rpx;
+  background: transparent;
+}
+
+.drawer-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4rpx;
+}
+
+.drawer-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 4rpx;
+  border: none;
+}
+
+.drawer-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.drawer-content::-webkit-scrollbar-corner {
+  background: transparent;
+}

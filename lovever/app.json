@@ -6,7 +6,10 @@
     "pages/ring/ring",
     "pages/chat/chat",
     "pages/chooseStone/chooseStone",
-    "pages/stone/stone"
+    "pages/stone/stone",
+    "pages/mine/mine",
+    "pages/address/address",
+    "pages/addressEdit/addressEdit"
   ],
   "window": {
     "navigationBarTextStyle": "black",

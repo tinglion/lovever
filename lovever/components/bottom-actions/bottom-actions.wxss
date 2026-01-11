@@ -1,0 +1,140 @@
+/* bottom-actions.wxss - 通用底部操作栏样式 */
+
+.bottom-actions {
+  width:100%;
+  padding: 24rpx 32rpx 56rpx;
+  position: fixed;
+  left: 0rpx;    
+  bottom: 0rpx;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 100;
+}
+
+.action-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.action-btn-round {
+  width: 108rpx;
+  height: 108rpx;
+  background: black;
+  border-radius: 999rpx;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.action-btn-round:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.action-btn-round.active {
+  background: #ff4757;
+}
+
+.action-btn-large {
+  height: 108rpx;
+  padding: 0 64rpx;
+  background: black;
+  border-radius: 999rpx;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  flex: 1;
+  max-width: 500rpx;
+}
+
+.action-btn-large:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.action-btn-large text {
+  color: white;
+  font-size: 32rpx;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+/* 图标基础样式 */
+.share-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.share-icon::after {
+  content: '';
+  width: 32rpx;
+  height: 28rpx;
+  position: absolute;
+  left: 6rpx;
+  top: 11rpx;
+  outline: 4rpx solid white;
+  outline-offset: -2rpx;
+}
+
+.share-icon::before {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  position: absolute;
+  left: 15rpx;
+  top: 4rpx;
+  border-radius: 9999rpx;
+  outline: 4rpx solid white;
+  outline-offset: -2rpx;
+}
+
+.heart-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  font-size: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 支持通用图标类 */
+.action-btn-round view[class*="icon"] {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 44rpx;
+}
+
+.bottom-indicator {
+  width: 750rpx;
+  height: 68rpx;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.indicator-bar {
+  width: 268rpx;
+  height: 10rpx;
+  background: black;
+  border-radius: 200rpx;
+}

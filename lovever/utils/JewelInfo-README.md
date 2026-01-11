@@ -1,4 +1,4 @@
-# JewelInfo 全局数据管理系统
+# Jewel 全局数据管理系统
 
 ## 概述
 
@@ -6,10 +6,10 @@ JewelInfo 是一个用于管理首饰定制信息的全局数据系统，支持�
 
 ## 数据结构
 
-### JewelInfo 接口
+### Jewel 接口
 
 ```typescript
-interface JewelInfo {
+interface Jewel {
   // 参考产品
   referProduct?: {
     id: string;
@@ -250,8 +250,8 @@ Page({
 
 | 方法 | 描述 | 参数 | 返回值 |
 |------|------|------|--------|
-| `setJewelInfo()` | 设置首饰信息 | `Partial<JewelInfo>` | `void` |
-| `getJewelInfo()` | 获取首饰信息 | 无 | `JewelInfo \| undefined` |
+| `setJewelInfo()` | 设置首饰信息 | `Partial<Jewel>` | `void` |
+| `getJewelInfo()` | 获取首饰信息 | 无 | `Jewel \| undefined` |
 | `clearJewelInfo()` | 清空首饰信息 | 无 | `void` |
 | `buildJewelInfoFromPageData()` | 从页面数据构建 | `pageData: any` | `void` |
 | `setRingOptions()` | 设置戒指选项 | `RingOptionsSection[]` | `void` |

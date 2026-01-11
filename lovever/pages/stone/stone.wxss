@@ -1,27 +1,29 @@
 /* stone.wxss */
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/common-layout.wxss";
 
-.stone-container {
-  width: 100vw;
+page {
+  width: 100%;
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
   height: 100vh;
   position: relative;
   background: white;
-  overflow: hidden;
-  color: #000000;
 }
 
 /* 主内容区 */
-.content {
-  position: absolute;
-  left: 0;
-  top: 142px;
-  width: 100%;
-  height: calc(100vh - 142px);
-  z-index: 5;
-  overflow-y: auto;
+.main-content {
   display: flex;
   flex-direction: column;
   background: white;
+  padding-bottom: 120rpx;
 }
 
 /* 宝石图片展示区 */
@@ -336,55 +338,4 @@
   border: none;
 }
 
-/* 底部操作区 */
-.bottom-actions {
-  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-}
-
-.action-group {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.action-btn-large {
-  width: 80%;
-  height: 88rpx;
-  background: linear-gradient(0deg, #000000 0%, #000000 100%);
-  border-radius: 44rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-}
-
-.action-btn-large:active {
-  transform: scale(0.98);
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
-}
-
-.action-btn-large text {
-  color: white;
-  font-size: 32rpx;
-  font-family: 'Alibaba PuHuiTi 2.0';
-  font-weight: 600;
-  letter-spacing: 0.8rpx;
-}
-
-/* 底部安全区域指示器 */
-.bottom-indicator {
-  width: 134rpx;
-  height: 5rpx;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 100rpx;
-  opacity: 0.3;
-}
+/* 底部操作栏已移至 bottom-actions 通用组件 */

@@ -1,0 +1,124 @@
+/* mine.wxss */
+@import "../../styles/common-layout.wxss";
+
+page {
+  width: 100%;
+  height: 100vh;
+  background: #f5f5f5;
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: #f5f5f5;
+}
+
+/* 主内容区 */
+.main-content {
+  background: #f5f5f5;
+}
+
+/* 用户信息区域 */
+.user-section {
+  width: 100%;
+  padding: 48rpx 24rpx 32rpx;
+  background: linear-gradient(135deg, #fff 0%, #f8f8f8 100%);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar-container {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  overflow: hidden;
+  background: #f0f0f0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.username {
+  color: #000000;
+  font-size: 36rpx;
+  font-weight: 700;
+  font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+}
+
+.user-desc {
+  color: #666666;
+  font-size: 24rpx;
+  font-weight: 400;
+}
+
+/* 功能菜单区域 */
+.menu-section {
+  width: 100%;
+  padding: 24rpx;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 32rpx 24rpx;
+  margin-bottom: 16rpx;
+  background: white;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+  background: #fafafa;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.menu-title {
+  color: #000000;
+  font-size: 28rpx;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+}
+
+.menu-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 2rpx solid #999999;
+  border-right: 2rpx solid #999999;
+  transform: rotate(45deg);
+}

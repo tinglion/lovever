@@ -5,6 +5,21 @@ export interface ApiResponse<T> {
   data: T;
 }
 
+import { 
+  getStoneShapeOptions, 
+  getRingMaterialOptions, 
+  getStoneColorOptions, 
+  getStoneClarityOptions, 
+  getStoneCutOptions,
+  getFluorescenceOptions,
+  getCrownStyleOptions,
+  getRingStyleOptions,
+  StoneColor,
+  StoneClarity,
+  StoneCut,
+  StoneFluorescence
+} from "./enum";
+
 // 戒指选项接口定义
 export interface RingOptionItem {
   id: string;
@@ -62,19 +77,31 @@ export async function getRingOptions(): Promise<RingOptionsSection[]> {
 
 // 默认戒指选项配置（作为fallback）
 function getDefaultRingOptions(): RingOptionsSection[] {
+  // 使用标准枚举配置
+  const stoneShapeOptions = getStoneShapeOptions();
+  const ringMaterialOptions = getRingMaterialOptions();
+  const stoneColorOptions = getStoneColorOptions();
+  const stoneClarityOptions = getStoneClarityOptions();
+  const stoneCutOptions = getStoneCutOptions();
+  const fluorescenceOptions = getFluorescenceOptions();
+  const crownStyleOptions = getCrownStyleOptions();
+  const ringStyleOptions = getRingStyleOptions();
+
   return [
     {
       id: "stoneShape",
       title: "主石形状",
       type: "icon",
       selected: "circle",
-      options: [
-        { id: "circle", name: "圆形", iconClass: "circle" },
-        { id: "princess", name: "公主切", iconClass: "square" },
-        { id: "cushion", name: "垫形", iconClass: "cushion" },
-        { id: "emerald", name: "雷迪恩形", iconClass: "emerald" },
-        { id: "oval", name: "椭圆形", iconClass: "oval" },
-      ],
+      options: stoneShapeOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        iconClass: opt.key === 'circle' ? 'circle' : 
+                  opt.key === 'princess' ? 'square' :
+                  opt.key === 'cushion' ? 'cushion' :
+                  opt.key === 'emerald' ? 'emerald' :
+                  opt.key === 'oval' ? 'oval' : 'circle'
+      })),
     },
     {
       id: "stoneWeight",
@@ -89,56 +116,98 @@ function getDefaultRingOptions(): RingOptionsSection[] {
       ],
     },
     {
+      id: "stoneColor",
+      title: "宝石颜色",
+      type: "icon",
+      selected: StoneColor.H,
+      options: stoneColorOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        iconClass: "color"
+      })),
+    },
+    {
+      id: "stoneClarity",
+      title: "宝石净度",
+      type: "icon", 
+      selected: StoneClarity.VS2,
+      options: stoneClarityOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        iconClass: "clarity"
+      })),
+    },
+    {
+      id: "stoneCut",
+      title: "宝石切工",
+      type: "icon",
+      selected: StoneCut.VERY_GOOD,
+      options: stoneCutOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        iconClass: "cut"
+      })),
+    },
+    {
       id: "crownStyle",
       title: "戒冠造型",
       type: "icon",
       selected: "four-prong",
-      options: [
-        { id: "four-prong", name: "四爪镶", image: "/assets/images/cat_stone.svg" },
-        { id: "six-prong", name: "六爪镶", image: "/assets/images/cat_stone.svg" },
-        { id: "classic", name: "经典", image: "/assets/images/cat_stone.svg" },
-        { id: "pave", name: "围镶", image: "/assets/images/cat_stone.svg" },
-        { id: "unique", name: "奇异", image: "/assets/images/cat_stone.svg" },
-      ],
+      options: crownStyleOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        image: "/assets/images/cat_stone.svg"
+      })),
     },
     {
       id: "crownMaterial",
       title: "戒冠材质",
       type: "icon",
       selected: "14k-white",
-      options: [
-        { id: "14k-white", name: "14k白金", karat: "14", colorClass: "white-gold" },
-        { id: "14k-yellow", name: "14k黄金", karat: "14", colorClass: "yellow-gold" },
-        { id: "14k-rose", name: "14k玫瑰金", karat: "14", colorClass: "rose-gold" },
-        { id: "18k-white", name: "18k白金", karat: "18", colorClass: "white-gold" },
-        { id: "18k-yellow", name: "18k黄金", karat: "18", colorClass: "yellow-gold" },
-      ],
+      options: ringMaterialOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        karat: opt.value.includes('14k') ? "14" : "18",
+        colorClass: opt.value.includes('white') ? "white-gold" :
+                   opt.value.includes('yellow') ? "yellow-gold" :
+                   opt.value.includes('rose') ? "rose-gold" : "white-gold"
+      })),
     },
     {
       id: "ringStyle",
       title: "戒圈造型",
       type: "icon",
       selected: "single-diamond",
-      options: [
-        { id: "single-diamond", name: "单钻", image: "/assets/images/cat_ring.svg" },
-        { id: "french-micro", name: "法式微镶", image: "/assets/images/cat_ring.svg" },
-        { id: "tiger-claw", name: "虎爪镶", image: "/assets/images/cat_ring.svg" },
-        { id: "nail-set", name: "起钉镶", image: "/assets/images/cat_ring.svg" },
-        { id: "knife-single", name: "刀锋单钻", image: "/assets/images/cat_ring.svg" },
-      ],
+      options: ringStyleOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        image: "/assets/images/cat_ring.svg"
+      })),
     },
     {
       id: "ringMaterial",
       title: "戒圈材质",
       type: "icon",
       selected: "ring-14k-white",
-      options: [
-        { id: "ring-14k-white", name: "14k白金", karat: "14", colorClass: "white-gold" },
-        { id: "ring-14k-yellow", name: "14k黄金", karat: "14", colorClass: "yellow-gold" },
-        { id: "ring-14k-rose", name: "14k玫瑰金", karat: "14", colorClass: "rose-gold" },
-        { id: "ring-18k-white", name: "18k白金", karat: "18", colorClass: "white-gold" },
-        { id: "ring-18k-yellow", name: "18k黄金", karat: "18", colorClass: "yellow-gold" },
-      ],
+      options: ringMaterialOptions.map(opt => ({
+        id: `ring-${opt.key}`,
+        name: opt.label,
+        karat: opt.value.includes('14k') ? "14" : "18",
+        colorClass: opt.value.includes('white') ? "white-gold" :
+                   opt.value.includes('yellow') ? "yellow-gold" :
+                   opt.value.includes('rose') ? "rose-gold" : "white-gold"
+      })),
+    },
+    {
+      id: "stoneFluorescence",
+      title: "宝石荧光",
+      type: "icon",
+      selected: StoneFluorescence.NONE,
+      options: fluorescenceOptions.map(opt => ({
+        id: opt.key,
+        name: opt.label,
+        iconClass: "fluorescence"
+      })),
     },
     {
       id: "engraving",

@@ -3,13 +3,11 @@
 // app.ts
 import { RingOptionsSection } from "./utils/api";
 import type { IAppOption } from "../typings";
-import type { Jewel } from "../typings/domain";
 
 App<IAppOption>({
   globalData: {
     userInfo: undefined,
     jewelInfo: undefined,
-    jewel: undefined,
     ringOptions: undefined,
     favorites: [],
     cart: [],
@@ -27,8 +25,8 @@ App<IAppOption>({
     logs.unshift(Date.now())
     wx.setStorageSync('logs', logs)
 
-    // 初始化全局数据
-    this.globalData = {};
+    // 不要重置 globalData，保持初始数据结构
+    // this.globalData = {};  // 这行会导致数据丢失
 
     // 登录
     wx.login({
@@ -39,14 +37,14 @@ App<IAppOption>({
     })
   },
   
-  // 设置首饰信息 (兼容旧的 JewelInfo)
+  // 设置首饰信息
   setJewelInfo(jewelInfo: any) {
     this.globalData.jewelInfo = { ...this.globalData.jewelInfo, ...jewelInfo };
     // 同时保存到本地存储，确保跨页面数据持久化
     wx.setStorageSync('jewelInfo', this.globalData.jewelInfo);
   },
   
-  // 获取首饰信息 (兼容旧的 JewelInfo)
+  // 获取首饰信息
   getJewelInfo(): any | undefined {
     if (!this.globalData.jewelInfo) {
       // 从本地存储恢复
@@ -61,36 +59,7 @@ App<IAppOption>({
     wx.removeStorageSync('jewelInfo');
   },
   
-  // 设置完整的首饰信息 (新的 Jewel 接口)
-  setJewel(jewel: Partial<Jewel>) {
-    // 确保 referProduct 是必需的
-    const currentJewel = this.globalData.jewel || {};
-    const updatedJewel: Partial<Jewel> = {
-      ...currentJewel,
-      ...jewel,
-    };
-    
-    // 确保 referProduct 存在（如果有的话）
-    if (updatedJewel.referProduct) {
-      this.globalData.jewel = updatedJewel as Jewel;
-      wx.setStorageSync('jewel', this.globalData.jewel);
-    }
-  },
-  
-  // 获取完整的首饰信息 (新的 Jewel 接口)
-  getJewel(): Jewel | undefined {
-    if (!this.globalData.jewel) {
-      // 从本地存储恢复
-      this.globalData.jewel = wx.getStorageSync('jewel');
-    }
-    return this.globalData.jewel;
-  },
-  
-  // 清空完整的首饰信息
-  clearJewel() {
-    this.globalData.jewel = undefined;
-    wx.removeStorageSync('jewel');
-  },
+
   
   // 设置戒指选项配置
   setRingOptions(options: RingOptionsSection[]) {

@@ -2,7 +2,8 @@
   "usingComponents": {
     "bg-decoration": "../../components/bg-decoration/bg-decoration",
     "header-nav": "../../components/header-nav/header-nav",
-    "steps-indicator": "../../components/steps-indicator/steps-indicator"
+    "steps-indicator": "../../components/steps-indicator/steps-indicator",
+    "bottom-actions": "../../components/bottom-actions/bottom-actions"
   },
   "navigationBarTitleText": "宝石详情",
   "navigationStyle": "custom"

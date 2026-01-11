@@ -1,13 +1,13 @@
 <!-- stone.wxml -->
-<view class="stone-container">
+<view class="page">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch"></header-nav>
+  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
-  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="宝石细节" show-back-arrow="{{true}}"></steps-indicator>
+  <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="宝石细节" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
-  <view class="content">
+  <view class="main-content">
     <!-- 加载状态 -->
     <view class="loading-container" wx:if="{{loading}}">
       <view class="loading-text">加载中...</view>
@@ -18,11 +18,11 @@
       <button class="retry-btn" bindtap="retryLoad">重试</button>
     </view>
     <!-- 宝石内容 -->
-    <view class="stone-content" wx:if="{{!loading && !error && stoneData}}">
+    <view class="stone-content" wx:if="{{!loading && !error && stoneProduct}}">
       <!-- 宝石图片展示区 -->
       <view class="stone-image-section">
         <view class="stone-image-container">
-          <image class="stone-main-image" src="{{stoneData.image}}" mode="aspectFit"></image>
+          <image class="stone-main-image" src="{{stoneProduct.image}}" mode="aspectFit"></image>
         </view>
       </view>
       <!-- 宝石选择工具栏 -->
@@ -52,40 +52,150 @@
       <view class="stone-info">
         <!-- 标签 -->
         <view class="stone-tags">
-          <view class="tag" wx:for="{{stoneData.tags}}" wx:key="index">
+          <view class="tag" wx:for="{{stoneProduct.tags}}" wx:key="index">
             <text>{{item}}</text>
           </view>
         </view>
         <!-- 标题和规格 -->
         <view class="stone-title-section">
-          <view class="stone-title">{{stoneData.title}}</view>
+          <view class="stone-title">{{stoneProduct.title}}</view>
           <view class="stone-specs">
-            <text class="spec-item">{{stoneData.color}}</text>
-            <text class="spec-item">{{stoneData.clarity}}</text>
-            <text class="spec-item">{{stoneData.cut}}</text>
+            <text class="spec-item">{{stoneProduct.color}}</text>
+            <text class="spec-item">{{stoneProduct.clarity}}</text>
+            <text class="spec-item">{{stoneProduct.cut}}</text>
           </view>
-          <view class="stone-price">${{stoneData.price}}</view>
+          <view class="stone-price">${{stoneProduct.price}}</view>
         </view>
         <!-- 宝石描述 -->
         <view class="stone-description">
           <view class="section-title">
             <text>宝石描述</text>
-            <text class="sku-text">SKU {{stoneData.sku}}</text>
+            <text class="sku-text">SKU {{stoneProduct.sku}}</text>
           </view>
-          <text class="description-text">{{stoneData.description}}</text>
+          <text class="description-text">{{stoneProduct.description}}</text>
         </view>
         <!-- 宝石信息表 -->
         <view class="stone-details">
           <view class="section-title">宝石信息</view>
           <view class="details-table">
-            <view class="table-row" wx:for="{{stoneData.details}}" wx:key="name">
-              <view class="table-cell {{item.highlighted ? 'highlighted' : ''}}">
-                <text class="cell-label">{{item.name}}</text>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">证书</text>
               </view>
-              <view class="table-cell {{item.highlighted ? 'highlighted' : ''}}">
-                <text class="cell-value {{item.clickable ? 'clickable' : ''}}" bindtap="{{item.clickable ? 'viewCertificate' : ''}}">
-                  {{item.value}}
-                </text>
+              <view class="table-cell highlighted">
+                <text class="cell-value clickable" bindtap="viewCertificate">查看证书</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">形状</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.shape}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">克拉</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.carat}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">颜色</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.color}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">净度</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.clarity}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">切工</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.cut}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">抛光</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.polish}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">对称</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.symmetry}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">荧光</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.fluorescence}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">台面</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.table}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">底小面</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.pavilion}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">深度</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.depth}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">腰棱</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.girdle}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell">
+                <text class="cell-label">长/宽</text>
+              </view>
+              <view class="table-cell">
+                <text class="cell-value">{{stoneProduct.stoneInfo.dimensions}}</text>
+              </view>
+            </view>
+            <view class="table-row">
+              <view class="table-cell highlighted">
+                <text class="cell-label">长/宽比</text>
+              </view>
+              <view class="table-cell highlighted">
+                <text class="cell-value">{{stoneProduct.stoneInfo.ratio}}</text>
               </view>
             </view>
           </view>
@@ -94,11 +204,9 @@
     </view>
   </view>
   <!-- 底部操作栏 -->
-  <view class="bottom-actions">
-    <view class="action-group">
-      <view class="action-btn-large" bindtap="onActionClick">
-        <text>搭配这颗宝石</text>
-      </view>
-    </view>
-  </view>
+  <bottom-actions 
+    showRoundButton="{{false}}"
+    mainButtonText="搭配这颗宝石"
+    bind:mainButtonClick="onActionClick">
+  </bottom-actions>
 </view>

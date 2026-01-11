@@ -1,0 +1,15 @@
+<!-- options-drawer.wxml -->
+<view class="options-drawer" style="{{topStyle}} {{heightStyle}}" catchtap="noop">
+  <view class="drawer-header" catchtouchmove="handleDrawerMove" bindtouchend="handleDrawerEnd">
+    <view class="handle-bar {{isExpanded ? 'expanded' : ''}}"></view>
+  </view>
+  <scroll-view class="drawer-content" scroll-y="true" enhanced="true" show-scrollbar="{{showScrollbar}}" bounces="{{true}}">
+    <!-- 内容插槽 -->
+    <view class="slot-wrapper">
+      <!-- 默认插槽 - 页面内容会插入这里 -->
+      <slot></slot>
+    </view>
+  </scroll-view>
+</view>
+<!-- 遮罩层 -->
+<view class="drawer-mask" wx:if="{{visible && showMask}}" bindtap="toggleDrawer"></view>

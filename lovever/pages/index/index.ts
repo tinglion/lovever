@@ -3,13 +3,14 @@
 // index.ts
 import { loadProductsAsync } from "../../mock/products";
 import { globalData } from "../../utils/globalData";
+import { getInitialLayoutData } from "../../utils/layoutHelper";
 
 Page({
   data: {
     activeCategory: "diamond",
     activeIcon: "ring",
-    headerHeight: 100, // 默认头部高度
-    headerTop: 0, // 头部顶部位置
+    // 布局相关 - 使用布局辅助工具初始化
+    ...getInitialLayoutData({ hasSteps: false, headerSpacing: 12 }),
     imageHeights: {} as Record<string, number>,
     productsList: [[], []] as Array<Array<AnyProduct>>,
     showFilterDrawer: false,
@@ -17,8 +18,8 @@ Page({
     filterOptions: {
       shapes: [
         { id: "round", name: "圆形", active: true, icon: "circle" },
-        { id: "princess", name: "公主切", active: false, icon: "square" },
-        { id: "cushion", name: "垫形", active: false, icon: "cushion" },
+        { id: "princess", name: "公主方形", active: false, icon: "square" },
+        { id: "cushion", name: "枕形", active: false, icon: "cushion" },
         { id: "radiant", name: "雷迪恩形", active: false, icon: "radiant" },
         { id: "oval", name: "椭圆形", active: false, icon: "oval" },
       ],
@@ -45,10 +46,16 @@ Page({
 
   // 接收头部组件传递的尺寸信息
   onHeaderReady(e: any) {
-    const { headerHeight, headerTop } = e.detail;
+    const { headerBottom } = e.detail;
+    const spacing = 12; // index 页面有额外间距
     this.setData({
-      headerHeight: headerHeight || 100,
-      headerTop: headerTop || 0,
+      headerBottom,
+      contentTop: headerBottom + spacing,
+    });
+    console.log('Header 就绪 - 更新布局:', {
+      headerBottom,
+      spacing,
+      contentTop: headerBottom + spacing,
     });
   },
   async loadProducts(type: string | string[]) {
@@ -87,12 +94,12 @@ Page({
 
   // 选择图标
   async onIconTap(e: any) {
-    const type = e.currentTarget.dataset.type;
+    const icon = e.currentTarget.dataset.icon || e.currentTarget.dataset.type;
     this.setData({
-      activeIcon: type,
+      activeIcon: icon,
     });
 
-    this.loadProducts(type);
+    this.loadProducts(icon);
   },
 
   // 选择分类
@@ -197,7 +204,7 @@ Page({
 
     if (product) {
       // 使用简化版方法，直接设置珠宝信息
-      globalData.setJewelByProduct(product);
+      globalData.setJewelInfoByProduct(product);
 
       console.log("产品信息已保存到全局jewel:", product);
     }

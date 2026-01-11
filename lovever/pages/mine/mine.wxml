@@ -1,0 +1,42 @@
+<!-- mine.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <bg-decoration />
+  <!-- 头部导航 -->
+  <header-nav brand-name="LingLong" show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 用户信息区域 -->
+    <view class="user-section">
+    <view class="user-info">
+      <view class="avatar-container" bindtap="onAvatarTap">
+        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="user-details">
+        <text class="username" bindtap="onUsernameTap">{{userInfo.username}}</text>
+        <text class="user-desc">点击编辑个人信息</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单列表 -->
+  <view class="menu-section">
+    <view
+      wx:for="{{menuList}}"
+      wx:key="id"
+      class="menu-item"
+      bindtap="onMenuTap"
+      data-id="{{item.id}}"
+      data-url="{{item.url}}"
+    >
+      <view class="menu-left">
+        <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="menu-title">{{item.title}}</text>
+      </view>
+      <view class="menu-right">
+        <view class="menu-arrow"></view>
+      </view>
+    </view>
+  </view>
+  </view>
+</view>

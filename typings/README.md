@@ -95,19 +95,19 @@ const status: OrderStatus = OrderStatus.PENDING;
 在 `app.ts` 中实现类型安全的全局数据管理：
 
 ```typescript
-import { IAppOption, Jewel } from '../typings';
+import { IAppOption } from '../typings';
 
 App<IAppOption>({
   globalData: {
-    jewel: undefined, // 类型为 Jewel | undefined
+    jewelInfo: undefined, // 统一使用 jewelInfo
   },
   
-  setJewel(jewel: Jewel): void {
-    this.globalData.jewel = jewel;
+  setJewelInfo(jewelInfo: any): void {
+    this.globalData.jewelInfo = jewelInfo;
   },
   
-  getJewel(): Jewel | undefined {
-    return this.globalData.jewel;
+  getJewelInfo(): any | undefined {
+    return this.globalData.jewelInfo;
   }
 });
 ```

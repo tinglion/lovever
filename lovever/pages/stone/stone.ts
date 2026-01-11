@@ -3,33 +3,47 @@ import { getStoneProduct } from "../../mock/products";
 
 import { globalData } from "../../utils/globalData";
 
-// 扩展 StoneProduct 接口，添加需要的属性
-interface ExtendedStoneProduct extends StoneProduct {
-  name?: string;
-  certificate?: string;
-  shape?: string;
-  carat?: string;
-  polish?: string;
-  symmetry?: string;
-  fluorescence?: string;
-  table?: string;
-  pavilion?: string;
-  depth?: string;
-  girdle?: string;
-  dimensions?: string;
-  ratio?: string;
-}
-
 Page({
   data: {
-    stoneData: null as ExtendedStoneProduct | null,
+    // 布局相关
+    contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
+    headerBottom: 44, // header 底部位置 (默认值)
+    currentStep: 1,
+
+    stoneProduct: null as StoneProduct | null,
     loading: true,
     error: false,
   },
 
   onLoad(options: any) {
     console.log("Stone page loaded", options);
-    this.loadStoneData(options.id || 100); // 默认使用第一个宝石的ID
+    this.loadStoneData(options.id); // 默认使用第一个宝石的ID
+  },
+
+  // 接收头部组件传递的尺寸信息
+  onHeaderReady(e: any) {
+    const { headerBottom } = e.detail;
+    this.setData({ headerBottom }); // 保存 headerBottom 供 steps-indicator 使用
+    this.updateContentTop(headerBottom, this.data.contentTop - 44); // 减去默认 header 高度,得到 steps 高度
+  },
+
+  // 接收步骤指示器组件传递的尺寸信息
+  onStepsReady(e: any) {
+    const { stepsHeight } = e.detail;
+    this.updateContentTop(this.data.contentTop - 42, stepsHeight); // 减去默认 steps 高度
+  },
+
+  // 更新主内容区顶部位置
+  updateContentTop(headerBottom?: number, stepsHeight?: number) {
+    const actualHeaderBottom = headerBottom !== undefined ? headerBottom : 44;
+    const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
+    const newContentTop = actualHeaderBottom + actualStepsHeight;
+
+    console.log('更新主内容区位置:', { headerBottom: actualHeaderBottom, stepsHeight: actualStepsHeight, contentTop: newContentTop });
+
+    this.setData({
+      contentTop: newContentTop
+    });
   },
 
   loadStoneData(id: number) {
@@ -39,13 +53,10 @@ Page({
       const stoneProduct = getStoneProduct(id);
       if (stoneProduct) {
         this.setData({
-          stoneData: stoneProduct,
+          stoneProduct: stoneProduct,
           loading: false,
           error: false,
         });
-
-        // 保存石头信息到全局数据
-        this.saveStoneInfoToGlobal(stoneProduct);
       } else {
         this.setData({
           loading: false,
@@ -127,41 +138,17 @@ Page({
 
   // 保存石头信息到全局数据
   saveStoneInfoToGlobal(stoneProduct: StoneProduct) {
-    if(!stoneProduct.stoneInfo){
-      return
+    if (!stoneProduct.stoneInfo) {
+      return;
     }
     try {
-      // 使用新的数据结构更新石头信息
-      globalData.updateStoneInfo({
-        // 优先使用新结构中的stoneInfo，如果没有则从现有属性中提取
-        certificate:
-          stoneProduct.stoneInfo.certificate || (stoneProduct as ExtendedStoneProduct).certificate || "查看证书",
-        certificateUrl: stoneProduct.stoneInfo.certificateUrl || "#",
-        shape: stoneProduct.stoneInfo.shape || (stoneProduct as ExtendedStoneProduct).shape || "圆形",
-        carat: stoneProduct.stoneInfo.carat || (stoneProduct as ExtendedStoneProduct).carat || "1.00",
-        color: stoneProduct.stoneInfo.color || stoneProduct.color || "H",
-        clarity: stoneProduct.stoneInfo.clarity || stoneProduct.clarity || "VS2",
-        cut: stoneProduct.stoneInfo.cut || stoneProduct.cut || "Very Good",
-        polish: stoneProduct.stoneInfo.polish || (stoneProduct as ExtendedStoneProduct).polish || "Excellent",
-        symmetry: stoneProduct.stoneInfo.symmetry || (stoneProduct as ExtendedStoneProduct).symmetry || "Excellent",
-        fluorescence:
-          stoneProduct.stoneInfo.fluorescence || (stoneProduct as ExtendedStoneProduct).fluorescence || "无",
-        table: stoneProduct.stoneInfo.table || (stoneProduct as ExtendedStoneProduct).table || "71.0",
-        pavilion: stoneProduct.stoneInfo.pavilion || (stoneProduct as ExtendedStoneProduct).pavilion || "尖",
-        depth: stoneProduct.stoneInfo.depth || (stoneProduct as ExtendedStoneProduct).depth || "78.0",
-        girdle: stoneProduct.stoneInfo.girdle || (stoneProduct as ExtendedStoneProduct).girdle || "刻面稍厚到厚",
-        dimensions:
-          stoneProduct.stoneInfo.dimensions || (stoneProduct as ExtendedStoneProduct).dimensions || "5.13x5.13x4 mm",
-        ratio: stoneProduct.stoneInfo.ratio || (stoneProduct as ExtendedStoneProduct).ratio || "1.00",
-        origin: stoneProduct.stoneInfo.origin || "天然",
-        treatment: stoneProduct.stoneInfo.treatment || "无",
-      });
+      globalData.updateReferStone(stoneProduct);
 
-      // 更新产品引用信息
-      globalData.updateJewelReferProduct(stoneProduct);
+      // 直接使用 stoneInfo 更新石头信息
+      globalData.updateStoneInfo(stoneProduct.stoneInfo);
 
-      console.log("石头信息已保存到全局数据（新结构）");
-      console.log("完整的珠宝信息:", globalData.getJewel());
+      console.log("石头信息已保存到全局数据");
+      console.log("完整的首饰信息:", globalData.getJewelInfo());
     } catch (error) {
       console.error("保存石头信息失败:", error);
     }
@@ -171,8 +158,8 @@ Page({
     console.log("Action button clicked - 跳转到完成页面");
 
     // 确保石头信息已保存到全局数据
-    if (this.data.stoneData) {
-      this.saveStoneInfoToGlobal(this.data.stoneData);
+    if (this.data.stoneProduct) {
+      this.saveStoneInfoToGlobal(this.data.stoneProduct);
     }
 
     // 直接跳转到完成页面 (jewel页面)

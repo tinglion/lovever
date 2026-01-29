@@ -18,7 +18,8 @@ import {
   getRingStyleName,
 } from "../utils/enum";
 
-const host = "https://sting-test.oss-cn-beijing.aliyuncs.com";
+// const OSS_HOST = "https://sting-test.oss-cn-beijing.aliyuncs.com";
+const OSS_HOST = "https://sting-test2.oss-cn-wulanchabu.aliyuncs.com";
 
 // 生成1000~100000之间的随机数
 function generateRandomPrice(): number {
@@ -66,7 +67,7 @@ const productsAll: AnyProduct[] = [
     id: 1,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 3.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 3.png",
     hasHeartIcon: true,
     sku: "S08W14H01W14B",
     price: 28800,
@@ -80,7 +81,7 @@ const productsAll: AnyProduct[] = [
     id: 2,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 9.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H02W14B",
     price: 25800,
@@ -94,7 +95,7 @@ const productsAll: AnyProduct[] = [
     id: 3,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 8.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H03W14B",
     price: 35800,
@@ -122,7 +123,7 @@ const productsAll: AnyProduct[] = [
     id: 5,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 9.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H05W14B",
     price: 22800,
@@ -136,7 +137,7 @@ const productsAll: AnyProduct[] = [
     id: 6,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 8.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H06W14B",
     price: 30800,
@@ -165,7 +166,7 @@ const productsAll: AnyProduct[] = [
     id: 8,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 9.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H08W14B",
     price: 48800,
@@ -179,7 +180,7 @@ const productsAll: AnyProduct[] = [
     id: 9,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 8.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 8.png",
     hasHeartIcon: true,
     sku: "S08W14H09W14B",
     price: 32800,
@@ -193,7 +194,7 @@ const productsAll: AnyProduct[] = [
     id: 10,
     type: ProductType.RING,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/image 9.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/image 9.png",
     hasHeartIcon: true,
     sku: "S08W14H10W14B",
     price: 42800,
@@ -255,7 +256,7 @@ for (let i = 0; i < 10; i++) {
     id: i + 100,
     type: ProductType.STONE,
     boxType: BoxType.IMAGE,
-    image: host + "/aid/lovever/assets/images/stone_001.png",
+    image: OSS_HOST + "/aid/lovever/assets/images/stone_001.png",
     title: `GL ${carat} 克拉 ${stoneInfo.color}-${stoneInfo.clarity} ${stoneInfo.cut}切工${stoneInfo.shape}钻石`,
     price: generateRandomPrice(),
     originalPrice: Math.floor(generateRandomPrice() * 1.2),

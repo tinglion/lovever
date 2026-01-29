@@ -2,7 +2,7 @@
 
 // 底层基础信息接口
 
-// 设计信息
+// 设计信息（匹配API返回的design_obj）
 interface Design {
   stoneShape: string;
   stoneWeight: string;
@@ -26,7 +26,7 @@ interface Customization {
   additionalPrice?: number;
 }
 
-// 宝石详细信息
+// 宝石详细信息（匹配API返回的stone_obj和stone_list）
 interface StoneInfo {
   certificate: string;
   certificateUrl?: string;
@@ -46,9 +46,11 @@ interface StoneInfo {
   ratio: string;
   origin?: string;
   treatment?: string;
+  description?: string;
 }
 
 // 基础产品接口 - 包含Design和StoneInfo以及其他基础属性
+// 匹配API返回的product_list结构
 interface Product {
   // 基础标识
   id: string | number;
@@ -58,8 +60,10 @@ interface Product {
   // 展示内容
   boxType: BoxType;
   image?: string;
+  images?: string[];  // 多图支持
   content?: string;
   title?: string;
+  name?: string;      // 产品名称
   description?: string;
 
   // 价格信息
@@ -72,14 +76,20 @@ interface Product {
   aiGenerated?: boolean;
   tags?: string[];
   isActive?: boolean;
+  status?: number;
+  sortOrder?: number;
 
   // 时间信息
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
 
   // 包含设计信息和宝石信息
   designInfo?: DesignInfo;
   stoneInfo?: StoneInfo;
+
+  // 关联ID（从API返回）
+  designId?: number;
+  stoneId?: number;
 }
 
 interface StoneProduct extends Product {

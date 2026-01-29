@@ -59,13 +59,16 @@
           <block wx:if="{{item.type === 'stone'}}">
             <view class="product-image">
               <image src="{{item.image}}" mode="widthFix" bindload="onImageLoad" data-id="{{item.id}}" />
-              <!-- <view class="ai-tag">
+              <view wx:if="{{item.hasHeartIcon}}" class="ai-tag">
                 <view class="heart-icon-small fa-heart" style="color: #888"></view>
-              </view> -->
+              </view>
             </view>
             <view class="product-info">
-              <view class="product-name">{{item.name}}</view>
-              <view class="product-price">￥{{item.price}}元</view>
+              <view class="product-name">{{item.name || item.title || '钻石'}}</view>
+              <view class="product-price" wx:if="{{item.price > 0}}">￥{{item.price}}元</view>
+              <view class="product-desc" wx:if="{{item.stoneInfo.carat}}">
+                {{item.stoneInfo.carat}}ct {{item.stoneInfo.color}} {{item.stoneInfo.clarity}}
+              </view>
             </view>
           </block>
           <!-- 图片产品 -->

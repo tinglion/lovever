@@ -13,6 +13,12 @@
       <view class="ring-container-circle">
         <image class="ring-image" src="{{jewelInfo.image}}" mode="aspectFit"></image>
       </view>
+      <!-- 缩略图列表 -->
+      <view class="thumbnail-list">
+        <view wx:for="{{ringThumbnails}}" wx:key="id" class="thumbnail-item {{item.selected ? 'selected' : ''}}" bindtap="selectRingThumbnail" data-index="{{index}}">
+          <image class="thumbnail-image" src="{{item.image}}" mode="aspectFill"></image>
+        </view>
+      </view>
     </view>
     <!-- 抽拉式选项面板 -->
     <options-drawer 
@@ -28,13 +34,13 @@
           <view wx:for="{{optionsSections}}" wx:key="id" class="option-section">
             <view class="option-title">{{item.title}}</view>
             <view class="option-list shape-list" wx:if="{{item.type === 'icon' && item.id === 'stoneShape'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="shape-item {{item.selected === option.id ? 'active' : 'disabled'}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="shape-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
                 <view class="shape-{{option.iconClass}}"></view>
                 <view class="shape-label">{{option.name}}</view>
               </view>
             </view>
             <view class="option-list" wx:elif="{{item.type === 'icon'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : ''}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
                 <image class="style-image" src="{{option.image}}" mode="aspectFit" wx:if="{{option.image}}"></image>
                 <view class="material-circle {{option.colorClass}}" wx:if="{{option.colorClass}}">
                   <text class="material-text">{{option.karat}}</text>
@@ -43,7 +49,7 @@
               </view>
             </view>
             <view class="weight-options" wx:if="{{item.type === 'weight'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="weight-tag {{item.selected === option.id ? 'selected' : ''}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
+              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="weight-tag {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
                 {{option.label}}
               </view>
             </view>

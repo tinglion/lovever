@@ -1,26 +1,8 @@
 // ring.ts
-import { getRingOptions, RingOptionsSection } from "../../utils/api";
+import { createDefaultRingDesignInfo, getDefaultOptionValues, getMockProduct } from "../../mock/products";
+import { AI3DFilterParams, getRingOptions, RingOptionsSection } from "../../utils/api";
+import { mapDesignValueToOptionId as enumMapDesignValueToOptionId } from "../../utils/enum";
 import { globalData } from "../../utils/globalData";
-import { getMockProduct } from "../../mock/products";
-import { 
-  getStoneShapeName, 
-  getMetalTypeName,
-  getStoneColorName,
-  getStoneClarityName,
-  getStoneCutName,
-  getFluorescenceName,
-  getCrownStyleName,
-  getRingStyleName,
-  StoneShape,
-  MetalType,
-  StoneColor,
-  StoneClarity,
-  StoneCut,
-  StoneFluorescence,
-  CrownStyle,
-  RingStyle
-} from "../../utils/enum";
-import { createDefaultRingDesignInfo, getDefaultOptionValues } from "../../mock/products";
 
 Page({
   data: {
@@ -45,10 +27,11 @@ Page({
     isFavorite: false,
     is3DView: false,
 
-
-
     // 加载状态
     isLoadingOptions: false,
+
+    // 戒指缩略图列表
+    ringThumbnails: [] as Array<{ id: number; image: string; selected: boolean }>,
   },
 
   onLoad(options: any) {
@@ -56,6 +39,9 @@ Page({
 
     // 初始化本地jewelInfo并按优先级加载数据
     this.initJewelInfo(options);
+
+    // 初始化缩略图列表
+    this.initRingThumbnails();
 
     // 加载选项配置
     this.loadRingOptions().then(() => {
@@ -76,7 +62,7 @@ Page({
         this.setData({
           isDrawerVisible: true,
           // 强制触发视图更新
-          'optionsSections': [...this.data.optionsSections]
+          optionsSections: [...this.data.optionsSections],
         });
 
         setTimeout(() => {
@@ -105,10 +91,14 @@ Page({
     const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
     const newContentTop = actualHeaderBottom + actualStepsHeight;
 
-    console.log('更新主内容区位置:', { headerBottom: actualHeaderBottom, stepsHeight: actualStepsHeight, contentTop: newContentTop });
+    console.log("更新主内容区位置:", {
+      headerBottom: actualHeaderBottom,
+      stepsHeight: actualStepsHeight,
+      contentTop: newContentTop,
+    });
 
     this.setData({
-      contentTop: newContentTop
+      contentTop: newContentTop,
     });
   },
 
@@ -129,6 +119,10 @@ Page({
         console.log("优先级2: 从全局jewelInfo.referProduct加载数据");
         localJewelInfo.designInfo = localJewelInfo.referProduct.designInfo;
       }
+      // 确保使用本地图片路径
+      if (localJewelInfo.referProduct) {
+        localJewelInfo.referProduct.image = "/assets/images/cat_ring.svg";
+      }
     } else if (product) {
       console.log("优先级3: 从productId创建本地数据");
 
@@ -138,13 +132,21 @@ Page({
       // 获取初始化后的 jewelInfo
       localJewelInfo = globalData.getJewelInfo();
 
+      // 替换为本地图片路径
+      if (localJewelInfo.referProduct) {
+        localJewelInfo.referProduct.image = "/assets/images/cat_ring.svg";
+      }
+
       console.log("通过产品初始化的jewelInfo:", localJewelInfo);
     } else {
       console.log("优先级4: 创建默认珠宝信息");
       localJewelInfo = this.createDefaultJewelInfo();
     }
 
-    // 设置到本地data中
+    // 设置到本地data中，同步image字段
+    if (localJewelInfo.referProduct && localJewelInfo.referProduct.image) {
+      localJewelInfo.image = localJewelInfo.referProduct.image;
+    }
     this.setData({ jewelInfo: localJewelInfo });
   },
 
@@ -163,6 +165,68 @@ Page({
       },
       designInfo: this.createDefaultDesignInfo(),
     };
+  },
+
+  // 初始化缩略图列表
+  initRingThumbnails() {
+    const { jewelInfo } = this.data;
+
+    // 从 jewelInfo.referProduct.images 或 jewelInfo.images 中读取图片列表
+    const imageList = jewelInfo?.referProduct?.images || jewelInfo?.images || [];
+
+    // 如果没有图片列表，使用默认图片
+    if (imageList.length === 0) {
+      const defaultImages = [
+        "/assets/images/cat_ring.svg",
+        "/assets/images/cat_stone.svg",
+      ];
+      const thumbnails = defaultImages.map((img, idx) => ({
+        id: idx + 1,
+        image: img,
+        selected: idx === 0,
+      }));
+      // 默认显示第一张图片为主图
+      this.setData({
+        ringThumbnails: thumbnails,
+        "jewelInfo.image": defaultImages[0],
+        "jewelInfo.referProduct.image": defaultImages[0],
+      });
+      return;
+    }
+
+    // 使用实际的图片列表
+    const thumbnails = imageList.map((img: string, idx: number) => ({
+      id: idx + 1,
+      image: img,
+      selected: idx === 0,
+    }));
+    // 默认显示第一张图片为主图
+    this.setData({
+      ringThumbnails: thumbnails,
+      "jewelInfo.image": imageList[0],
+      "jewelInfo.referProduct.image": imageList[0],
+    });
+  },
+
+  // 选择缩略图
+  selectRingThumbnail(e: any) {
+    const index = e.currentTarget.dataset.index;
+    const selectedThumbnail = this.data.ringThumbnails[index];
+
+    console.log("选择缩略图:", selectedThumbnail);
+
+    // 更新选中状态
+    const updatedThumbnails = this.data.ringThumbnails.map((thumb, idx) => ({
+      ...thumb,
+      selected: idx === index,
+    }));
+
+    // 更新主图（同时更新jewelInfo.image和jewelInfo.referProduct.image）
+    this.setData({
+      ringThumbnails: updatedThumbnails,
+      "jewelInfo.image": selectedThumbnail.image,
+      "jewelInfo.referProduct.image": selectedThumbnail.image,
+    });
   },
 
   // 创建默认设计信息 - 使用枚举工具函数
@@ -187,18 +251,18 @@ Page({
         case "stoneWeight":
           selectedValue = this.mapDesignValueToOptionId(designInfo.stoneWeight, section) || "";
           break;
-        case "stoneColor":
-          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneColor, section) || "";
-          break;
-        case "stoneClarity":
-          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneClarity, section) || "";
-          break;
-        case "stoneCut":
-          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneCut, section) || "";
-          break;
-        case "stoneFluorescence":
-          selectedValue = this.mapDesignValueToOptionId(designInfo.stoneFluorescence, section) || "";
-          break;
+        // case "stoneColor":
+        //   selectedValue = this.mapDesignValueToOptionId(designInfo.stoneColor, section) || "";
+        //   break;
+        // case "stoneClarity":
+        //   selectedValue = this.mapDesignValueToOptionId(designInfo.stoneClarity, section) || "";
+        //   break;
+        // case "stoneCut":
+        //   selectedValue = this.mapDesignValueToOptionId(designInfo.stoneCut, section) || "";
+        //   break;
+        // case "stoneFluorescence":
+        //   selectedValue = this.mapDesignValueToOptionId(designInfo.stoneFluorescence, section) || "";
+        //   break;
         case "crownStyle":
           selectedValue = this.mapDesignValueToOptionId(designInfo.crownStyle, section) || "";
           break;
@@ -274,6 +338,7 @@ Page({
   },
 
   // 辅助方法：将designInfo中的值映射到选项的ID
+  // 使用 enum.ts 中的统一映射配置
   mapDesignValueToOptionId(designValue: any, section: any): string | null {
     if (!designValue || !section.options) {
       console.log(`mapDesignValueToOptionId: 缺少参数. designValue=${designValue}, options=${!!section.options}`);
@@ -284,7 +349,7 @@ Page({
 
     // 直接查找匹配的选项
     let matchedOption = section.options.find(
-      (opt: any) => opt.id === designValue || opt.name === designValue || opt.label === designValue
+      (opt: any) => opt.id === designValue || opt.name === designValue || opt.label === designValue,
     );
 
     if (matchedOption) {
@@ -298,7 +363,7 @@ Page({
         (opt.name && opt.name.includes(designValue)) ||
         designValue.includes(opt.name || "") ||
         (opt.label && opt.label.includes(designValue)) ||
-        designValue.includes(opt.label || "")
+        designValue.includes(opt.label || ""),
     );
 
     if (matchedOption) {
@@ -306,120 +371,40 @@ Page({
       return matchedOption.id;
     }
 
-    // 使用标准枚举的特殊映射规则
-    const specialMappings: Record<string, Record<string, string>> = {
-      stoneShape: {
-        [getStoneShapeName(StoneShape.ROUND)]: "circle",
-        [getStoneShapeName(StoneShape.PRINCESS)]: "princess",
-        [getStoneShapeName(StoneShape.OVAL)]: "oval",
-        [getStoneShapeName(StoneShape.CUSHION)]: "cushion",
-        [getStoneShapeName(StoneShape.EMERALD)]: "emerald",
-        [getStoneShapeName(StoneShape.ASSCHER)]: "asscher",
-        [getStoneShapeName(StoneShape.MARQUISE)]: "marquise",
-        [getStoneShapeName(StoneShape.PEAR)]: "pear",
-        [getStoneShapeName(StoneShape.HEART)]: "heart",
-        [getStoneShapeName(StoneShape.RADIANT)]: "radiant",
-      },
-      stoneColor: {
-        [getStoneColorName(StoneColor.D)]: StoneColor.D,
-        [getStoneColorName(StoneColor.E)]: StoneColor.E,
-        [getStoneColorName(StoneColor.F)]: StoneColor.F,
-        [getStoneColorName(StoneColor.G)]: StoneColor.G,
-        [getStoneColorName(StoneColor.H)]: StoneColor.H,
-        [getStoneColorName(StoneColor.I)]: StoneColor.I,
-        [getStoneColorName(StoneColor.J)]: StoneColor.J,
-      },
-      stoneClarity: {
-        [getStoneClarityName(StoneClarity.FL)]: StoneClarity.FL,
-        [getStoneClarityName(StoneClarity.IF)]: StoneClarity.IF,
-        [getStoneClarityName(StoneClarity.VVS1)]: StoneClarity.VVS1,
-        [getStoneClarityName(StoneClarity.VVS2)]: StoneClarity.VVS2,
-        [getStoneClarityName(StoneClarity.VS1)]: StoneClarity.VS1,
-        [getStoneClarityName(StoneClarity.VS2)]: StoneClarity.VS2,
-        [getStoneClarityName(StoneClarity.SI1)]: StoneClarity.SI1,
-        [getStoneClarityName(StoneClarity.SI2)]: StoneClarity.SI2,
-      },
-      stoneCut: {
-        [getStoneCutName(StoneCut.EXCELLENT)]: StoneCut.EXCELLENT,
-        [getStoneCutName(StoneCut.VERY_GOOD)]: StoneCut.VERY_GOOD,
-        [getStoneCutName(StoneCut.GOOD)]: StoneCut.GOOD,
-        [getStoneCutName(StoneCut.FAIR)]: StoneCut.FAIR,
-        [getStoneCutName(StoneCut.POOR)]: StoneCut.POOR,
-      },
-      stoneFluorescence: {
-        [getFluorescenceName(StoneFluorescence.NONE)]: StoneFluorescence.NONE,
-        [getFluorescenceName(StoneFluorescence.FAINT)]: StoneFluorescence.FAINT,
-        [getFluorescenceName(StoneFluorescence.MEDIUM)]: StoneFluorescence.MEDIUM,
-        [getFluorescenceName(StoneFluorescence.STRONG)]: StoneFluorescence.STRONG,
-        [getFluorescenceName(StoneFluorescence.VERY_STRONG)]: StoneFluorescence.VERY_STRONG,
-      },
-      crownStyle: {
-        [getCrownStyleName(CrownStyle.FOUR_PRONG)]: "four-prong",
-        [getCrownStyleName(CrownStyle.SIX_PRONG)]: "six-prong",
-        [getCrownStyleName(CrownStyle.CLASSIC)]: "classic",
-        [getCrownStyleName(CrownStyle.PAVE)]: "pave",
-        [getCrownStyleName(CrownStyle.UNIQUE)]: "unique",
-      },
-      crownMaterial: {
-        [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "14k-white",
-        [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "18k-white",
-        [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "14k-yellow",
-        [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "18k-yellow",
-        [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "14k-rose",
-        [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "18k-rose",
-        [getMetalTypeName(MetalType.PLATINUM)]: "14k-white", // 铂金映射到白色
-      },
-      ringStyle: {
-        [getRingStyleName(RingStyle.SINGLE_DIAMOND)]: "single-diamond",
-        [getRingStyleName(RingStyle.FRENCH_MICRO)]: "french-micro",
-        [getRingStyleName(RingStyle.TIGER_CLAW)]: "tiger-claw",
-        [getRingStyleName(RingStyle.NAIL_SET)]: "nail-set",
-        [getRingStyleName(RingStyle.KNIFE_SINGLE)]: "knife-single",
-      },
-      ringMaterial: {
-        [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "ring-14k-white",
-        [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "ring-18k-white",
-        [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "ring-14k-yellow",
-        [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "ring-18k-yellow",
-        [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "ring-14k-rose",
-        [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "ring-18k-rose",
-        [getMetalTypeName(MetalType.PLATINUM)]: "ring-14k-white",
-      },
-    };
-
-    const mapping = specialMappings[section.id];
-    if (mapping && mapping[designValue]) {
-      const mappedId = mapping[designValue];
-      console.log(`特殊映射成功: "${designValue}" -> "${mappedId}"`);
+    // 使用 enum.ts 中的统一映射配置
+    const mappedId = enumMapDesignValueToOptionId(section.id, designValue);
+    if (mappedId && mappedId !== designValue) {
+      console.log(`枚举映射成功: "${designValue}" -> "${mappedId}"`);
       return mappedId;
     }
 
     console.log(`映射失败: "${designValue}" 没有找到对应的选项`);
     console.log(
       `可用选项:`,
-      section.options.map((opt: any) => ({ id: opt.id, name: opt.name, label: opt.label }))
+      section.options.map((opt: any) => ({ id: opt.id, name: opt.name, label: opt.label })),
     );
 
     return null;
   },
 
   // 加载戒指选项配置
-  async loadRingOptions() {
+  // 逻辑：默认显示全部可选项(#dddddd)，突出显示当前选中(#000000)，API有效可选项(#888888)
+  async loadRingOptions(filters?: AI3DFilterParams) {
     try {
       this.setData({ isLoadingOptions: true });
-      console.log("开始加载戒指选项配置...");
+      console.log("开始加载戒指选项配置...", filters);
 
-      // 先尝试从全局数据加载
-      let optionsSections = globalData.getRingOptions();
+      // 构建过滤参数
+      const filterParams: AI3DFilterParams = filters || this.buildFilterParams();
 
-      if (!optionsSections || optionsSections.length === 0) {
-        console.log("全局数据中没有选项，从接口加载...");
-        // 如果全局数据中没有，则从接口加载
-        optionsSections = await getRingOptions();
-        globalData.setRingOptions(optionsSections);
-      } else {
-        console.log("从全局数据加载选项配置:", optionsSections.length, "个选项");
-      }
+      // 获取当前选中的值
+      const currentSelected = this.getCurrentSelected();
+
+      console.log("从接口加载选项，过滤参数:", filterParams, "当前选中:", currentSelected);
+
+      // 从接口加载，带过滤参数和当前选中值
+      // getRingOptions 会合并默认选项和API有效选项，并设置正确的颜色
+      const optionsSections = await getRingOptions(filterParams, currentSelected);
 
       this.setData({
         optionsSections: optionsSections as any,
@@ -438,6 +423,43 @@ Page({
     }
   },
 
+  // 获取当前选中的值（用于颜色标记）
+  getCurrentSelected(): Record<string, string> {
+    const { optionsSections } = this.data;
+    const selected: Record<string, string> = {};
+
+    if (optionsSections && optionsSections.length > 0) {
+      optionsSections.forEach((section: any) => {
+        if (section.selected) {
+          selected[section.id] = section.selected;
+        }
+      });
+    }
+
+    return selected;
+  },
+
+  // 构建过滤参数（从当前选中的值）
+  buildFilterParams(): AI3DFilterParams {
+    const { optionsSections } = this.data;
+    const params: AI3DFilterParams = {};
+
+    // 从optionsSections中提取当前选中的值
+    const getSelected = (sectionId: string) => {
+      const section = optionsSections.find((s) => s.id === sectionId);
+      return section?.selected || undefined;
+    };
+
+    params.stoneShape = getSelected("stoneShape");
+    params.stoneWeight = getSelected("stoneWeight");
+    params.crownStyle = getSelected("crownStyle");
+    params.crownMaterial = getSelected("crownMaterial");
+    params.ringStyle = getSelected("ringStyle");
+    params.ringMaterial = getSelected("ringMaterial");
+
+    return params;
+  },
+
   // 加载产品数据
   loadProductData(productId: string, productType: string) {
     try {
@@ -454,15 +476,14 @@ Page({
         let ringDescription = "";
 
         if (product.type === "ring") {
-          if (product.boxType === "image" && product.image) {
-            // 处理图片路径，替换为正确的路径
-            ringImage = product.image.replace("../../assets/", "/assets/");
-          } else if (product.boxType === "text" && product.content) {
+          // 从本地 images 目录读取图片，根据产品ID选择不同图片
+          ringImage = `/assets/images/cat_ring.svg`;
+          if (product.boxType === "text" && product.content) {
             ringDescription = product.content;
           }
-        } else if (product.type === "stone" && product.image) {
-          // 处理图片路径，替换为正确的路径
-          ringImage = product.image.replace("../../assets/", "/assets/");
+        } else if (product.type === "stone") {
+          // 从本地 images 目录读取石头图片
+          ringImage = `/assets/images/cat_stone.svg`;
         }
 
         // 如果没有找到图片，使用默认图片
@@ -505,7 +526,48 @@ Page({
     }
   },
 
+  // 根据选择的选项更新图片
+  updateImageByOptions() {
+    try {
+      const { optionsSections } = this.data;
+      let imagePath = "/assets/images/cat_ring.svg"; // 默认图片
 
+      // 根据选择的选项确定图片路径
+      // 这里可以根据不同的选项组合返回不同的图片
+      const stoneShapeSection = optionsSections.find((s) => s.id === "stoneShape");
+      const ringStyleSection = optionsSections.find((s) => s.id === "ringStyle");
+
+      if (stoneShapeSection && stoneShapeSection.selected) {
+        // 根据宝石形状选择不同的图片
+        switch (stoneShapeSection.selected) {
+          case "circle":
+            imagePath = "/assets/images/cat_ring.svg";
+            break;
+          case "princess":
+            imagePath = "/assets/images/cat_stone.svg";
+            break;
+          default:
+            imagePath = "/assets/images/cat_ring.svg";
+        }
+      }
+
+      // 更新图片路径
+      if (this.data.jewelInfo) {
+        this.setData({
+          jewelInfo: {
+            ...this.data.jewelInfo,
+            referProduct: {
+              ...this.data.jewelInfo.referProduct,
+              image: imagePath,
+            },
+          },
+        });
+        console.log("已更新图片路径:", imagePath);
+      }
+    } catch (error) {
+      console.error("更新图片失败:", error);
+    }
+  },
 
   // 导航栏事件处理
   onShare() {
@@ -537,6 +599,7 @@ Page({
   },
 
   // 统一的选项选择处理
+  // 允许选择任何选项（包括当前不可用的），选择后会更新有效选项列表
   selectOption(e: any) {
     const sectionId = e.currentTarget.dataset.section;
     const optionId = e.currentTarget.dataset.id;
@@ -551,6 +614,7 @@ Page({
           this.updateDesignInfo(sectionId, selectedOption.name || selectedOption.label);
         }
 
+        // 更新选中状态，允许选择任何选项
         return { ...section, selected: optionId };
       }
       return section;
@@ -561,6 +625,15 @@ Page({
     });
 
     console.log("更新后的optionsSections:", optionsSections);
+
+    // 根据选择的选项更新图片
+    this.updateImageByOptions();
+
+    // 重新加载选项以获取基于新选择的过滤结果
+    // 这会根据新的选择更新其他选项的有效性和颜色
+    this.loadRingOptions().then(() => {
+      console.log("选项已根据新选择更新");
+    });
   },
 
   // 刻字输入处理
@@ -589,17 +662,17 @@ Page({
 
   onDrawerExpand(e: any) {
     const { isExpanded, top } = e.detail;
-    console.log('抽屉展开状态:', isExpanded, top);
+    console.log("抽屉展开状态:", isExpanded, top);
   },
 
   onDrawerMove(e: any) {
     const { top, isExpanded } = e.detail;
-    console.log('抽屉移动:', top, isExpanded);
+    // console.log('抽屉移动:', top, isExpanded);
   },
 
   onDrawerEnd(e: any) {
     const { top, isExpanded } = e.detail;
-    console.log('抽拖拽结束:', top, isExpanded);
+    console.log("抽拖拽结束:", top, isExpanded);
   },
 
   // 获取当前设计摘要 - 使用本地jewelInfo
@@ -627,18 +700,18 @@ Page({
       parts.push(`${jewelInfo.designInfo.stoneShape} ${jewelInfo.designInfo.stoneWeight}`);
     }
     // 添加宝石属性信息
-    if (jewelInfo.designInfo.stoneColor) {
-      parts.push(`颜色: ${jewelInfo.designInfo.stoneColor}`);
-    }
-    if (jewelInfo.designInfo.stoneClarity) {
-      parts.push(`净度: ${jewelInfo.designInfo.stoneClarity}`);
-    }
-    if (jewelInfo.designInfo.stoneCut) {
-      parts.push(`切工: ${jewelInfo.designInfo.stoneCut}`);
-    }
-    if (jewelInfo.designInfo.stoneFluorescence && jewelInfo.designInfo.stoneFluorescence !== getFluorescenceName(StoneFluorescence.NONE)) {
-      parts.push(`荧光: ${jewelInfo.designInfo.stoneFluorescence}`);
-    }
+    // if (jewelInfo.designInfo.stoneColor) {
+    //   parts.push(`颜色: ${jewelInfo.designInfo.stoneColor}`);
+    // }
+    // if (jewelInfo.designInfo.stoneClarity) {
+    //   parts.push(`净度: ${jewelInfo.designInfo.stoneClarity}`);
+    // }
+    // if (jewelInfo.designInfo.stoneCut) {
+    //   parts.push(`切工: ${jewelInfo.designInfo.stoneCut}`);
+    // }
+    // if (jewelInfo.designInfo.stoneFluorescence && jewelInfo.designInfo.stoneFluorescence !== getFluorescenceName(StoneFluorescence.NONE)) {
+    //   parts.push(`荧光: ${jewelInfo.designInfo.stoneFluorescence}`);
+    // }
     if (jewelInfo.designInfo.crownMaterial) {
       parts.push(jewelInfo.designInfo.crownMaterial);
     }
@@ -672,12 +745,12 @@ Page({
     console.log("目标状态:", newState);
     console.log("optionsSections 长度:", this.data.optionsSections.length);
     console.log("jewelInfo:", this.data.jewelInfo);
-    
-    this.setData({ 
+
+    this.setData({
       isDrawerVisible: newState,
-      'optionsSections': this.data.optionsSections.length > 0 ? this.data.optionsSections : []
+      optionsSections: this.data.optionsSections.length > 0 ? this.data.optionsSections : [],
     });
-    
+
     setTimeout(() => {
       console.log("设置完成后的 isDrawerVisible:", this.data.isDrawerVisible);
     }, 100);
@@ -686,7 +759,7 @@ Page({
   // 快捷操作
   resetSelection() {
     console.log("重置选择");
-    
+
     // 使用枚举工具函数获取默认值
     const defaultOptionsMap = getDefaultOptionValues();
 
@@ -712,6 +785,33 @@ Page({
     wx.showToast({
       title: "已重置",
       icon: "success",
+    });
+  },
+
+  // 查看详情
+  viewDetails() {
+    console.log("查看详情");
+    wx.showToast({
+      title: "查看详情",
+      icon: "none",
+    });
+  },
+
+  // 放大
+  zoomIn() {
+    console.log("放大");
+    wx.showToast({
+      title: "放大功能开发中",
+      icon: "none",
+    });
+  },
+
+  // 旋转设计
+  rotateDesign() {
+    console.log("旋转设计");
+    wx.showToast({
+      title: "旋转功能开发中",
+      icon: "none",
     });
   },
 
@@ -949,7 +1049,7 @@ Page({
     console.log("=== 确认设计按钮被点击 ===");
     console.log(
       "当前页面栈:",
-      getCurrentPages().map((page) => page.route)
+      getCurrentPages().map((page) => page.route),
     );
 
     // 保存当前设计到全局数据
@@ -998,7 +1098,7 @@ Page({
 
   onReady() {
     console.log("戒指定制页面准备完成");
-    
+
     // 检查数据是否已加载，如果没有则显示抽屉
     if (this.data.optionsSections.length > 0) {
       console.log("选项数据已存在，显示抽屉");

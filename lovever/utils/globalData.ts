@@ -50,8 +50,10 @@ class GlobalDataManager {
     const jewelInfo: Partial<Jewel> = {
       referProduct: product,
       // 拷贝Product属性到Jewel
+      id: product.id,
       type: product.type,
       boxType: product.boxType,
+      sku: product.sku,
       image: product.image,
       content: product.content,
       title: product.title,
@@ -69,7 +71,7 @@ class GlobalDataManager {
       designInfo: product.designInfo,
       stoneInfo: product.stoneInfo,
     };
-    
+
     this.setJewelInfo(jewelInfo);
   }
 

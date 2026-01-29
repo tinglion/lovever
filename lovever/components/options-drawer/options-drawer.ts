@@ -178,8 +178,8 @@ Component({
     handleDrawerMove(e: any) {
       const touch = e.touches[0];
       const clientY = touch.clientY;
-      const systemInfo = wx.getSystemInfoSync();
-      const windowHeight = systemInfo.windowHeight;
+      const windowInfo = wx.getWindowInfo();
+      const windowHeight = windowInfo.windowHeight;
       const currentTop = this.data.currentTop;
 
       // 计算新的位置，使用clientY计算top位置

@@ -1,6 +1,6 @@
 // stone.ts
 import { getStoneProduct } from "../../mock/products";
-
+import { getStoneList } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
 
 Page({
@@ -17,7 +17,22 @@ Page({
 
   onLoad(options: any) {
     console.log("Stone page loaded", options);
-    this.loadStoneData(options.id); // 默认使用第一个宝石的ID
+    // 优先从全局数据获取宝石信息
+    const jewelInfo = globalData.getJewelInfo();
+    if (jewelInfo && jewelInfo.referProduct && jewelInfo.referProduct.type === "stone") {
+      // 如果全局数据中有宝石信息，直接使用
+      this.setData({
+        stoneProduct: jewelInfo.referProduct as StoneProduct,
+        loading: false,
+        error: false,
+      });
+    } else if (options.id) {
+      // 否则根据ID加载
+      this.loadStoneData(parseInt(options.id));
+    } else {
+      // 没有ID，尝试加载列表中的第一个
+      this.loadStoneFromApi();
+    }
   },
 
   // 接收头部组件传递的尺寸信息
@@ -44,6 +59,32 @@ Page({
     this.setData({
       contentTop: newContentTop
     });
+  },
+
+  // 从API加载宝石列表
+  async loadStoneFromApi() {
+    this.setData({ loading: true, error: false });
+
+    try {
+      const stones = await getStoneList({ page: 1, limit: 10 });
+      if (stones && stones.length > 0) {
+        const stoneProduct = stones[0] as StoneProduct;
+        this.setData({
+          stoneProduct: stoneProduct,
+          loading: false,
+          error: false,
+        });
+        console.log("从API加载宝石数据成功:", stoneProduct);
+      } else {
+        // API返回空数据，使用mock数据
+        console.log("API返回空数据，使用mock数据");
+        this.loadStoneData(100);
+      }
+    } catch (error) {
+      console.error("从API加载宝石数据失败:", error);
+      // API失败时使用mock数据
+      this.loadStoneData(100);
+    }
   },
 
   loadStoneData(id: number) {

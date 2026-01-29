@@ -2,6 +2,7 @@
 
 // index.ts
 import { loadProductsAsync } from "../../mock/products";
+import { getProductList, getStoneList, ProductListParams } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
 import { getInitialLayoutData } from "../../utils/layoutHelper";
 
@@ -60,21 +61,56 @@ Page({
   },
   async loadProducts(type: string | string[]) {
     try {
-      console.log("重新加载产品数据...");
-      const products: AnyProduct[] = await loadProductsAsync(type);
+      console.log("重新加载产品数据...", type);
+
+      let products: AnyProduct[] = [];
+
+      // 根据类型调用不同的API
+      const typeStr = Array.isArray(type) ? type[0] : type;
+
+      if (typeStr === "stone") {
+        // 获取宝石列表
+        const params: ProductListParams = {
+          type: typeStr,
+          filters: this.data.selectedFilters,
+        };
+        products = await getStoneList(params);
+      } else {
+        // 获取产品列表（戒指等）
+        const params: ProductListParams = {
+          type: typeStr,
+          filters: this.data.selectedFilters,
+        };
+        products = await getProductList(params);
+      }
+
+      // 如果API返回空数据，使用mock数据作为fallback
+      if (!products || products.length === 0) {
+        console.log("API返回空数据，使用mock数据");
+        products = await loadProductsAsync(type);
+      }
+
       const productsList = this.distributeToColumns(products);
 
       this.setData({
         productsList,
       });
 
-      console.log("产品数据重新加载完成");
+      console.log("产品数据加载完成，共", products.length, "个产品");
     } catch (error) {
       console.error("加载产品数据失败:", error);
-      wx.showToast({
-        title: "数据加载失败",
-        icon: "error",
-      });
+      // API失败时使用mock数据作为fallback
+      try {
+        const products = await loadProductsAsync(type);
+        const productsList = this.distributeToColumns(products);
+        this.setData({ productsList });
+        console.log("使用mock数据作为fallback");
+      } catch {
+        wx.showToast({
+          title: "数据加载失败",
+          icon: "error",
+        });
+      }
     }
   },
   distributeToColumns(products: AnyProduct[]) {
@@ -151,6 +187,8 @@ Page({
     this.setData({
       showFilterDrawer: false,
     });
+    // 关闭时重新加载产品列表（应用过滤器）
+    this.loadProducts(this.data.activeIcon);
   },
 
   // 阻止事件冒泡
@@ -170,6 +208,9 @@ Page({
       "filterOptions.shapes": shapes,
       "selectedFilters.shape": shape,
     });
+
+    // 重新加载产品列表
+    this.loadProducts(this.data.activeIcon);
   },
 
   // 设置功能

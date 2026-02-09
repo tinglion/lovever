@@ -6,6 +6,7 @@
   "navigationStyle": "custom",
   "usingComponents": {
     "bg-decoration": "/components/bg-decoration/bg-decoration",
-    "header-nav": "/components/header-nav/header-nav"
+    "header-nav": "/components/header-nav/header-nav",
+    "steps-indicator": "/components/steps-indicator/steps-indicator"
   }
 }

@@ -1,5 +1,5 @@
 <!-- bottom-actions.wxml - 通用底部操作栏组件 -->
-<view class="bottom-actions">
+<view class="bottom-actions" data-theme="{{themeMode}}">
   <view class="action-group">
     <!-- 左侧圆形按钮（可选） -->
     <view wx:if="{{showRoundButton}}" class="action-btn-round {{roundButtonClass}}" bindtap="onRoundButtonClick">

@@ -1,4 +1,7 @@
 /**app.wxss**/
+@import "styles/theme.wxss";
+@import "styles/common-layout.wxss";
+
 .container {
   height: 100%;
   display: flex;

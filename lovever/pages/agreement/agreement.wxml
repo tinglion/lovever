@@ -1,0 +1,198 @@
+<!--pages/agreement/agreement.wxml-->
+<view class="agreement-container {{ themeMode }}">
+  <view class="agreement-content">
+    <!-- 标题 -->
+    <view class="header">
+      <text class="title">{{appName}} 用户协议</text>
+      <text class="update-time">更新日期：2026年2月6日</text>
+      <text class="effective-time">生效日期：2026年2月6日</text>
+    </view>
+
+    <!-- 引言 -->
+    <view class="section">
+      <text class="section-content">
+        欢迎您使用 {{appName}}（以下简称"本平台"或"我们"）！在使用本平台提供的珠宝定制服务之前，请您仔细阅读并充分理解本协议的全部内容。
+      </text>
+      <text class="section-content">
+        当您点击"同意"按钮或实际使用本平台服务时，即表示您已充分理解并同意接受本协议的全部内容。如果您不同意本协议的任何内容，请立即停止使用本平台服务。
+      </text>
+    </view>
+
+    <!-- 第一条 -->
+    <view class="section">
+      <text class="section-title">一、服务说明</text>
+      <text class="section-subtitle">1.1 服务内容</text>
+      <text class="section-content">
+        {{appName}} 是一个专业的珠宝定制平台，为用户提供包括但不限于：
+      </text>
+      <text class="section-content">• 珠宝产品展示与浏览</text>
+      <text class="section-content">• 个性化戒指定制服务</text>
+      <text class="section-content">• 钻石选择与配对服务</text>
+      <text class="section-content">• AI 辅助珠宝设计</text>
+      <text class="section-content">• 订单管理与追踪</text>
+      <text class="section-content">• 收货地址管理</text>
+
+      <text class="section-subtitle">1.2 服务变更</text>
+      <text class="section-content">
+        我们保留随时修改、中断或终止部分或全部服务的权利，恕不另行通知。对于服务的修改、中断或终止，我们无需对您或任何第三方承担责任。
+      </text>
+    </view>
+
+    <!-- 第二条 -->
+    <view class="section">
+      <text class="section-title">二、账号注册与使用</text>
+      <text class="section-subtitle">2.1 账号注册</text>
+      <text class="section-content">
+        • 您需要通过微信授权登录来注册并使用本平台服务
+      </text>
+      <text class="section-content">
+        • 您应当提供真实、准确、完整的信息，并及时更新
+      </text>
+      <text class="section-content">
+        • 您理解并同意，您的账号仅限本人使用，不得转让、出借或分享给他人
+      </text>
+
+      <text class="section-subtitle">2.2 账号安全</text>
+      <text class="section-content">
+        • 您应妥善保管账号信息，对账号下的所有行为负责
+      </text>
+      <text class="section-content">
+        • 如发现账号被盗用或存在安全漏洞，应立即通知我们
+      </text>
+      <text class="section-content">
+        • 因您自身原因导致的账号安全问题，由您自行承担责任
+      </text>
+    </view>
+
+    <!-- 第三条 -->
+    <view class="section">
+      <text class="section-title">三、用户行为规范</text>
+      <text class="section-content">
+        在使用本平台服务时，您承诺不会：
+      </text>
+      <text class="section-content">
+        • 发布任何违法、违规、虚假、侵权或不当的内容
+      </text>
+      <text class="section-content">
+        • 利用本平台从事任何违法或损害他人权益的行为
+      </text>
+      <text class="section-content">
+        • 干扰或破坏本平台的正常运行
+      </text>
+      <text class="section-content">
+        • 恶意注册账号或批量注册账号
+      </text>
+      <text class="section-content">
+        • 使用任何自动化手段访问或使用本平台服务
+      </text>
+      <text class="section-content">
+        • 未经授权访问、使用、修改本平台的任何部分
+      </text>
+    </view>
+
+    <!-- 第四条 -->
+    <view class="section">
+      <text class="section-title">四、商品与订单</text>
+      <text class="section-subtitle">4.1 商品信息</text>
+      <text class="section-content">
+        • 我们尽力确保平台上的商品信息准确，但不保证绝对准确
+      </text>
+      <text class="section-content">
+        • 商品图片仅供参考，实物可能存在色差
+      </text>
+      <text class="section-content">
+        • 定制商品将根据您的选择进行制作
+      </text>
+
+      <text class="section-subtitle">4.2 订单确认</text>
+      <text class="section-content">
+        • 下单后，请仔细核对订单信息
+      </text>
+      <text class="section-content">
+        • 订单一经确认，即视为您同意按照订单内容履行交易
+      </text>
+      <text class="section-content">
+        • 定制商品订单确认后通常不支持修改或取消
+      </text>
+
+      <text class="section-subtitle">4.3 支付与配送</text>
+      <text class="section-content">
+        • 支持微信支付等多种支付方式
+      </text>
+      <text class="section-content">
+        • 配送时间根据商品类型和您的地址确定
+      </text>
+      <text class="section-content">
+        • 请确保收货地址准确无误
+      </text>
+    </view>
+
+    <!-- 第五条 -->
+    <view class="section">
+      <text class="section-title">五、知识产权</text>
+      <text class="section-content">
+        • 本平台的所有内容（包括但不限于文字、图片、设计、商标）均受知识产权法保护
+      </text>
+      <text class="section-content">
+        • 未经授权，您不得复制、传播、展示、修改本平台的任何内容
+      </text>
+      <text class="section-content">
+        • 您上传或生成的内容，授予我们免费、永久、不可撤销的使用许可
+      </text>
+    </view>
+
+    <!-- 第六条 -->
+    <view class="section">
+      <text class="section-title">六、隐私保护</text>
+      <text class="section-content">
+        我们重视您的隐私保护，关于个人信息的收集、使用和保护，请参阅《隐私政策》。
+      </text>
+    </view>
+
+    <!-- 第七条 -->
+    <view class="section">
+      <text class="section-title">七、免责声明</text>
+      <text class="section-content">
+        • 因不可抗力（如自然灾害、战争、政府行为等）导致的服务中断或损失，我们不承担责任
+      </text>
+      <text class="section-content">
+        • 因网络故障、设备故障、第三方服务问题等导致的损失，我们不承担责任
+      </text>
+      <text class="section-content">
+        • 因您违反本协议或法律法规导致的任何损失，由您自行承担
+      </text>
+    </view>
+
+    <!-- 第八条 -->
+    <view class="section">
+      <text class="section-title">八、协议变更</text>
+      <text class="section-content">
+        我们有权随时修改本协议内容。修改后的协议将在本平台公布，并自公布之日起生效。如您在协议修改后继续使用服务，即视为您已接受修改后的协议。
+      </text>
+    </view>
+
+    <!-- 第九条 -->
+    <view class="section">
+      <text class="section-title">九、争议解决</text>
+      <text class="section-content">
+        本协议的订立、执行和解释及争议的解决均应适用中华人民共和国法律。如双方就本协议内容或其执行发生任何争议，双方应友好协商解决；协商不成时，任何一方均可向本平台所在地人民法院提起诉讼。
+      </text>
+    </view>
+
+    <!-- 第十条 -->
+    <view class="section">
+      <text class="section-title">十、联系我们</text>
+      <text class="section-content">
+        如您对本协议有任何疑问或建议，请通过以下方式联系我们：
+      </text>
+      <text class="section-content">• 平台客服：在线客服</text>
+      <text class="section-content">• 电子邮箱：{{appEmailSupport}}</text>
+      <text class="section-content">• 客服电话：400-xxx-xxxx</text>
+    </view>
+
+    <!-- 底部 -->
+    <view class="footer">
+      <text class="footer-text">{{appName}} 保留对本协议的最终解释权</text>
+    </view>
+  </view>
+</view>

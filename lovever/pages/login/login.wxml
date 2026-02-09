@@ -1,0 +1,43 @@
+<!-- pages/login/login.wxml -->
+<view class="login-container dark">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+  </view>
+  <!-- 主内容 -->
+  <view class="login-content">
+    <!-- 登录表单 -->
+    <view class="login-form">
+      <!-- 欢迎文案 -->
+      <view class="welcome-section">
+        <text class="app-name">{{appName}}</text>
+        <text class="app-slogan">{{appSlogan}}</text>
+      </view>
+      <!-- 头像区域 -->
+      <view class="avatar-section">
+        <button open-type="chooseAvatar" class="avatar-btn" bindchooseavatar="onChooseAvatar">
+          <view class="avatar-wrapper">
+            <image wx:if="{{avatarUrl}}" class="user-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+            <text wx:else class="avatar-icon">💎</text>
+          </view>
+        </button>
+        <text class="avatar-hint">点击选择头像</text>
+      </view>
+      <!-- 昵称输入 -->
+      <input type="nickname" class="nickname-input" placeholder="填写昵称" value="{{nickName}}" bindinput="onNicknameInput" />
+
+      <!-- 登录按钮 -->
+      <button class="login-btn {{ loading ? 'loading' : '' }}" bindtap="handleWxLogin" disabled="{{ loading }}">
+        <text class="btn-text">{{ loading ? '登录中...' : '微信一键登录' }}</text>
+      </button>
+    </view>
+    <!-- 协议声明 -->
+    <view class="agreement">
+      <text class="agreement-text">登录即表示同意</text>
+      <text class="agreement-link" bindtap="handleViewUserAgreement">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="handleViewPrivacyPolicy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

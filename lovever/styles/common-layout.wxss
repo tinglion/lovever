@@ -10,6 +10,7 @@
   min-height: 100vh;
   position: relative;
   overflow: hidden;
+  background: var(--bg-primary);
 }
 
 /* 主内容区 - 统一使用相对定位 */
@@ -21,6 +22,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  background: var(--bg-primary);
 }
 
 /* 响应式布局 - 适配不同设备 */

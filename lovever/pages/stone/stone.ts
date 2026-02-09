@@ -2,9 +2,11 @@
 import { getStoneProduct } from "../../mock/products";
 import { getStoneList } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
+import { ThemeManager, ThemeMode } from "../../utils/theme";
 
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
     // 布局相关
     contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
     headerBottom: 44, // header 底部位置 (默认值)
@@ -17,20 +19,33 @@ Page({
 
   onLoad(options: any) {
     console.log("Stone page loaded", options);
-    // 优先从全局数据获取宝石信息
+    // 优先从全局数据获取宝石信息（从 chooseStone 页面传递）
     const jewelInfo = globalData.getJewelInfo();
-    if (jewelInfo && jewelInfo.referProduct && jewelInfo.referProduct.type === "stone") {
-      // 如果全局数据中有宝石信息，直接使用
+    console.log("全局 jewelInfo:", jewelInfo);
+
+    if (jewelInfo && jewelInfo.designInfo && jewelInfo.designInfo.stone) {
+      // 如果全局数据中有选中的宝石信息，直接使用
       this.setData({
-        stoneProduct: jewelInfo.referProduct as StoneProduct,
+        stoneProduct: jewelInfo.designInfo.stone as StoneProduct,
         loading: false,
         error: false,
       });
+      console.log("从全局数据加载选中的宝石:", jewelInfo.designInfo.stone);
+    } else if (jewelInfo && jewelInfo.referStone) {
+      // 如果全局数据中有 referStone，直接使用
+      this.setData({
+        stoneProduct: jewelInfo.referStone as StoneProduct,
+        loading: false,
+        error: false,
+      });
+      console.log("从全局数据 referStone 加载宝石:", jewelInfo.referStone);
     } else if (options.id) {
       // 否则根据ID加载
-      this.loadStoneData(parseInt(options.id));
+      console.log("根据ID加载宝石:", options.id);
+      this.loadStoneById(options.id);
     } else {
       // 没有ID，尝试加载列表中的第一个
+      console.log("从API加载宝石列表第一个");
       this.loadStoneFromApi();
     }
   },
@@ -78,38 +93,54 @@ Page({
       } else {
         // API返回空数据，使用mock数据
         console.log("API返回空数据，使用mock数据");
-        this.loadStoneData(100);
+        this.loadStoneById(100);
       }
     } catch (error) {
       console.error("从API加载宝石数据失败:", error);
       // API失败时使用mock数据
-      this.loadStoneData(100);
+      this.loadStoneById(100);
     }
   },
 
-  loadStoneData(id: number) {
+  // 根据ID加载宝石（从API列表中查找）
+  async loadStoneById(id: string | number) {
     this.setData({ loading: true, error: false });
 
     try {
-      const stoneProduct = getStoneProduct(id);
+      // 从API获取宝石列表，然后找到对应ID的石头
+      const stones = await getStoneList({ page: 1, limit: 100 });
+      const stoneProduct = stones.find(s => s.id == id) as StoneProduct;
+
       if (stoneProduct) {
         this.setData({
           stoneProduct: stoneProduct,
           loading: false,
           error: false,
         });
+        console.log("从API找到宝石:", stoneProduct);
       } else {
-        this.setData({
-          loading: false,
-          error: true,
-        });
-        wx.showToast({
-          title: "未找到宝石信息",
-          icon: "error",
-        });
+        // 如果API找不到，尝试从mock数据查找
+        const mockStone = getStoneProduct(typeof id === 'number' ? id : parseInt(id));
+        if (mockStone) {
+          this.setData({
+            stoneProduct: mockStone,
+            loading: false,
+            error: false,
+          });
+          console.log("从Mock找到宝石:", mockStone);
+        } else {
+          this.setData({
+            loading: false,
+            error: true,
+          });
+          wx.showToast({
+            title: "未找到宝石信息",
+            icon: "error",
+          });
+        }
       }
     } catch (error) {
-      console.error("Error loading stone data:", error);
+      console.error("Error loading stone by id:", error);
       this.setData({
         loading: false,
         error: true,
@@ -183,29 +214,36 @@ Page({
       return;
     }
     try {
-      globalData.updateReferStone(stoneProduct);
-
-      // 直接使用 stoneInfo 更新石头信息
-      globalData.updateStoneInfo(stoneProduct.stoneInfo);
-
-      console.log("石头信息已保存到全局数据");
-      console.log("完整的首饰信息:", globalData.getJewelInfo());
+      const jewelInfo = globalData.getJewelInfo();
+      if (jewelInfo) {
+        // 更新designInfo.stone字段，这样chooseStone页面才能正确读取选中状态
+        const updatedJewelInfo = {
+          ...jewelInfo,
+          designInfo: {
+            ...jewelInfo.designInfo,
+            stone: stoneProduct,
+          },
+        };
+        globalData.setJewelInfo(updatedJewelInfo);
+        console.log("石头信息已保存到全局数据（designInfo.stone）");
+        console.log("完整的首饰信息:", globalData.getJewelInfo());
+      }
     } catch (error) {
       console.error("保存石头信息失败:", error);
     }
   },
 
   onActionClick() {
-    console.log("Action button clicked - 跳转到完成页面");
+    console.log("Action button clicked - 返回选石头页并选中");
 
     // 确保石头信息已保存到全局数据
     if (this.data.stoneProduct) {
       this.saveStoneInfoToGlobal(this.data.stoneProduct);
     }
 
-    // 直接跳转到完成页面 (jewel页面)
-    wx.navigateTo({
-      url: `/pages/jewel/jewel`,
+    // 返回到选择宝石页面
+    wx.navigateBack({
+      delta: 1,
     });
   },
 });

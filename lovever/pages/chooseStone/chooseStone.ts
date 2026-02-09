@@ -1,7 +1,8 @@
 // chooseStone.ts - 选择宝石页面
-import { getProductsMock } from "../../mock/products";
+import { getStoneList } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
 import { ProductType } from "../../utils/enum";
+import { ThemeManager, ThemeMode } from "../../utils/theme";
 
 Page({
   data: {
@@ -12,16 +13,24 @@ Page({
     stones: [] as StoneProduct[],
     stoneColumns: [] as StoneProduct[][], // 瀑布流列数据
     imageHeights: {} as { [key: string]: number }, // 图片高度缓存
+    selectedStone: undefined as StoneProduct | undefined, // 选中的宝石
     loading: true,
     error: false,
     // 抽屉相关
     drawerVisible: false, // 抽屉可见性，初始为false，等待数据加载完成
     jewelInfo: undefined as any,
+
+    // 主题模式
+    themeMode: ThemeMode.DARK,
   },
 
   onLoad(options: any) {
     console.log("ChooseStone page loaded", options);
     console.log("页面路径：", getCurrentPages());
+
+    // 初始化主题
+    const themeMode = ThemeManager.getTheme();
+    this.setData({ themeMode });
 
     // 从全局加载jewelInfo
     this.loadGlobalJewelInfo();
@@ -65,6 +74,14 @@ Page({
         this.setData({
           jewelInfo: jewelInfo,
         });
+
+        // 检查是否有已选中的宝石
+        if (jewelInfo.designInfo && jewelInfo.designInfo.stone) {
+          this.setData({
+            selectedStone: jewelInfo.designInfo.stone as StoneProduct,
+          });
+        }
+
         // 检查是否所有数据都已加载完成
         this.checkDataAndShowDrawer();
       }
@@ -86,11 +103,11 @@ Page({
     }
   },
 
-  loadStones() {
+  async loadStones() {
     this.setData({ loading: true, error: false });
 
     try {
-      const stones = getProductsMock(ProductType.STONE) as StoneProduct[];
+      const stones = await getStoneList({ page: 1, limit: 20 });
       console.log("Loaded stones:", stones);
 
       if (stones && stones.length > 0) {
@@ -128,14 +145,50 @@ Page({
     }
   },
 
-  // 点击石头查看详情
+  // 点击石头打开详情页
   onStoneTap(e: any) {
     const stone = e.currentTarget.dataset.stone;
     console.log("Stone tapped:", stone);
 
-    // 跳转到石头详情页面
+    // 打开宝石详情页面
     wx.navigateTo({
-      url: `/pages/stone/stone?id=${stone.id}`,
+      url: "/pages/stone/stone?id=" + stone.id,
+    });
+  },
+
+  // 收藏按钮点击
+  toggleFavorite() {
+    console.log("Toggle favorite");
+  },
+
+  // 完成设计按钮点击
+  completeDesign() {
+    if (!this.data.selectedStone) {
+      wx.showToast({
+        title: "请先选择宝石",
+        icon: "none",
+      });
+      return;
+    }
+
+    // 更新全局jewelInfo中的宝石信息
+    if (this.data.jewelInfo) {
+      const updatedJewelInfo = {
+        ...this.data.jewelInfo,
+        designInfo: {
+          ...this.data.jewelInfo.designInfo,
+          stone: this.data.selectedStone,
+        },
+        // 同时更新stoneInfo
+        stoneInfo: this.data.selectedStone.stoneInfo || this.data.jewelInfo.stoneInfo,
+      };
+      globalData.setJewelInfo(updatedJewelInfo);
+      console.log("Updated jewelInfo with stone:", updatedJewelInfo);
+    }
+
+    // 跳转到完成定制页面
+    wx.navigateTo({
+      url: "/pages/jewel/jewel",
     });
   },
 
@@ -189,6 +242,17 @@ Page({
 
   onShow() {
     console.log("ChooseStone page show");
+    // 页面显示时,恢复之前选中的宝石
+    try {
+      const jewelInfo = globalData.getJewelInfo();
+      if (jewelInfo && jewelInfo.designInfo && jewelInfo.designInfo.stone) {
+        this.setData({
+          selectedStone: jewelInfo.designInfo.stone as StoneProduct,
+        });
+      }
+    } catch (error) {
+      console.error("恢复选中宝石失败:", error);
+    }
   },
 
   onHide() {

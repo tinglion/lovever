@@ -1,0 +1,166 @@
+/* pages/profile/profile.wxss */
+@import "../../styles/common-layout.wxss";
+@import "../../styles/theme.wxss";
+
+page {
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-secondary);
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg-secondary);
+}
+
+.main-content {
+  padding: 24rpx;
+  padding-top: calc(24rpx + var(--header-bottom, 44px));
+}
+
+/* 编辑区域 */
+.profile-section {
+  width: 100%;
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .profile-section {
+  background: var(--bg-secondary);
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 24rpx;
+  border-bottom: 1rpx solid var(--border-color, #f0f0f0);
+  position: relative;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.item-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  min-width: 120rpx;
+}
+
+.item-value {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-right: 12rpx;
+}
+
+/* 头像按钮 */
+.avatar-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  position: relative;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+/* 头像预览 */
+.avatar-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 2rpx solid var(--border-color, #f0f0f0);
+  margin-right: 12rpx;
+}
+
+/* 头像占位符 */
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: var(--bg-tertiary);
+  border: 2rpx dashed var(--border-color, #e0e0e0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+}
+
+.avatar-icon {
+  font-size: 48rpx;
+  line-height: 1;
+  margin-bottom: 4rpx;
+}
+
+.avatar-text {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+}
+
+/* 箭头图标 */
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+/* 昵称输入框 */
+.nickname-input {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+/* 按钮区域 */
+.button-section {
+  margin-top: 48rpx;
+  padding: 0 24rpx;
+}
+
+.save-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #BEAF8D 0%, #F3EDDE 100%);
+  border: none;
+  border-radius: 44rpx;
+  box-shadow: 0 6rpx 20rpx rgba(190, 175, 141, 0.35);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000000;
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.save-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 3rpx 12rpx rgba(190, 175, 141, 0.25);
+}
+
+.save-btn.saving {
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .save-btn {
+  box-shadow: 0 6rpx 20rpx rgba(190, 175, 141, 0.25);
+}

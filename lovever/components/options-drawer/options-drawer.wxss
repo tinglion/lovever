@@ -1,4 +1,5 @@
 /* options-drawer.wxss */
+@import "../../styles/theme.wxss";
 
 /* 抽屉遮罩层 */
 .drawer-mask {
@@ -19,10 +20,10 @@
   top: 100vh; /* 默认在屏幕外 */
   width: 100vw;
   height: 100vh; /* 默认高度，会通过JS动态调整 */
-  background: linear-gradient(0deg, white 0%, rgba(255, 255, 255, 0.95) 100%);
+  background: var(--drawer-bg);
   border-top-left-radius: 32rpx;
   border-top-right-radius: 32rpx;
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -4rpx 20rpx var(--shadow-color);
   z-index: 35;
   transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;

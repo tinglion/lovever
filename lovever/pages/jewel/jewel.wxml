@@ -1,36 +1,22 @@
 <!-- jewel.wxml - 完成定制页面 -->
-<view class="jewel-container">
+<view class="jewel-container" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration></bg-decoration>
+  <bg-decoration theme-mode="{{themeMode}}"></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bind:headerReady="onHeaderReady"></header-nav>
+  <header-nav show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bind:headerReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
   <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
   <view class="content">
-    <view class="ring-display">
+    <!-- 环展示区 -->
+    <view class="ring-display" wx:if="{{jewelInfo && jewelInfo.images && jewelInfo.images.length > 0}}">
       <view class="ring-container-circle">
-        <image class="ring-image" src="{{jewelInfo.image || '/assets/images/stone_001.png'}}" mode="aspectFit"></image>
+        <image class="ring-image" src="{{selectedThumbnail || jewelInfo.images[0]}}" mode="aspectFit"></image>
       </view>
-      <!-- 快捷操作栏 -->
-      <view class="quick-actions">
-        <view class="action-btn" bindtap="resetDesign">
-          <view class="reset-icon"></view>
-        </view>
-        <view class="action-btn" bindtap="viewDetails">
-          <view class="view-icon"></view>
-        </view>
-        <view class="action-btn" bindtap="toggleFavorite">
-          <view class="favorite-icon {{isFavorite ? 'active' : ''}}"></view>
-        </view>
-        <view class="action-btn" bindtap="view3D">
-          <view class="view-3d-icon"></view>
-        </view>
-        <view class="action-btn" bindtap="zoomIn">
-          <view class="zoom-icon"></view>
-        </view>
-        <view class="action-btn" bindtap="rotateDesign">
-          <view class="rotate-icon"></view>
+      <!-- 缩略图列表 -->
+      <view class="thumbnail-list">
+        <view wx:for="{{jewelInfo.images}}" wx:key="*this" class="thumbnail-item {{selectedThumbnail === item ? 'selected' : ''}}" bindtap="selectRingThumbnail" data-image="{{item}}">
+          <image class="thumbnail-image" src="{{item}}" mode="aspectFill"></image>
         </view>
       </view>
     </view>
@@ -54,7 +40,7 @@
               <view class="product-icon {{item.icon}}"></view>
               <view class="product-info">
                 <view class="product-name">{{item.name}}</view>
-                <view class="product-sku">SKU {{jewelInfo.sku}}</view>
+                <view class="product-sku">SKU {{item.sku}}</view>
               </view>
               <view class="product-price">{{item.price}}</view>
             </view>
@@ -91,13 +77,6 @@
       </view>
     </options-drawer>
     <!-- 底部操作栏 -->
-    <bottom-actions 
-      showRoundButton="{{true}}" 
-      roundButtonIcon="share-icon"
-      mainButtonText="确认条款并下单"
-      mainButtonClass=""
-      bind:roundButtonClick="shareDesign"
-      bind:mainButtonClick="confirmOrder">
-    </bottom-actions>
+    <bottom-actions showRoundButton="{{true}}" roundButtonIcon="fa-shopping-cart" mainButtonText="确认条款并下单" mainButtonClass="" bind:roundButtonClick="shareDesign" bind:mainButtonClick="confirmOrder"></bottom-actions>
   </view>
 </view>

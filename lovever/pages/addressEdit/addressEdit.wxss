@@ -1,10 +1,11 @@
 /* addressEdit.wxss */
 @import "../../styles/common-layout.wxss";
+@import "../../styles/theme.wxss";
 
 page {
   width: 100%;
-  height: 100vh;
-  background: #f5f5f5;
+  min-height: 100vh;
+  background: var(--bg-secondary);
   padding-top: constant(safe-area-inset-top);
   padding-top: env(safe-area-inset-top);
 }
@@ -12,12 +13,16 @@ page {
 .page {
   width: 100%;
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--bg-secondary);
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* 主内容区 */
 .main-content {
   padding: 24rpx;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 /* 表单 */
@@ -26,15 +31,18 @@ page {
   background: white;
   border-radius: 16rpx;
   padding: 24rpx;
+  box-sizing: border-box;
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
 }
 
 .form-item {
+  width: 100%;
   display: flex;
   align-items: center;
   padding: 24rpx 0;
   border-bottom: 1rpx solid #f0f0f0;
   position: relative;
+  box-sizing: border-box;
 }
 
 .form-item:last-child {
@@ -51,7 +59,7 @@ page {
 }
 
 .form-label {
-  width: 160rpx;
+  width: 180rpx;
   color: #333333;
   font-size: 28rpx;
   font-weight: 500;
@@ -65,6 +73,8 @@ page {
 
 .form-input {
   flex: 1;
+  width: 0;
+  min-width: 0;
   color: #333333;
   font-size: 28rpx;
   line-height: 1.5;
@@ -80,6 +90,7 @@ page {
   color: #333333;
   font-size: 28rpx;
   line-height: 1.5;
+  box-sizing: border-box;
 }
 
 .arrow-icon {
@@ -101,6 +112,7 @@ page {
   width: 100%;
   height: 96rpx;
   margin-top: 48rpx;
+  box-sizing: border-box;
   background: linear-gradient(90deg, #ff9d5c 0%, #ff8a3c 100%);
   border-radius: 48rpx;
   display: flex;
@@ -122,4 +134,233 @@ page {
 picker {
   position: fixed;
   left: -9999rpx;
+}
+
+/* ==================== Dark Theme ==================== */
+[data-theme="dark"] .form {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .form-item {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-label {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-input {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-input.placeholder {
+  color: var(--text-tertiary);
+}
+
+[data-theme="dark"] .form-textarea {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .arrow-icon {
+  border-top-color: var(--text-secondary);
+  border-right-color: var(--text-secondary);
+}
+
+/* 地区选择器样式 */
+.area-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.area-picker-container {
+  width: 80%;
+  max-width: 500rpx;
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+.area-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: #fafafa;
+  flex-wrap: wrap;
+}
+
+.area-picker-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin-bottom: 10rpx;
+}
+
+.breadcrumb-item {
+  font-size: 28rpx;
+  color: #666;
+  padding: 0 10rpx;
+  cursor: pointer;
+  border-radius: 10rpx;
+  transition: all 0.2s;
+}
+
+.breadcrumb-item.active {
+  color: #ff9d5c;
+  font-weight: 600;
+}
+
+.breadcrumb-item:hover {
+  color: #ff9d5c;
+}
+
+.breadcrumb-separator {
+  font-size: 28rpx;
+  color: #999;
+  margin: 0 5rpx;
+}
+
+.area-picker-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+  padding: 10rpx;
+  flex-shrink: 0;
+}
+
+.area-picker-content {
+  height: 500rpx;
+}
+
+/* 加载中提示样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #ff9d5c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 空数据提示样式 */
+.empty-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 暗黑模式下的加载和空数据提示样式 */
+[data-theme="dark"] .loading-text {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .loading-spinner {
+  border-color: var(--bg-primary);
+  border-top-color: #ff9d5c;
+}
+
+[data-theme="dark"] .empty-text {
+  color: var(--text-tertiary);
+}
+
+.area-picker-item {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.area-picker-item:last-child {
+  border-bottom: none;
+}
+
+.area-picker-item:active {
+  background-color: #f0f0f0;
+}
+
+/* 暗黑模式下的地区选择器样式 */
+[data-theme="dark"] .area-picker-container {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .area-picker-header {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .area-picker-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .area-picker-close {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .area-picker-item {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .area-picker-item:active {
+  background-color: var(--bg-primary);
+}
+
+/* 暗黑模式下的面包屑导航样式 */
+[data-theme="dark"] .area-picker-header {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .breadcrumb-item {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .breadcrumb-item.active {
+  color: #ff9d5c;
+}
+
+[data-theme="dark"] .breadcrumb-item:hover {
+  color: #ff9d5c;
+}
+
+[data-theme="dark"] .breadcrumb-separator {
+  color: var(--text-tertiary);
 }

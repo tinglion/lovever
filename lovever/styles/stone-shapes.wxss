@@ -1,0 +1,189 @@
+/* stone-shapes.wxss - 宝石形状样式 */
+
+/* 圆形 - ROUND */
+.shape-round {
+  width: 70rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-round::after {
+  content: '';
+  width: 60rpx;
+  height: 60rpx;
+  left: 2rpx;
+  top: 2rpx;
+  position: absolute;
+  border-radius: 9999rpx;
+  border: 1rpx solid;
+}
+
+/* 公主方形 - PRINCESS */
+.shape-princess {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-princess::after {
+  content: '';
+  width: 56rpx;
+  height: 56rpx;
+  left: 4rpx;
+  top: 4rpx;
+  position: absolute;
+  border: 1rpx solid;
+}
+
+/* 祖母绿形 - EMERALD */
+.shape-emerald {
+  width: 64rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-emerald::after {
+  content: '';
+  width: 44rpx;
+  height: 64rpx;
+  left: 10rpx;
+  top: 0rpx;
+  position: absolute;
+  border: 1rpx solid;
+}
+
+/* 阿斯切形 - ASSCHER */
+.shape-asscher {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-asscher::after {
+  content: '';
+  width: 52rpx;
+  height: 52rpx;
+  left: 6rpx;
+  top: 6rpx;
+  position: absolute;
+  border: 1rpx solid;
+  clip-path: polygon(0% 25%, 25% 0%, 75% 0%, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0% 75%);
+}
+
+/* 马眼形 - MARQUISE */
+.shape-marquise {
+  width: 70rpx;
+  height: 64rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-marquise::after {
+  content: '';
+  width: 60rpx;
+  height: 48rpx;
+  left: 5rpx;
+  top: 8rpx;
+  position: absolute;
+  border: 1rpx solid;
+  border-radius: 50%;
+}
+
+/* 椭圆形 - OVAL */
+.shape-oval {
+  width: 64rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-oval::after {
+  content: '';
+  width: 44rpx;
+  height: 64rpx;
+  left: 10rpx;
+  top: 0rpx;
+  position: absolute;
+  border-radius: 9999rpx;
+  border: 1rpx solid;
+}
+
+/* 梨形 - PEAR */
+.shape-pear {
+  width: 60rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-pear::after {
+  content: '';
+  width: 40rpx;
+  height: 56rpx;
+  left: 10rpx;
+  top: 0rpx;
+  position: absolute;
+  border: 1rpx solid;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 枕形 - CUSHION */
+.shape-cushion {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-cushion::after {
+  content: '';
+  width: 56rpx;
+  height: 56rpx;
+  left: 4rpx;
+  top: 4rpx;
+  position: absolute;
+  border-radius: 16rpx;
+  border: 1rpx solid;
+}
+
+/* 心形 - HEART */
+.shape-heart {
+  width: 64rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shape-heart::after {
+  content: '♥';
+  color: transparent;
+  -webkit-text-stroke: 1rpx #000;
+  font-size: 90rpx;
+  line-height: 1;
+}
+
+/* 雷地恩形 - RADIANT */
+.shape-radiant {
+  width: 64rpx;
+  height: 70rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-radiant::after {
+  content: '';
+  width: 44rpx;
+  height: 64rpx;
+  left: 10rpx;
+  top: 0rpx;
+  position: absolute;
+  border: 1rpx solid;
+  border-radius: 8rpx;
+}

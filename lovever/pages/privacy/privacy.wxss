@@ -1,0 +1,97 @@
+/* pages/privacy/privacy.wxss */
+@import "../../styles/theme.wxss";
+
+.privacy-container {
+  min-height: 100vh;
+  padding: 40rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.privacy-container.dark {
+  background-color: #000000;
+  color: #BEAF8D;
+}
+
+.privacy-container.light {
+  background-color: #FFFFFF;
+  color: #333333;
+}
+
+.privacy-content {
+  max-width: 750rpx;
+  margin: 0 auto;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  padding-bottom: 40rpx;
+  border-bottom: 2rpx solid rgba(190, 175, 141, 0.3);
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #BEAF8D;
+  text-align: center;
+}
+
+.update-time,
+.effective-time {
+  font-size: 24rpx;
+  opacity: 0.6;
+  margin-top: 8rpx;
+}
+
+/* 章节 */
+.section {
+  margin-bottom: 50rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  color: #F3EDDE;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 20rpx 0 12rpx;
+  color: #CCCCCC;
+}
+
+.section-content {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.8;
+  margin-bottom: 16rpx;
+  opacity: 0.85;
+  text-align: justify;
+}
+
+/* 强调文本 */
+.emphasis {
+  color: #F3EDDE;
+  font-weight: 600;
+}
+
+/* 底部 */
+.footer {
+  margin-top: 80rpx;
+  padding-top: 40rpx;
+  border-top: 2rpx solid rgba(190, 175, 141, 0.3);
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  opacity: 0.5;
+}

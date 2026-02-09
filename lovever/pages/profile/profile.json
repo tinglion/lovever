@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "编辑资料",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "header-nav": "../../components/header-nav/header-nav",
+    "bg-decoration": "../../components/bg-decoration/bg-decoration"
+  }
+}

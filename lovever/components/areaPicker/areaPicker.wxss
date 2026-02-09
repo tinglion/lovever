@@ -1,0 +1,283 @@
+/* areaPicker.wxss */
+
+/* 遮罩层 */
+.area-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* 选择器容器 */
+.area-picker-container {
+  width: 80%;
+  max-width: 500rpx;
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 头部 */
+.area-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: #fafafa;
+}
+
+.area-picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.area-picker-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+  padding: 10rpx;
+  flex-shrink: 0;
+}
+
+/* 选中地区显示 */
+.area-picker-selected {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: white;
+  border-bottom: 1rpx solid #f0f0f0;
+  gap: 10rpx;
+}
+
+.selected-item {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  padding: 10rpx 20rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  text-align: center;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selected-item.active {
+  background: #ff9d5c;
+  color: white;
+  font-weight: 500;
+}
+
+.selected-item .arrow {
+  margin-left: 8rpx;
+  font-size: 32rpx;
+}
+
+/* 内容区域 */
+.area-picker-content {
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+/* 底部按钮 */
+.area-picker-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.area-picker-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+  cursor: pointer;
+}
+
+.area-picker-btn.cancel {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.area-picker-btn.confirm {
+  background: #f0f0f0;
+  color: #999;
+}
+
+.area-picker-btn.confirm.active {
+  background: #ff9d5c;
+  color: white;
+  font-weight: 500;
+}
+
+/* 选择项 */
+.area-picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 28rpx;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.area-picker-item.selected {
+  background: #fff7ed;
+  color: #ff9d5c;
+  font-weight: 500;
+}
+
+.area-picker-item .item-name {
+  flex: 1;
+}
+
+.area-picker-item .check-icon {
+  font-size: 32rpx;
+  color: #ff9d5c;
+  font-weight: bold;
+}
+
+.area-picker-item:last-child {
+  border-bottom: none;
+}
+
+.area-picker-item:active {
+  background-color: #f0f0f0;
+}
+
+/* 加载中提示样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #ff9d5c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 空数据提示样式 */
+.empty-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 暗黑模式支持 */
+[data-theme="dark"] .area-picker-container {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .area-picker-header {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .area-picker-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .area-picker-close {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .area-picker-selected {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .selected-item {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .selected-item.active {
+  background: #ff9d5c;
+  color: white;
+}
+
+[data-theme="dark"] .area-picker-item {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .area-picker-item.selected {
+  background: rgba(255, 157, 92, 0.1);
+  color: #ff9d5c;
+}
+
+[data-theme="dark"] .area-picker-item:active {
+  background-color: var(--bg-primary);
+}
+
+[data-theme="dark"] .loading-text {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .loading-spinner {
+  border-color: var(--bg-primary);
+  border-top-color: #ff9d5c;
+}
+
+[data-theme="dark"] .empty-text {
+  color: var(--text-tertiary);
+}
+
+[data-theme="dark"] .area-picker-footer {
+  border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .area-picker-btn.cancel {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .area-picker-btn.confirm {
+  background: var(--bg-secondary);
+  color: var(--text-tertiary);
+}
+
+[data-theme="dark"] .area-picker-btn.confirm.active {
+  background: #ff9d5c;
+  color: white;
+}

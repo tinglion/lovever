@@ -1,16 +1,17 @@
 <!-- mine.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration />
+  <bg-decoration theme-mode="{{themeMode}}" />
   <!-- 头部导航 -->
-  <header-nav brand-name="LingLong" show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
+  <header-nav show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
   <!-- 主内容区 -->
   <view class="main-content">
     <!-- 用户信息区域 -->
     <view class="user-section">
     <view class="user-info">
       <view class="avatar-container" bindtap="onAvatarTap">
-        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+        <image wx:if="{{userInfo.avatar}}" class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+        <image wx:else class="avatar-default" src="../../assets/images/icon_avatar_default.svg" mode="aspectFit" />
       </view>
       <view class="user-details">
         <text class="username" bindtap="onUsernameTap">{{userInfo.username}}</text>
@@ -34,7 +35,7 @@
         <text class="menu-title">{{item.title}}</text>
       </view>
       <view class="menu-right">
-        <view class="menu-arrow"></view>
+        <image class="menu-arrow-icon" src="../../assets/images/icon_arrow_right.svg" mode="aspectFit" />
       </view>
     </view>
   </view>

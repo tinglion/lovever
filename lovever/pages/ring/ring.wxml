@@ -1,81 +1,85 @@
 <!-- ring.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration></bg-decoration>
+  <bg-decoration theme-mode="{{themeMode}}"></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
+  <header-nav show-theme="{{true}}" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:themeChange="onThemeChange" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
   <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="{{stepText}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
   <view class="main-content">
     <!-- 环展示区 -->
-    <view class="ring-display">
+    <view class="ring-display" wx:if="{{jewelInfo && jewelInfo.images && jewelInfo.images.length > 0}}">
       <view class="ring-container-circle">
-        <image class="ring-image" src="{{jewelInfo.image}}" mode="aspectFit"></image>
+        <image class="ring-image" src="{{jewelInfo.images[0]}}" mode="aspectFit"></image>
       </view>
       <!-- 缩略图列表 -->
       <view class="thumbnail-list">
-        <view wx:for="{{ringThumbnails}}" wx:key="id" class="thumbnail-item {{item.selected ? 'selected' : ''}}" bindtap="selectRingThumbnail" data-index="{{index}}">
-          <image class="thumbnail-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view wx:for="{{jewelInfo.images}}" wx:key="*this" class="thumbnail-item" bindtap="selectRingThumbnail" data-image="{{item}}">
+          <image class="thumbnail-image" src="{{item}}" mode="aspectFill"></image>
         </view>
       </view>
     </view>
     <!-- 抽拉式选项面板 -->
-    <options-drawer 
-      visible="{{isDrawerVisible}}" 
-      show-scrollbar="{{true}}"
-      initial-top="{{50}}"
-      bind:toggle="onDrawerToggle"
-      bind:expand="onDrawerExpand"
-      bind:move="onDrawerMove"
-      bind:end="onDrawerEnd">
-      <!-- 默认 slot 内容 -->      
+    <options-drawer visible="{{isDrawerVisible}}" show-scrollbar="{{true}}" initial-top="{{50}}" bind:toggle="onDrawerToggle" bind:expand="onDrawerExpand" bind:move="onDrawerMove" bind:end="onDrawerEnd">
+      <!-- 默认 slot 内容 -->
       <view class="options-container">
-          <view wx:for="{{optionsSections}}" wx:key="id" class="option-section">
-            <view class="option-title">{{item.title}}</view>
-            <view class="option-list shape-list" wx:if="{{item.type === 'icon' && item.id === 'stoneShape'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="shape-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
-                <view class="shape-{{option.iconClass}}"></view>
-                <view class="shape-label">{{option.name}}</view>
-              </view>
-            </view>
-            <view class="option-list" wx:elif="{{item.type === 'icon'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
-                <image class="style-image" src="{{option.image}}" mode="aspectFit" wx:if="{{option.image}}"></image>
-                <view class="material-circle {{option.colorClass}}" wx:if="{{option.colorClass}}">
-                  <text class="material-text">{{option.karat}}</text>
-                </view>
-                <text>{{option.name}}</text>
-              </view>
-            </view>
-            <view class="weight-options" wx:if="{{item.type === 'weight'}}">
-              <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="weight-tag {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}">
-                {{option.label}}
-              </view>
-            </view>
-            <view class="engraving-options" wx:if="{{item.type === 'input'}}">
-              <view class="engraving-input-container">
-                <input class="engraving-input" type="text" placeholder="输入" value="{{jewelInfo.designInfo.engraving}}" bindinput="onEngravingInput" maxlength="20" />
-              </view>
-            </view>
-            <view class="description-container" wx:if="{{item.type === 'description'}}">
-              <view class="description-header">
-                <view class="sku-code">SKU {{jewelInfo.sku}}</view>
-              </view>
-              <textarea class="description-input" value="{{jewelInfo.designInfo.description}}" placeholder="请输入戒指描述..." bindinput="onDescriptionInput" maxlength="200" auto-height></textarea>
+        <view wx:for="{{optionsSections}}" wx:key="id" class="option-section">
+          <view class="option-title">{{item.title}}</view>
+          <view wx:if="{{item.id === 'stoneShape'}}" class="option-list shape-list">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="shape-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}">
+              <view class="shape-{{option.iconClass}}"></view>
+              <view class="shape-label">{{option.name}}</view>
             </view>
           </view>
+          <view wx:if="{{item.type === 'weight'}}" class="weight-options">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="weight-tag {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}">
+              {{option.label}}
+            </view>
+          </view>
+          <view wx:elif="{{item.id === 'crownStyle'}}" class="option-list">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}" style="min-width: 100rpx;">
+              <image class="style-image" src="{{option.image}}" mode="aspectFit" wx:if="{{option.image}}"></image>
+              <text>{{option.name}}</text>
+            </view>
+          </view>
+          <view wx:elif="{{item.id === 'crownMaterial'}}" class="option-list">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}" style="min-width: 120rpx;">
+              <view class="material-circle {{option.colorClass}}" wx:if="{{option.colorClass}}">
+                <text class="material-text">{{option.karat}}</text>
+              </view>
+              <text>{{option.name}}</text>
+            </view>
+          </view>
+          <view wx:elif="{{item.id === 'ringStyle'}}" class="option-list">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}">
+              <image class="style-image" src="{{option.image}}" mode="aspectFit" wx:if="{{option.image}}"></image>
+              <text>{{option.name}}</text>
+            </view>
+          </view>
+          <view wx:elif="{{item.id === 'ringMaterial'}}" class="option-list">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="id" class="option-item {{item.selected === option.id ? 'selected' : (option.available ? 'available' : 'disabled')}}" bindtap="selectOption" data-section="{{item.id}}" data-id="{{option.id}}" disabled="{{!option.available}}" style="min-width: 120rpx;">
+              <view class="material-circle {{option.colorClass}}" wx:if="{{option.colorClass}}">
+                <text class="material-text">{{option.karat}}</text>
+              </view>
+              <text>{{option.name}}</text>
+            </view>
+          </view>
+          <view wx:if="{{item.type === 'input'}}" class="engraving-options">
+            <view class="engraving-input-container">
+              <input class="engraving-input" type="text" placeholder="输入" value="{{jewelInfo.designInfo.engraving}}" bindinput="onEngravingInput" maxlength="20" />
+            </view>
+          </view>
+          <view wx:if="{{item.type === 'description'}}" class="description-container">
+            <view class="description-header">
+              <view class="sku-code">SKU {{jewelInfo.sku}}</view>
+            </view>
+            <textarea class="description-input" value="{{jewelInfo.designInfo.description}}" placeholder="请输入戒指描述..." bindinput="onDescriptionInput" maxlength="200" auto-height></textarea>
+          </view>
         </view>
+      </view>
     </options-drawer>
   </view>
-  
   <!-- 底部操作栏 -->
-  <bottom-actions 
-    showRoundButton="{{true}}" 
-    roundButtonIcon="heart-icon fa fa-heart"
-    roundButtonClass="{{isFavorite ? 'active' : ''}}"
-    mainButtonText="调整款式"
-    bind:roundButtonClick="toggleFavorite"
-    bind:mainButtonClick="completeDesign">
-  </bottom-actions>
+  <bottom-actions theme-mode="{{themeMode}}" showRoundButton="{{true}}" roundButtonIcon="heart-icon fa fa-heart" roundButtonClass="{{isFavorite ? 'active' : ''}}" mainButtonText="调整款式" bind:roundButtonClick="toggleFavorite" bind:mainButtonClick="completeDesign"></bottom-actions>
 </view>

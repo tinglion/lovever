@@ -1,4 +1,6 @@
 /* steps-indicator.wxss */
+@import "../../styles/theme.wxss";
+
 .steps-indicator {
   position: relative;
   width: 100%;
@@ -59,4 +61,21 @@
   font-size: 28rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 300;
+}
+
+/* 黑夜模式 */
+[data-theme="dark"] .steps-indicator {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .step-dot.active {
+  background: var(--accent-color);
+}
+
+[data-theme="dark"] .step-arrow::before {
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] .step-text text {
+  color: var(--accent-color);
 }

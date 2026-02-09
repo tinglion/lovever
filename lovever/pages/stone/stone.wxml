@@ -1,9 +1,9 @@
 <!-- stone.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration></bg-decoration>
+  <bg-decoration theme-mode="{{themeMode}}"></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
+  <header-nav show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
   <steps-indicator current-step="{{currentStep}}" total-steps="{{3}}" step-text="宝石细节" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->

@@ -1,9 +1,9 @@
 <!-- chooseStone.wxml - 选择宝石页面 -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
   <bg-decoration></bg-decoration>
   <!-- 自定义导航栏 -->
-  <header-nav brand-name="LingLong" show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
+  <header-nav show-share="{{true}}" show-favorite="{{true}}" show-search="{{true}}" show-divider="{{true}}" bind:share="onShare" bind:favorite="onFavorite" bind:search="onSearch" bindheaderReady="onHeaderReady"></header-nav>
   <!-- 步骤指示器 -->
   <steps-indicator current-step="2" total-steps="3" step-text="选择宝石" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:back="goBack" bind:stepsReady="onStepsReady"></steps-indicator>
   <!-- 主内容区 -->
@@ -19,23 +19,24 @@
       <!-- 石头瀑布流 -->
       <view class="options-container">
         <!-- 显示全局数据信息（调试用） -->
-        <view wx:if="{{jewelInfo}}" style="padding: 16rpx; background: rgba(0,0,0,0.05); border-radius: 8rpx; margin-bottom: 16rpx; font-size: 20rpx; color: #666;">
+        <view wx:if="{{jewelInfo}}" style="padding: 16rpx; background: rgba(0,0,0,0.05); border-radius: 8rpx; margin-bottom: 16rpx; font-size: 16px; color: #666;">
           <text>当前设计: {{jewelInfo.designInfo.stoneShape || '未选择'}}</text>
         </view>
-        <view class="stone-grid">
-          <view wx:for="{{stoneColumns}}" wx:key="columnIndex" wx:for-index="columnIndex" wx:for-item="columnStones" class="stone-column">
-            <view wx:for="{{columnStones}}" wx:key="id" class="stone-card" bindtap="onStoneTap" data-stone="{{item}}">
-              <view class="stone-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
-                <image src="{{item.image}}" mode="aspectFill" bindload="onImageLoad" data-id="{{item.id}}" />
-                <view class="ai-tag">
-                  <view class="heart-icon-small fa-heart" style="color: #888"></view>
+        <view class="product-grid stone-grid">
+          <view wx:for="{{stoneColumns}}" wx:key="columnIndex" wx:for-index="columnIndex" wx:for-item="columnStones" class="product-column stone-column">
+            <view wx:for="{{columnStones}}" wx:key="id" class="product-card stone-card {{selectedStone && selectedStone.id === item.id ? 'selected' : ''}}" bindtap="onStoneTap" data-stone="{{item}}">
+              <view class="product-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
+                <image src="{{item.image}}" mode="widthFix" bindload="onImageLoad" data-id="{{item.id}}" />
+              </view>
+              <view class="product-info">
+                <view class="product-title">{{item.name || item.title || '钻石'}}</view>
+                <view class="product-price" wx:if="{{item.price > 0}}">￥{{item.price}}元</view>
+                <view class="product-desc" wx:if="{{item.stoneInfo.carat}}">
+                  {{item.stoneInfo.carat}}ct {{item.stoneInfo.color}} {{item.stoneInfo.clarity}}
                 </view>
               </view>
-              <view class="stone-info">
-                <view class="stone-title">{{item.title}}</view>
-                <view class="stone-price-container">
-                  <view class="stone-price">${{item.price}}</view>
-                </view>
+              <view class="ai-tag">
+                <view wx:if="{{selectedStone && selectedStone.id === item.id}}" class="heart-icon-small fa-check liked"></view>
               </view>
             </view>
           </view>
@@ -43,4 +44,6 @@
       </view>
     </options-drawer>
   </view>
+  <!-- 底部操作栏 -->
+  <bottom-actions theme-mode="{{themeMode}}" showRoundButton="{{true}}" roundButtonIcon="heart-icon fa fa-heart" roundButtonClass="" mainButtonText="选好宝石" bind:roundButtonClick="toggleFavorite" bind:mainButtonClick="completeDesign"></bottom-actions>
 </view>

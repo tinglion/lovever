@@ -2,6 +2,8 @@
 
 // app.ts
 import { RingOptionsSection } from "./utils/api";
+import { ThemeManager, ThemeMode } from "./utils/theme";
+import AuthManager from "./utils/auth";
 import type { IAppOption } from "../typings";
 
 App<IAppOption>({
@@ -12,6 +14,7 @@ App<IAppOption>({
     favorites: [],
     cart: [],
     notifications: [],
+    themeMode: ThemeMode.DARK, // 默认黑夜模式
     config: {
       apiBaseUrl: 'https://api.example.com',
       wechatAppId: 'your-app-id',
@@ -28,13 +31,82 @@ App<IAppOption>({
     // 不要重置 globalData，保持初始数据结构
     // this.globalData = {};  // 这行会导致数据丢失
 
-    // 登录
-    wx.login({
-      success: res => {
-        console.log(res.code)
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-      },
-    })
+    // 初始化主题（默认黑夜模式）
+    const themeMode = ThemeManager.getTheme();
+    this.globalData.themeMode = themeMode;
+    this.applyTheme(themeMode);
+
+    // 检查登录状态
+    this.checkLoginStatus();
+  },
+
+  /**
+   * 检查登录状态
+   * 在应用启动时立即检查用户是否已登录
+   * 已登录用户直接跳转到首页，未登录用户停留在登录页
+   */
+  checkLoginStatus() {
+    const isLoggedIn = AuthManager.isLoggedIn();
+    console.log('用户登录状态:', isLoggedIn);
+
+    if (isLoggedIn) {
+      console.log('用户已登录，跳转到首页');
+      // 加载用户信息
+      const userInfo = AuthManager.getUserInfo();
+      if (userInfo) {
+        this.setUserInfo(userInfo);
+      }
+
+      // 已登录用户跳转到首页
+      wx.switchTab({
+        url: '/pages/index/index',
+        fail: () => {
+          // 如果不是tab页，使用redirectTo
+          wx.redirectTo({
+            url: '/pages/index/index',
+          });
+        }
+      });
+    } else {
+      console.log('用户未登录，停留在登录页');
+      // 未登录用户已经在登录页（因为登录页是首页），无需跳转
+    }
+  },
+
+  /**
+   * 应用主题到全局
+   */
+  applyTheme(themeMode: ThemeMode) {
+    this.globalData.themeMode = themeMode;
+    // 更新所有已打开的页面
+    const pages = getCurrentPages();
+    pages.forEach(page => {
+      page.setData({ themeMode });
+    });
+  },
+
+  /**
+   * 切换主题
+   */
+  toggleTheme() {
+    const newTheme = ThemeManager.toggleTheme();
+    this.applyTheme(newTheme);
+    return newTheme;
+  },
+
+  /**
+   * 获取当前主题
+   */
+  getCurrentTheme(): ThemeMode {
+    return this.globalData.themeMode || ThemeMode.DARK;
+  },
+
+  /**
+   * 设置主题
+   */
+  setTheme(themeMode: ThemeMode) {
+    ThemeManager.setTheme(themeMode);
+    this.applyTheme(themeMode);
   },
   
   // 设置首饰信息

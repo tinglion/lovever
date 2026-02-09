@@ -1,52 +1,87 @@
 /// <reference path="../../../typings/index.d.ts" />
 
-// address.ts
-interface Address {
-  id: string;
-  name: string;
-  phone: string;
-  address: string;
-  isDefault: boolean;
-  translateX?: number;
-}
+import { ThemeMode } from "../../utils/theme";
+import { getAddressList, deleteAddress, Address } from "../../utils/api";
+import AuthManager from "../../utils/auth";
 
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
+    contentTop: 86,       // header 44px + steps 42px
+    headerBottom: 44,
     addressList: [] as Address[],
     showDeleteModal: false,
     deleteTargetId: '',
     touchStartX: 0,
     touchStartY: 0,
+    loading: false,
   },
 
   onLoad() {
     this.loadAddressList();
   },
 
-  // 加载地址列表
-  loadAddressList() {
-    // TODO: 从服务器或本地存储加载地址列表
-    // 这里使用模拟数据
-    const mockData: Address[] = [
-      {
-        id: '1',
-        name: '张三',
-        phone: '13112341234',
-        address: '北京市朝阳区东四环远洋国际中心A座7-118',
-        isDefault: true
-      },
-      {
-        id: '2',
-        name: '李四',
-        phone: '13887654321',
-        address: '上海市浦东新区陆家嘴环路1000号',
-        isDefault: false
-      }
-    ];
+  // 接收头部组件传递的尺寸信息
+  onHeaderReady(e: any) {
+    const { headerBottom } = e.detail;
+    this.setData({ headerBottom });
+    this.updateContentTop(headerBottom, undefined);
+  },
 
-    this.setData({
-      addressList: mockData
-    });
+  // 接收步骤指示器组件传递的尺寸信息
+  onStepsReady(e: any) {
+    const { stepsHeight } = e.detail;
+    this.updateContentTop(undefined, stepsHeight);
+  },
+
+  // 更新主内容区顶部位置
+  updateContentTop(headerBottom?: number, stepsHeight?: number) {
+    const actualHeaderBottom = headerBottom !== undefined ? headerBottom : this.data.headerBottom;
+    const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
+    const newContentTop = actualHeaderBottom + actualStepsHeight;
+    this.setData({ contentTop: newContentTop });
+  },
+
+  onShow() {
+    // 每次显示页面时刷新地址列表
+    this.loadAddressList();
+  },
+
+  // 加载地址列表
+  async loadAddressList() {
+    try {
+      this.setData({ loading: true });
+
+      // 获取当前用户信息
+      const userInfo = AuthManager.getUserInfo();
+      if (!userInfo || !userInfo.id) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
+
+      // 调用API获取地址列表
+      const response = await getAddressList(userInfo.id);
+
+      if (response.code === 2000 || response.code === 0) {
+        this.setData({
+          addressList: response.data || []
+        });
+      } else {
+        throw new Error(response.message || '获取地址列表失败');
+      }
+
+    } catch (error: any) {
+      console.error('加载地址列表失败:', error);
+      wx.showToast({
+        title: error.message || '加载失败',
+        icon: 'none'
+      });
+    } finally {
+      this.setData({ loading: false });
+    }
   },
 
   // 添加地址
@@ -82,23 +117,54 @@ Page({
   },
 
   // 确认删除
-  onConfirmDelete() {
-    const { deleteTargetId, addressList } = this.data;
+  async onConfirmDelete() {
+    const { deleteTargetId } = this.data;
 
-    const newList = addressList.filter(item => item.id !== deleteTargetId);
+    try {
+      // 获取当前用户信息
+      const userInfo = AuthManager.getUserInfo();
+      if (!userInfo || !userInfo.id) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
 
-    this.setData({
-      addressList: newList,
-      showDeleteModal: false,
-      deleteTargetId: ''
-    });
+      // 调用API删除地址
+      const response = await deleteAddress(deleteTargetId, userInfo.id);
 
-    wx.showToast({
-      title: '删除成功',
-      icon: 'success'
-    });
+      if (response.code === 2000 || response.code === 0) {
+        wx.showToast({
+          title: '删除成功',
+          icon: 'success'
+        });
 
-    // TODO: 同步到服务器
+        // 关闭弹窗
+        this.setData({
+          showDeleteModal: false,
+          deleteTargetId: ''
+        });
+
+        // 重新加载列表
+        this.loadAddressList();
+      } else {
+        throw new Error(response.message || '删除失败');
+      }
+
+    } catch (error: any) {
+      console.error('删除地址失败:', error);
+      wx.showToast({
+        title: error.message || '删除失败',
+        icon: 'error'
+      });
+
+      // 关闭弹窗
+      this.setData({
+        showDeleteModal: false,
+        deleteTargetId: ''
+      });
+    }
   },
 
   // 阻止事件冒泡

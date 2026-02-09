@@ -1,5 +1,7 @@
 // header-nav.ts
 import { navigateToHome, navigateToMine } from "../../utils/navigation";
+import { ThemeManager, ThemeMode } from "../../utils/theme";
+import { APP_NAME } from "../../utils/config";
 
 Component({
   properties: {
@@ -16,7 +18,12 @@ Component({
     // 品牌名称
     brandName: {
       type: String,
-      value: "LingLong",
+      value: APP_NAME,
+    },
+    // 是否显示主题切换按钮
+    showTheme: {
+      type: Boolean,
+      value: true,
     },
     // 是否显示分享按钮
     showShare: {
@@ -68,6 +75,7 @@ Component({
     systemInfo: null as any,
     capsuleInfo: null as any,
     capsuleTop: 0,
+    themeMode: ThemeMode.DARK,
   },
   methods: {
     onBrandTap() {
@@ -86,6 +94,12 @@ Component({
     onUserTap() {
       console.log("用户图标点击 - 跳转个人中心");
       navigateToMine();
+    },
+    onThemeTap() {
+      const newTheme = ThemeManager.toggleTheme();
+      this.setData({ themeMode: newTheme });
+      // 通知父组件主题已切换
+      this.triggerEvent("themeChange", { themeMode: newTheme });
     },
     getSystemInfo() {
       try {
@@ -174,6 +188,9 @@ Component({
     attached() {
       console.log("头部导航组件已加载");
       this.getSystemInfo();
+      // 初始化主题
+      const themeMode = ThemeManager.getTheme();
+      this.setData({ themeMode });
     },
   },
 });

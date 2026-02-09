@@ -1,0 +1,66 @@
+/* 主题样式 - 白天模式和黑夜模式 */
+
+/* CSS变量定义 */
+:root {
+  /* 白天模式（默认） */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F8F8;
+  --bg-tertiary: #FAFAFA;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-tertiary: #666666;
+  --accent-color: #BEAF8D;
+  --border-color: #E0E0E0;
+  --border-subtle: #999999;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --drawer-bg: rgba(255, 255, 255, 0.95);
+  --thumbnail-bg: rgba(255, 255, 255, 0.6);
+  --option-bg-available: rgba(193.96, 188.97, 204.73, 0.45);
+  --option-bg-selected: rgba(100, 90, 120, 0.5);
+  --option-bg-disabled: rgba(193.96, 188.97, 204.73, 0.15);
+  /* 装饰背景颜色 - 白天模式 */
+  --decoration-bg-1: rgba(180, 185, 195, 0.50);
+  --decoration-bg-2: rgba(250, 200, 255, 0.60);
+  --decoration-gradient: linear-gradient(90deg, rgba(255, 250, 100, 0.70) 0%, rgba(255, 230, 120, 0.70) 20%, rgba(255, 180, 100, 0.70) 100%);
+  /* 特殊颜色 */
+  --danger-color: #FF6B6B;
+  --link-color: #007AFF;
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+  /* 材质颜色 */
+  --material-white-gold: #B9B9B9;
+  --material-yellow-gold: #D3BB7C;
+  --material-rose-gold: #DEABAB;
+}
+
+/* 黑夜模式 */
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #1A1A1A;
+  --bg-tertiary: #2A2A2A;
+  --text-primary: #BEAF8D;
+  --text-secondary: #CCCCCC;
+  --text-thirdary: #F3EDDE;
+  --text-tertiary: #999999;
+  --accent-color: #BEAF8D;
+  --border-color: #BEAF8D;
+  --border-subtle: #666666;
+  --shadow-color: rgba(255, 255, 255, 0.1);
+  --drawer-bg: rgba(27, 25, 20, 0.95);
+  --thumbnail-bg: rgba(42, 42, 42, 0.6);
+  --option-bg-available: rgba(80, 80, 80, 0.45);
+  --option-bg-selected: rgba(190, 175, 141, 0.5);
+  --option-bg-disabled: rgba(60, 60, 60, 0.15);
+  --text-card-bg: rgba(190, 175, 141, 0.20);
+  /* 装饰背景颜色 - 黑夜模式 */
+  --decoration-bg-1: rgba(100, 100, 120, 0.30);
+  --decoration-bg-2: rgba(120, 80, 150, 0.35);
+  --decoration-gradient: linear-gradient(90deg, rgba(190, 175, 141, 0.50) 0%, rgba(150, 130, 100, 0.50) 20%, rgba(120, 100, 80, 0.50) 100%);
+  /* 特殊颜色 - 黑夜模式保持一致 */
+  --danger-color: #FF6B6B;
+  --link-color: #007AFF;
+  --overlay-bg: rgba(255, 255, 255, 0.3);
+  /* 材质颜色保持不变 */
+  --material-white-gold: #B9B9B9;
+  --material-yellow-gold: #D3BB7C;
+  --material-rose-gold: #DEABAB;
+}

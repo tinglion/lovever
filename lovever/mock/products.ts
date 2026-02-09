@@ -324,7 +324,7 @@ export const getDefaultOptionValues = () => ({
   stoneCut: StoneCut.VERY_GOOD,
   stoneFluorescence: StoneFluorescence.NONE,
   crownStyle: "four-prong",
-  crownMaterial: "14k-white",
+  crownMaterial: "14k_white",
   ringStyle: "single-diamond",
-  ringMaterial: "ring-14k-white",
+  ringMaterial: "gold_14k_white",
 });

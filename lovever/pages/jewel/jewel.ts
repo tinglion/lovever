@@ -9,15 +9,20 @@ import {
   getCrownStyleName,
   getRingStyleName,
 } from "../../utils/enum";
+import { ThemeManager, ThemeMode } from "../../utils/theme";
 
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
     // 布局相关
     contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
     headerBottom: 44, // header 底部位置 (默认值)
 
     // 首饰信息（从全局数据加载）
     jewelInfo: null as Jewel | null,
+
+    // 选中的缩略图
+    selectedThumbnail: "",
 
     // 可选戒指尺寸列表
     ringSizes: ["4", "4.5", "5", "5.5", "6", "6.5", "7", "7.5"],
@@ -84,10 +89,14 @@ Page({
     const actualStepsHeight = stepsHeight !== undefined ? stepsHeight : 42;
     const newContentTop = actualHeaderBottom + actualStepsHeight;
 
-    console.log('更新主内容区位置:', { headerBottom: actualHeaderBottom, stepsHeight: actualStepsHeight, contentTop: newContentTop });
+    console.log("更新主内容区位置:", {
+      headerBottom: actualHeaderBottom,
+      stepsHeight: actualStepsHeight,
+      contentTop: newContentTop,
+    });
 
     this.setData({
-      contentTop: newContentTop
+      contentTop: newContentTop,
     });
   },
 
@@ -142,23 +151,29 @@ Page({
 
     if (jewelInfo.referProduct) {
       const ringName = jewelInfo.designInfo ? this.buildRingDisplayName(jewelInfo.designInfo) : "经典订婚戒指";
+      const ringPrice = jewelInfo.referProduct.price || jewelInfo.price || 0;
 
       details.push({
         id: "ring",
         name: ringName,
-        sku: jewelInfo.referProduct.sku || "26980940",
-        price: "$10,764",
+        sku: jewelInfo.referProduct.sku || jewelInfo.sku || "26980940",
+        price: `$${ringPrice.toLocaleString()}`,
         icon: "ring",
       });
     }
 
     // 如果有石头信息，添加钻石明细
     if (jewelInfo.stoneInfo) {
+      const stonePrice = jewelInfo.stoneInfo.price || 0;
       details.push({
         id: "diamond",
         name: this.buildDiamondDisplayName(jewelInfo.stoneInfo),
-        sku: jewelInfo.referProduct.sku || "26980940",
-        price: "$15,067",
+        sku:
+          (jewelInfo.referStone && jewelInfo.referStone.sku) ||
+          (jewelInfo.referProduct && jewelInfo.referProduct.sku) ||
+          jewelInfo.sku ||
+          "26980940",
+        price: `$${stonePrice.toLocaleString()}`,
         icon: "diamond",
       });
     }
@@ -240,7 +255,7 @@ Page({
 
   // 构建设计规格数组
   buildDesignSpecifications(
-    designInfo: DesignInfo | undefined
+    designInfo: DesignInfo | undefined,
   ): Array<{ label: string; value: string; isClickable?: boolean }> {
     if (!designInfo) {
       return [];
@@ -248,16 +263,33 @@ Page({
 
     const specifications: Array<{ label: string; value: string; isClickable?: boolean }> = [];
 
-    // 主石形状
-    if (designInfo.stoneShape) {
+    // 主石形状 - 优先从 stone 对象获取
+    if (designInfo.stone && (designInfo.stone as StoneProduct).stoneInfo) {
+      const stoneInfo = (designInfo.stone as StoneProduct).stoneInfo;
+      const shapeName = getStoneShapeName(stoneInfo.shape);
+      if (shapeName) {
+        specifications.push({
+          label: "主石形状",
+          value: shapeName,
+        });
+      }
+    } else if (designInfo.stoneShape) {
       specifications.push({
         label: "主石形状",
         value: designInfo.stoneShape,
       });
     }
 
-    // 主石重量
-    if (designInfo.stoneWeight) {
+    // 主石重量 - 优先从 stone 对象获取
+    if (designInfo.stone && (designInfo.stone as StoneProduct).stoneInfo) {
+      const stoneInfo = (designInfo.stone as StoneProduct).stoneInfo;
+      if (stoneInfo.carat) {
+        specifications.push({
+          label: "主石重量",
+          value: `${stoneInfo.carat}ct`,
+        });
+      }
+    } else if (designInfo.stoneWeight) {
       specifications.push({
         label: "主石重量",
         value: designInfo.stoneWeight,
@@ -374,7 +406,7 @@ Page({
           label: "刻字",
           value: "love forever",
           isClickable: true,
-        }
+        },
       );
     }
 
@@ -384,16 +416,16 @@ Page({
   // 构建戒指显示名称
   buildRingDisplayName(designInfo: DesignInfo): string {
     // 处理材质映射
-    const materialKey = designInfo.ringMaterial || "14k-white";
+    const materialKey = designInfo.ringMaterial || "14k_white";
     let materialName = "";
 
-    if (materialKey.includes("14k-white") || materialKey.includes("ring-14k-white")) {
+    if (materialKey.includes("14k_white") || materialKey.includes("gold_14k_white")) {
       materialName = getMetalTypeName("gold_14k_white");
     } else if (materialKey.includes("14k-yellow") || materialKey.includes("ring-14k-yellow")) {
       materialName = getMetalTypeName("gold_14k_yellow");
     } else if (materialKey.includes("14k-rose") || materialKey.includes("ring-14k-rose")) {
       materialName = getMetalTypeName("gold_14k_rose");
-    } else if (materialKey.includes("18k-white") || materialKey.includes("ring-18k-white")) {
+    } else if (materialKey.includes("18k_white") || materialKey.includes("gold_18k_white")) {
       materialName = getMetalTypeName("gold_18k_white");
     } else if (materialKey.includes("18k-yellow") || materialKey.includes("ring-18k-yellow")) {
       materialName = getMetalTypeName("gold_18k_yellow");
@@ -456,6 +488,15 @@ Page({
     console.log("搜索按钮点击");
     wx.navigateTo({
       url: "/pages/search/search",
+    });
+  },
+
+  // 选择戒指缩略图
+  selectRingThumbnail(e: any) {
+    const image = e.currentTarget.dataset.image;
+    console.log("选择缩略图:", image);
+    this.setData({
+      selectedThumbnail: image,
     });
   },
 

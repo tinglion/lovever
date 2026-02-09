@@ -1,6 +1,7 @@
 {
   "libVersion": "3.5.2",
   "pages": [
+    "pages/login/login",
     "pages/index/index",
     "pages/jewel/jewel",
     "pages/ring/ring",
@@ -8,14 +9,18 @@
     "pages/chooseStone/chooseStone",
     "pages/stone/stone",
     "pages/mine/mine",
+    "pages/profile/profile",
     "pages/address/address",
-    "pages/addressEdit/addressEdit"
+    "pages/addressEdit/addressEdit",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy"
   ],
   "window": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "Weixin",
     "navigationBarBackgroundColor": "#ffffff"
   },
+  "darkmode": true,
   "style": "v2",
   "componentFramework": "glass-easel",
   "lazyCodeLoading": "requiredComponents"

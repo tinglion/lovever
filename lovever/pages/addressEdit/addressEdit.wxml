@@ -1,84 +1,53 @@
 <!-- addressEdit.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration />
+  <bg-decoration theme-mode="{{themeMode}}" />
   <!-- 头部导航 -->
-  <header-nav brand-name="{{isEdit ? '编辑地址' : '新增地址'}}" show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
-
+  <header-nav show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
+  <!-- 步骤指示器 -->
+  <steps-indicator current-step="0" total-steps="0" step-text="{{isEdit ? '编辑地址' : '新增地址'}}" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady" />
   <view class="main-content">
     <view class="form">
       <!-- 收货人姓名 -->
       <view class="form-item">
         <view class="form-label">收货人</view>
-        <input
-          class="form-input"
-          type="text"
-          placeholder="请输入收货人姓名"
-          value="{{formData.name}}"
-          bindinput="onNameInput"
-          maxlength="20"
-        />
+        <input class="form-input" type="text" placeholder="请输入收货人姓名" value="{{formData.name}}" bindinput="onNameInput" maxlength="20" adjust-position="{{false}}" />
       </view>
-
       <!-- 联系电话 -->
       <view class="form-item">
         <view class="form-label">联系电话</view>
-        <input
-          class="form-input"
-          type="number"
-          placeholder="请输入联系电话"
-          value="{{formData.phone}}"
-          bindinput="onPhoneInput"
-          maxlength="11"
-        />
+        <input class="form-input" type="number" placeholder="请输入联系电话" value="{{formData.phone}}" bindinput="onPhoneInput" maxlength="11" adjust-position="{{false}}" />
       </view>
-
       <!-- 省市区选择 -->
       <view class="form-item" bindtap="onSelectRegion">
         <view class="form-label">所在地区</view>
-        <view class="form-input {{formData.region.length === 0 ? 'placeholder' : ''}}">
-          {{formData.region.length > 0 ? formData.region.join(' ') : '请选择省市区'}}
+        <view class="form-input">
+          <text wx:if="{{formData.region.length === 0}}" class="placeholder">请选择省市区</text>
+          <text wx:else>{{formData.region}}</text>
         </view>
         <view class="arrow-icon"></view>
       </view>
-
       <!-- 详细地址 -->
       <view class="form-item full">
         <view class="form-label">详细地址</view>
-        <textarea
-          class="form-textarea"
-          placeholder="请输入详细地址"
-          value="{{formData.detail}}"
-          bindinput="onDetailInput"
-          maxlength="100"
-          auto-height
-        />
+        <textarea class="form-textarea" placeholder="请输入详细地址" value="{{formData.detail}}" bindinput="onDetailInput" maxlength="100" auto-height adjust-position="{{false}}" />
       </view>
-
       <!-- 设为默认 -->
       <view class="form-item switch-item">
         <view class="form-label">设为默认地址</view>
-        <switch
-          class="form-switch"
-          checked="{{formData.isDefault}}"
-          bindchange="onDefaultChange"
-          color="#ff9d5c"
-        />
+        <switch class="form-switch" checked="{{formData.isDefault}}" bindchange="onDefaultChange" color="#ff9d5c" />
       </view>
     </view>
-
     <!-- 保存按钮 -->
     <view class="save-btn" bindtap="onSave">保存</view>
   </view>
-
-  <!-- 地区选择器 -->
-  <picker
-    wx:if="{{showRegionPicker}}"
-    mode="region"
-    bindchange="onRegionChange"
-    bindcancel="onRegionCancel"
+  <!-- 地区选择器组件 -->
+  <area-picker 
+    visible="{{showAreaPicker}}" 
     value="{{formData.region}}"
-  >
-    <view></view>
-  </picker>
+    bindconfirm="onAreaPickerConfirm"
+    bindcancel="onAreaPickerCancel"
+    bindvisiblechange="onAreaPickerVisibleChange"
+  />
+
 </view>

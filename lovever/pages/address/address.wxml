@@ -1,13 +1,11 @@
 <!-- address.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration />
+  <bg-decoration theme-mode="{{themeMode}}" />
   <!-- 头部导航 -->
-  <header-nav brand-name="LingLong" show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
-
+  <header-nav show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
   <!-- 步骤指示器 -->
-  <steps-indicator current-step="0" total-steps="0" step-text="收货地址" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady" />
-
+  <steps-indicator current-step="0" total-steps="1" step-text="收货地址" show-back-arrow="{{true}}" header-bottom="{{headerBottom}}" bind:stepsReady="onStepsReady" />
   <view class="main-content">
     <!-- 添加地址按钮 -->
     <view class="add-address-section">
@@ -15,20 +13,9 @@
         <view class="add-icon">+</view>
       </view>
     </view>
-
     <!-- 地址列表 -->
     <view class="address-list">
-      <view
-        wx:for="{{addressList}}"
-        wx:key="id"
-        class="address-item {{item.isDefault ? 'default' : ''}}"
-        data-id="{{item.id}}"
-        bindlongpress="onLongPress"
-        bindtouchstart="onTouchStart"
-        bindtouchmove="onTouchMove"
-        bindtouchend="onTouchEnd"
-        style="transform: translateX({{item.translateX || 0}}rpx)">
-
+      <view wx:for="{{addressList}}" wx:key="id" class="address-item {{item.isDefault ? 'default' : ''}}" data-id="{{item.id}}" bindlongpress="onLongPress" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" style="transform: translateX({{item.translateX || 0}}rpx)">
         <!-- 地址信息 -->
         <view class="address-info" bindtap="onEditAddress" data-id="{{item.id}}">
           <view class="address-detail">
@@ -42,13 +29,9 @@
             <view class="arrow"></view>
           </view>
         </view>
-
         <!-- 删除按钮 (滑动显示) -->
-        <view class="delete-btn" bindtap="onDeleteAddress" data-id="{{item.id}}">
-          删除
-        </view>
+        <view class="delete-btn" bindtap="onDeleteAddress" data-id="{{item.id}}">删除</view>
       </view>
-
       <!-- 空状态 -->
       <view wx:if="{{addressList.length === 0}}" class="empty-state">
         <text class="empty-text">暂无收货地址</text>
@@ -56,7 +39,6 @@
       </view>
     </view>
   </view>
-
   <!-- 删除确认弹窗 -->
   <view wx:if="{{showDeleteModal}}" class="modal-mask" bindtap="onCancelDelete">
     <view class="modal-dialog" catchtap="stopPropagation">

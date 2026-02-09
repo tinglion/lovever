@@ -1,11 +1,12 @@
 /* stone.wxss */
 @import "../../styles/font-awesome.wxss";
 @import "../../styles/common-layout.wxss";
+@import "../../styles/theme.wxss";
 
 page {
   width: 100%;
   height: 100vh;
-  background: white;
+  background: var(--bg-primary);
   overflow: hidden;
   padding-top: constant(safe-area-inset-top);
   padding-top: env(safe-area-inset-top);
@@ -15,15 +16,19 @@ page {
   width: 100%;
   height: 100vh;
   position: relative;
-  background: white;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
 }
 
 /* 主内容区 */
 .main-content {
   display: flex;
   flex-direction: column;
-  background: white;
+  background: var(--bg-primary);
   padding-bottom: 120rpx;
+  flex: 1;
+  overflow: hidden;
 }
 
 /* 宝石图片展示区 */
@@ -31,8 +36,9 @@ page {
   width: 100%;
   height: 750rpx;
   position: relative;
-  background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0) 100%);
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(248, 248, 248, 0) 100%);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .stone-image-container {
@@ -49,8 +55,8 @@ page {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: linear-gradient(0deg, white 0%, white 100%), 
-              linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, white 15%, white 80%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(0deg, var(--bg-primary) 0%, var(--bg-primary) 100%),
+              linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg-primary) 15%, var(--bg-primary) 80%, rgba(255, 255, 255, 0) 100%);
   z-index: 1;
 }
 
@@ -66,8 +72,12 @@ page {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: white;
-  padding: 0 0 160rpx; /* 为固定底部按钮预留空间 */
+  background: var(--bg-primary);
+  padding: 0 0 200rpx; /* 为固定底部按钮预留空间 */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  max-height: 100%;
 }
 
 /* 宝石选择工具栏 */
@@ -77,14 +87,14 @@ page {
   justify-content: center;
   align-items: flex-start;
   gap: 16rpx;
+  flex-shrink: 0;
 }
 
 .tool-item {
   width: 80rpx;
   height: 80rpx;
   padding: 10.67rpx;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%), 
-              rgba(255, 255, 255, 0.60);
+  background: var(--shadow-color), rgba(255, 255, 255, 0.60);
   border-radius: 16rpx;
   display: flex;
   flex-direction: column;
@@ -137,7 +147,7 @@ page {
 }
 
 .tag text {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 20rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 600;
@@ -155,7 +165,7 @@ page {
 }
 
 .stone-title {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 40rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 400;
@@ -171,13 +181,13 @@ page {
 }
 
 .spec-item {
-  color: #000000;
+  color: var(--text-secondary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 400;
   letter-spacing: 0.80rpx;
   padding: 0 10rpx 0 0;
-  border-right: 2rpx solid gray;
+  border-right: 2rpx solid var(--border-color);
 }
 .spec-item:last-child {
   border-right: none;
@@ -188,11 +198,11 @@ page {
   height: 0;
   transform: rotate(90deg);
   transform-origin: top left;
-  border: 1rpx rgba(0, 0, 0, 0.50) solid;
+  border: 1rpx var(--border-color) solid;
 }
 
 .stone-price {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 600;
@@ -220,7 +230,7 @@ page {
 }
 
 .section-title text:first-child {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 28rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 700;
@@ -230,7 +240,7 @@ page {
 .sku-text {
   width: 448rpx;
   height: 34rpx;
-  color: #000000;
+  color: var(--accent-color);
   font-size: 20rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 700;
@@ -239,7 +249,7 @@ page {
 
 .description-text {
   align-self: stretch;
-  color: #333333;
+  color: var(--text-secondary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 300;
@@ -289,7 +299,7 @@ page {
 }
 
 .cell-label {
-  color: #333333;
+  color: var(--text-secondary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 300;
@@ -297,7 +307,7 @@ page {
 }
 
 .cell-value {
-  color: #333333;
+  color: var(--text-primary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0';
   font-weight: 500;
@@ -318,6 +328,7 @@ page {
   justify-content: center;
   align-items: center;
   padding: 64rpx;
+  overflow: hidden;
 }
 
 .loading-text,

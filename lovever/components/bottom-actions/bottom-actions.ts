@@ -1,4 +1,6 @@
 // bottom-actions.ts - 通用底部操作栏组件
+import { ThemeManager } from "../../utils/theme";
+
 Component({
   properties: {
     // 是否显示左侧圆形按钮
@@ -45,6 +47,11 @@ Component({
     showIndicator: {
       type: Boolean,
       value: true,
+    },
+    // 主题模式
+    themeMode: {
+      type: String,
+      value: ThemeManager.getTheme(),
     },
   },
 

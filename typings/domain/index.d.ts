@@ -30,6 +30,7 @@ interface Customization {
 interface StoneInfo {
   certificate: string;
   certificateUrl?: string;
+  price: number;
   shape: string;
   carat: string;
   color: string;

@@ -66,3 +66,53 @@
 .fa-sliders:before {
   content: "☰";
 }
+
+.fa-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-check:before {
+  content: "✓";
+}
+
+.fa-shopping-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.fa-shopping-cart:before {
+  content: "🛒";
+}
+.fa-shopping-bag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+.fa-shopping-bag:before {
+  content: "bag";
+}
+/* 🛍🛍️ */

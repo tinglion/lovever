@@ -1,9 +1,11 @@
 /* header-nav.wxss */
 @import "../../styles/font-awesome.wxss";
+@import "../../styles/theme.wxss";
+
 .header {
   position: relative;
   width: 100%;
-  background: rgba(255, 255, 255, 0);
+  background: var(--bg-primary);
   padding: 0 24rpx;
   display: flex;
   align-items: center;
@@ -71,7 +73,7 @@
 .brand-name {
   width: 100%;
   min-height: 64rpx;
-  color: black;
+  color: var(--accent-color);
   font-size: 32rpx;
   font-weight: 800;
   padding: 0rpx 0rpx 10rpx;
@@ -80,11 +82,11 @@
 }
 
 .nav-btn {
-  width: 64rpx;
-  height: 64rpx;
-  background: white;
+  width: 54rpx;
+  height: 54rpx;
+  background: var(--bg-primary);
   border-radius: 300rpx;
-  border: 1rpx solid #E9E9E9;
+  border: 1rpx solid var(--border-color);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -92,14 +94,14 @@
 }
 
 .nav-btn-text {
-  color: black;
-  font-size: 24rpx;
+  color: var(--text-primary);
+  font-size: 22rpx;
   font-weight: 300;
 }
 
 .heart-icon {
   font-size: 48rpx;
-  color: black;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,9 +110,9 @@
 .user-icon {
   width: 40rpx;
   height: 40rpx;
-  background: white;
+  background: var(--bg-primary);
   position: relative;
-  color: #000;
+  color: var(--text-primary);
 }
 
 .user-icon::before {
@@ -118,7 +120,7 @@
   position: absolute;
   width: 16rpx;
   height: 16rpx;
-  background: #000;
+  background: var(--text-primary);
   border-radius: 50%;
   top: 8rpx;
   left: 12rpx;
@@ -129,7 +131,7 @@
   position: absolute;
   width: 26rpx;
   height: 10rpx;
-  background: #000;
+  background: var(--text-primary);
   border-radius: 13rpx 13rpx 0 0;
   bottom: 8rpx;
   left: 7rpx;
@@ -138,5 +140,58 @@
 .divider {
   width: 1rpx;
   height: 40rpx;
-  background: #E9E9E9;
+  background: var(--border-color);
+}
+
+/* 主题切换按钮 */
+.theme-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  border: 1rpx solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+/* 黑夜模式下的主题按钮 */
+[data-theme="dark"] .theme-btn {
+  background: #000000;
+  border: 1rpx solid #BEAF8D;
+}
+
+.theme-icon {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.theme-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 黑夜模式图标 - 月亮 */
+.dark-icon::before {
+  width: 24rpx;
+  height: 24rpx;
+  background: var(--text-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 8rpx 2rpx #BEAF8D;
+}
+
+/* 黑夜模式下的微信胶囊背景 */
+[data-theme="dark"] .header {
+  background: #000000;
+}
+
+/* 白天模式图标 - 太阳 */
+.light-icon::before {
+  width: 24rpx;
+  height: 24rpx;
+  background: var(--text-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12rpx 2rpx var(--accent-color);
 }

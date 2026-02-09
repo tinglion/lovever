@@ -1,14 +1,18 @@
 /// <reference path="../../../typings/index.d.ts" />
 
 // mine.ts
+import { ThemeMode } from "../../utils/theme";
+import type { IAppOption } from "../../../typings";
+
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
     // 布局相关
     contentTop: 44,       // 无 steps-indicator
     headerBottom: 44,     // 默认值
 
     userInfo: {
-      avatar: 'https://via.placeholder.com/150',
+      avatar: '',
       username: '未登录'
     },
     menuList: [
@@ -66,7 +70,7 @@ Page({
     if (userInfo) {
       this.setData({
         userInfo: {
-          avatar: userInfo.avatarUrl || 'https://via.placeholder.com/150',
+          avatar: userInfo.avatarUrl || '',
           username: userInfo.nickName || '未登录'
         }
       });
@@ -75,22 +79,8 @@ Page({
 
   // 点击头像
   onAvatarTap() {
-    wx.chooseImage({
-      count: 1,
-      sizeType: ['compressed'],
-      sourceType: ['album', 'camera'],
-      success: (res) => {
-        const tempFilePath = res.tempFilePaths[0];
-        this.setData({
-          'userInfo.avatar': tempFilePath
-        });
-
-        // 这里应该上传到服务器
-        wx.showToast({
-          title: '头像更新成功',
-          icon: 'success'
-        });
-      }
+    wx.navigateTo({
+      url: '/pages/profile/profile'
     });
   },
 

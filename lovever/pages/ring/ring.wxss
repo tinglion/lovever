@@ -1,11 +1,14 @@
-/* ring.wxss */
+/* ring.wxss - 戒指定制页面样式 */
 @import "../../styles/font-awesome.wxss";
 @import "../../styles/common-layout.wxss";
+@import "../../styles/theme.wxss";
+@import "../../styles/stone-shapes.wxss";
+@import "../../styles/ring-display.wxss";
 
 page {
   width: 100%;
   height: 100vh;
-  background: white;
+  background: var(--bg-primary);
   overflow: hidden;
   padding-top: constant(safe-area-inset-top);
   padding-top: env(safe-area-inset-top);
@@ -15,7 +18,7 @@ page {
   width: 100%;
   height: 100vh;
   position: relative;
-  background: white;
+  background: var(--bg-primary);
 }
 
 /* 主内容区 */
@@ -25,42 +28,6 @@ page {
   flex-direction: column;
   overflow: hidden;
 }
-
-/* 环展示区 */
-.ring-display {
-  padding: 10rpx;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 30vh; /* 屏幕高度的40% */
-}
-
-.ring-container-circle {
-  width: 80vw; /* 屏幕宽度的80% */
-  height: 100%;
-  max-width: 600rpx; /* 设置最大宽度，防止过大 */
-  position: relative;
-  /* background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0) 100%); */
-  overflow: hidden;
-  border-radius: 8.6rpx;
-  padding: 12rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.ring-image {
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-  position: absolute;
-  object-fit: contain; /* 确保图片完整显示且比例正确 */
-}
-
-
 
 .options-container {
   display: flex;
@@ -76,7 +43,7 @@ page {
 }
 
 .option-title {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 28rpx;
   font-weight: 700;
   letter-spacing: 0.8rpx;
@@ -87,25 +54,22 @@ page {
 .option-list {
   display: flex;
   align-items: flex-start;
-  gap: 2rpx;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-/* 宝石形状选项列表 - 强制单行显示 */
-.option-list.shape-list {
-  flex-wrap: nowrap;
   gap: 8rpx;
+  flex-wrap: nowrap;
   overflow-x: auto;
   padding-bottom: 4rpx;
 }
 
+.option-scroll {
+  display: inline-flex;
+  gap: 8rpx;
+  white-space: nowrap;
+}
+
 .option-item {
-  flex: 1;
   min-width: 60rpx;
-  max-width: calc(25% - 2rpx);
-  padding: 8rpx;
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.2) 0%, rgba(193.96, 188.97, 204.73, 0.2) 100%);
+  padding: 8rpx 20rpx;
+  background: var(--option-bg-available);
   border-radius: 12rpx;
   display: flex;
   flex-direction: column;
@@ -119,20 +83,20 @@ page {
 }
 
 .option-item.selected {
-  background: linear-gradient(0deg, rgba(100, 90, 120, 0.5) 0%, rgba(100, 90, 120, 0.5) 100%);
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  background: var(--option-bg-selected);
+  box-shadow: 0 2rpx 8rpx var(--shadow-color);
   opacity: 1;
   border: 2rpx solid rgba(0, 0, 0, 0.3);
 }
 
 .option-item.available {
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.45) 0%, rgba(193.96, 188.97, 204.73, 0.45) 100%);
+  background: var(--option-bg-available);
   opacity: 1;
   border: 1rpx solid rgba(100, 90, 120, 0.3);
 }
 
 .option-item.disabled {
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.15) 0%, rgba(193.96, 188.97, 204.73, 0.15) 100%);
+  background: var(--option-bg-disabled);
   opacity: 0.5;
 }
 
@@ -141,7 +105,7 @@ page {
   flex: 1;
   min-width: 100rpx;
   padding: 16rpx 8rpx;
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.20) 0%, rgba(193.96, 188.97, 204.73, 0.20) 100%);
+  background: var(--option-bg-available);
   border-radius: 24rpx;
   flex-direction: column;
   justify-content: center;
@@ -156,129 +120,40 @@ page {
 
 .shape-item.selected {
   opacity: 1;
-  background: linear-gradient(0deg, rgba(100, 90, 120, 0.5) 0%, rgba(100, 90, 120, 0.5) 100%);
+  background: var(--option-bg-selected);
   border: 2rpx solid rgba(0, 0, 0, 0.3);
-  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2rpx 6rpx var(--shadow-color);
 }
 
 .shape-item.available {
   opacity: 1;
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.45) 0%, rgba(193.96, 188.97, 204.73, 0.45) 100%);
+  background: var(--option-bg-available);
   border: 1rpx solid rgba(100, 90, 120, 0.3);
 }
 
 .shape-item.disabled {
   opacity: 0.5;
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.15) 0%, rgba(193.96, 188.97, 204.73, 0.15) 100%);
-}
-
-/* 形状图标 - 参考index页面样式 */
-.shape-circle {
-  width: 70rpx;
-  height: 70rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.shape-circle::after {
-  content: '';
-  width: 60rpx;
-  height: 60rpx;
-  left: 2rpx;
-  top: 2rpx;
-  position: absolute;
-  border-radius: 9999rpx;
-  border: 1rpx black solid;
-}
-
-.shape-square {
-  width: 64rpx;
-  height: 64rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.shape-square::after {
-  content: '';
-  width: 56rpx;
-  height: 56rpx;
-  left: 4rpx;
-  top: 4rpx;
-  position: absolute;
-  border: 1rpx black solid;
-}
-
-.shape-cushion {
-  width: 64rpx;
-  height: 64rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.shape-cushion::after {
-  content: '';
-  width: 56rpx;
-  height: 56rpx;
-  left: 4rpx;
-  top: 4rpx;
-  position: absolute;
-  border-radius: 16rpx;
-  border: 1rpx black solid;
-}
-
-.shape-emerald {
-  width: 64rpx;
-  height: 70rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.shape-emerald::after {
-  content: '';
-  width: 44rpx;
-  height: 64rpx;
-  left: 10rpx;
-  top: 0rpx;
-  position: absolute;
-  border: 1rpx black solid;
-}
-
-.shape-oval {
-  width: 64rpx;
-  height: 70rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.shape-oval::after {
-  content: '';
-  width: 44rpx;
-  height: 64rpx;
-  left: 10rpx;
-  top: 0rpx;
-  position: absolute;
-  border-radius: 9999rpx;
-  border: 1rpx black solid;
+  background: var(--option-bg-disabled);
 }
 
 .shape-label {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 24rpx;
   letter-spacing: 0.8rpx;
   text-align: center;
 }
 
 .shape-item.selected .shape-label {
-  color: #000000;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .shape-item.available .shape-label {
-  color: #333333;
+  color: var(--text-tertiary);
 }
 
 .shape-item.disabled .shape-label {
-  color: #aaaaaa;
+  color: var(--text-tertiary);
 }
 
 .style-image {
@@ -288,8 +163,8 @@ page {
 
 /* 材质圆圈 */
 .material-circle {
-  width: 24rpx;
-  height: 24rpx;
+  width: 36rpx;
+  height: 36rpx;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -311,34 +186,36 @@ page {
 
 .material-text {
   position: absolute;
-  left: 5rpx;
-  top: 5rpx;
-  color: #000000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-primary);
   font-size: 10rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 400;
 }
 
 .option-item text {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 400;
   letter-spacing: 0.4rpx;
   text-align: center;
+  max-width: 100%;
 }
 
 .option-item.selected text {
-  color: #000000;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .option-item.available text {
-  color: #333333;
+  color: var(--text-tertiary);
 }
 
 .option-item.disabled text {
-  color: #aaaaaa;
+  color: var(--text-tertiary);
 }
 
 /* 重量选项 */
@@ -365,25 +242,25 @@ page {
 }
 
 .weight-tag.selected {
-  background: linear-gradient(0deg, rgba(100, 90, 120, 0.5) 0%, rgba(100, 90, 120, 0.5) 100%);
+  background: var(--option-bg-selected);
   opacity: 1;
   border: 2rpx solid rgba(0, 0, 0, 0.3);
-  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
-  color: #000000;
+  box-shadow: 0 2rpx 6rpx var(--shadow-color);
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .weight-tag.available {
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.45) 0%, rgba(193.96, 188.97, 204.73, 0.45) 100%);
+  background: var(--option-bg-available);
   opacity: 1;
   border: 1rpx solid rgba(100, 90, 120, 0.3);
-  color: #333333;
+  color: var(--text-tertiary);
 }
 
 .weight-tag.disabled {
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.15) 0%, rgba(193.96, 188.97, 204.73, 0.15) 100%);
+  background: var(--option-bg-disabled);
   opacity: 0.5;
-  color: #aaaaaa;
+  color: var(--text-tertiary);
 }
 
 /* 刻字选项 */
@@ -402,11 +279,11 @@ page {
 .engraving-input {
   width: 100%;
   padding: 8rpx 12rpx;
-  background: linear-gradient(0deg, rgba(193.96, 188.97, 204.73, 0.2) 0%, rgba(193.96, 188.97, 204.73, 0.2) 100%);
+  background: var(--option-bg-available);
   border-radius: 999rpx;
   border: none;
   outline: none;
-  color: rgba(51, 51, 51, 0.8);
+  color: var(--text-tertiary);
   font-size: 24rpx;
   font-family: 'SF Pro', sans-serif;
   font-weight: 400;
@@ -415,7 +292,7 @@ page {
 }
 
 .engraving-input::placeholder {
-  color: rgba(51, 51, 51, 0.3);
+  color: var(--text-tertiary);
   font-size: 24rpx;
 }
 
@@ -423,7 +300,7 @@ page {
 .description-container {
   align-self: stretch;
   padding: 16rpx;
-  background: rgba(193.96, 188.97, 204.73, 0.1);
+  background: var(--bg-secondary);
   border-radius: 12rpx;
   display: flex;
   flex-direction: column;
@@ -438,7 +315,7 @@ page {
 }
 
 .sku-code {
-  color: rgba(255, 157.71, 92.84, 0.6);
+  color: var(--accent-color);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 700;
@@ -447,7 +324,7 @@ page {
 }
 
 .description-text {
-  color: #333333;
+  color: var(--text-tertiary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 300;
@@ -461,10 +338,10 @@ page {
   min-height: 80rpx;
   padding: 12rpx;
   background: transparent;
-  border: 1rpx solid rgba(193.96, 188.97, 204.73, 0.3);
+  border: 1rpx solid var(--border-color);
   border-radius: 8rpx;
   outline: none;
-  color: #333333;
+  color: var(--text-tertiary);
   font-size: 24rpx;
   font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
   font-weight: 300;
@@ -475,7 +352,7 @@ page {
 }
 
 .description-input::placeholder {
-  color: rgba(51, 51, 51, 0.3);
+  color: var(--text-tertiary);
   font-size: 24rpx;
 }
 
@@ -526,7 +403,7 @@ page {
   align-items: center;
   gap: 12rpx;
   padding: 12rpx 16rpx;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.6) 100%);
+  background: var(--thumbnail-bg);
   border-radius: 16rpx;
 }
 
@@ -541,8 +418,8 @@ page {
 }
 
 .thumbnail-item.selected {
-  border-color: rgba(0, 0, 0, 0.8);
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  border-color: var(--accent-color);
+  box-shadow: 0 2rpx 8rpx var(--shadow-color);
 }
 
 .thumbnail-image {

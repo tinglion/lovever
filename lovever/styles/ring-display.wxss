@@ -1,0 +1,35 @@
+/**ring-display.wxss - 戒指展示相关样式**/
+
+/* 环展示区 */
+.ring-display {
+  padding: 10rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 30vh;
+}
+
+.ring-container-circle {
+  width: 80vw;
+  height: 100%;
+  max-width: 600rpx;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8.6rpx;
+  padding: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ring-image {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+  object-fit: contain;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.80) 100%), radial-gradient(ellipse 50% 25% at 50.00% 100.00%, rgba(190, 175, 141, 1) 50%, rgba(190, 175, 141, 0) 100%);
+}

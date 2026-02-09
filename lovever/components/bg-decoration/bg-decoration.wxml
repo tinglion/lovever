@@ -1,6 +1,6 @@
 <!-- bg-decoration.wxml -->
 <view class="bg-decoration">
-  <view class="bg-circle bg-circle-1"></view>
-  <view class="bg-circle bg-circle-2"></view>
-  <view class="bg-gradient-circle bg-gradient-circle-1"></view>
+  <view class="bg-circle bg-circle-1" wx:if="{{themeMode !== 'dark'}}"></view>
+  <view class="bg-circle bg-circle-2" wx:if="{{themeMode !== 'dark'}}"></view>
+  <view class="bg-gradient-circle bg-gradient-circle-1" wx:if="{{themeMode !== 'dark'}}"></view>
 </view>

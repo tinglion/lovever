@@ -2,6 +2,7 @@
 import { getMockProduct } from "../../mock/products";
 import type { AnyProduct } from "../../../typings/domain";
 import { getRingOptions, RingOptionsSection } from "../../utils/api";
+import { ThemeMode } from "../../utils/theme";
 
 interface Message {
   id: string;
@@ -12,6 +13,7 @@ interface Message {
 
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
     // 布局相关
     contentTop: 86, // 主内容区顶部位置 (默认值: header 44px + steps 42px)
     headerBottom: 44, // header 底部位置 (默认值)

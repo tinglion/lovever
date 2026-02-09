@@ -5,9 +5,11 @@ import { loadProductsAsync } from "../../mock/products";
 import { getProductList, getStoneList, ProductListParams } from "../../utils/api";
 import { globalData } from "../../utils/globalData";
 import { getInitialLayoutData } from "../../utils/layoutHelper";
+import { ThemeMode } from "../../utils/theme";
 
 Page({
   data: {
+    themeMode: ThemeMode.DARK,
     activeCategory: "diamond",
     activeIcon: "ring",
     // 布局相关 - 使用布局辅助工具初始化
@@ -96,7 +98,7 @@ Page({
         productsList,
       });
 
-      console.log("产品数据加载完成，共", products.length, "个产品");
+      console.log("产品数据加载完成，共", products, "个产品");
     } catch (error) {
       console.error("加载产品数据失败:", error);
       // API失败时使用mock数据作为fallback
@@ -230,6 +232,28 @@ Page({
 
     this.setData({
       [`imageHeights.${id}`]: imageHeight,
+    });
+  },
+
+  // 心形图标点击
+  onHeartTap(e: any) {
+    const productId = e.currentTarget.dataset.id;
+
+    // 在扁平化的产品列表中查找并更新 isLiked 状态
+    const productsList = this.data.productsList.map((column, colIndex) => {
+      return column.map((product) => {
+        if (product.id === productId) {
+          return {
+            ...product,
+            isLiked: !product.isLiked,
+          };
+        }
+        return product;
+      });
+    });
+
+    this.setData({
+      productsList,
     });
   },
 

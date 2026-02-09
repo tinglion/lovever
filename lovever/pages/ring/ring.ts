@@ -1,8 +1,9 @@
 // ring.ts
 import { createDefaultRingDesignInfo, getDefaultOptionValues, getMockProduct } from "../../mock/products";
-import { AI3DFilterParams, getRingOptions, RingOptionsSection } from "../../utils/api";
+import { AI3DFilterParams, getRingOptions, RingOptionsSection, OSS_HOST } from "../../utils/api";
 import { mapDesignValueToOptionId as enumMapDesignValueToOptionId } from "../../utils/enum";
 import { globalData } from "../../utils/globalData";
+import { ThemeManager, ThemeMode } from "../../utils/theme";
 
 Page({
   data: {
@@ -30,21 +31,35 @@ Page({
     // 加载状态
     isLoadingOptions: false,
 
-    // 戒指缩略图列表
-    ringThumbnails: [] as Array<{ id: number; image: string; selected: boolean }>,
+    // 主题模式
+    themeMode: ThemeMode.DARK,
   },
 
   onLoad(options: any) {
     console.log("戒指定制页面加载", options);
 
+    // 初始化主题
+    const themeMode = ThemeManager.getTheme();
+    this.setData({ themeMode });
+
     // 初始化本地jewelInfo并按优先级加载数据
     this.initJewelInfo(options);
 
-    // 初始化缩略图列表
-    this.initRingThumbnails();
+    // 从jewelInfo.designInfo构建过滤参数
+    const { jewelInfo } = this.data;
+    const filterParams: AI3DFilterParams = (jewelInfo && jewelInfo.designInfo)
+      ? {
+          stoneShape: jewelInfo.designInfo.stoneShape || undefined,
+          stoneWeight: jewelInfo.designInfo.stoneWeight || undefined,
+          crownStyle: jewelInfo.designInfo.crownStyle || undefined,
+          crownMaterial: jewelInfo.designInfo.crownMaterial || undefined,
+          ringStyle: jewelInfo.designInfo.ringStyle || undefined,
+          ringMaterial: jewelInfo.designInfo.ringMaterial || undefined,
+        }
+      : undefined;
 
     // 加载选项配置
-    this.loadRingOptions().then(() => {
+    this.loadRingOptions(filterParams).then(() => {
       this.applyDesignToOptions();
 
       // 确保数据加载完成后显示抽屉
@@ -119,9 +134,13 @@ Page({
         console.log("优先级2: 从全局jewelInfo.referProduct加载数据");
         localJewelInfo.designInfo = localJewelInfo.referProduct.designInfo;
       }
-      // 确保使用本地图片路径
-      if (localJewelInfo.referProduct) {
-        localJewelInfo.referProduct.image = "/assets/images/cat_ring.svg";
+      // 确保images字段存在且使用完整的OSS路径
+      if (localJewelInfo.referProduct && localJewelInfo.referProduct.images) {
+        localJewelInfo.images = localJewelInfo.referProduct.images;
+      }
+      // 确保image字段存在
+      if (localJewelInfo.referProduct && localJewelInfo.referProduct.image) {
+        localJewelInfo.referProduct.image = localJewelInfo.referProduct.image;
       }
     } else if (product) {
       console.log("优先级3: 从productId创建本地数据");
@@ -132,9 +151,9 @@ Page({
       // 获取初始化后的 jewelInfo
       localJewelInfo = globalData.getJewelInfo();
 
-      // 替换为本地图片路径
-      if (localJewelInfo.referProduct) {
-        localJewelInfo.referProduct.image = "/assets/images/cat_ring.svg";
+      // 确保images字段存在
+      if (localJewelInfo.referProduct && localJewelInfo.referProduct.images) {
+        localJewelInfo.images = localJewelInfo.referProduct.images;
       }
 
       console.log("通过产品初始化的jewelInfo:", localJewelInfo);
@@ -167,66 +186,23 @@ Page({
     };
   },
 
-  // 初始化缩略图列表
-  initRingThumbnails() {
-    const { jewelInfo } = this.data;
+  // 选择缩略图
+  selectRingThumbnail(e: any) {
+    const image = e.currentTarget.dataset.image;
+    console.log("选择缩略图:", image);
 
-    // 从 jewelInfo.referProduct.images 或 jewelInfo.images 中读取图片列表
-    const imageList = jewelInfo?.referProduct?.images || jewelInfo?.images || [];
-
-    // 如果没有图片列表，使用默认图片
-    if (imageList.length === 0) {
-      const defaultImages = [
-        "/assets/images/cat_ring.svg",
-        "/assets/images/cat_stone.svg",
-      ];
-      const thumbnails = defaultImages.map((img, idx) => ({
-        id: idx + 1,
-        image: img,
-        selected: idx === 0,
-      }));
-      // 默认显示第一张图片为主图
-      this.setData({
-        ringThumbnails: thumbnails,
-        "jewelInfo.image": defaultImages[0],
-        "jewelInfo.referProduct.image": defaultImages[0],
-      });
-      return;
-    }
-
-    // 使用实际的图片列表
-    const thumbnails = imageList.map((img: string, idx: number) => ({
-      id: idx + 1,
-      image: img,
-      selected: idx === 0,
-    }));
-    // 默认显示第一张图片为主图
+    // 更新主图为选中的图片
     this.setData({
-      ringThumbnails: thumbnails,
-      "jewelInfo.image": imageList[0],
-      "jewelInfo.referProduct.image": imageList[0],
+      "jewelInfo.image": image,
+      "jewelInfo.referProduct.image": image,
     });
   },
 
-  // 选择缩略图
-  selectRingThumbnail(e: any) {
-    const index = e.currentTarget.dataset.index;
-    const selectedThumbnail = this.data.ringThumbnails[index];
-
-    console.log("选择缩略图:", selectedThumbnail);
-
-    // 更新选中状态
-    const updatedThumbnails = this.data.ringThumbnails.map((thumb, idx) => ({
-      ...thumb,
-      selected: idx === index,
-    }));
-
-    // 更新主图（同时更新jewelInfo.image和jewelInfo.referProduct.image）
-    this.setData({
-      ringThumbnails: updatedThumbnails,
-      "jewelInfo.image": selectedThumbnail.image,
-      "jewelInfo.referProduct.image": selectedThumbnail.image,
-    });
+  // 主题切换
+  onThemeChange(e: any) {
+    const { themeMode } = e.detail;
+    console.log("主题切换:", themeMode);
+    this.setData({ themeMode });
   },
 
   // 创建默认设计信息 - 使用枚举工具函数
@@ -404,14 +380,49 @@ Page({
 
       // 从接口加载，带过滤参数和当前选中值
       // getRingOptions 会合并默认选项和API有效选项，并设置正确的颜色
-      const optionsSections = await getRingOptions(filterParams, currentSelected);
+      const { sections, firstResult } = await getRingOptions(filterParams, currentSelected);
+
+      // 用第一个结果更新jewelInfo.designInfo信息
+      if (firstResult) {
+        console.log("API返回的第一个结果:", firstResult);
+        const { jewelInfo } = this.data;
+
+        // 将API返回的下划线格式转换为驼峰格式
+        const images = (firstResult.images || []).map((img: string) =>
+          img.startsWith("http") ? img : `${OSS_HOST}${img}`,
+        );
+        const updatedDesignInfo = {
+          images: images,
+          stoneShape: firstResult.stone_shape || firstResult.stoneShape || "",
+          stoneWeight: firstResult.stone_weight || firstResult.stoneWeight || "",
+          crownStyle: firstResult.crown_style || firstResult.crownStyle || "",
+          crownMaterial: firstResult.crown_material || firstResult.crownMaterial || "",
+          ringStyle: firstResult.ring_style || firstResult.ringStyle || "",
+          ringMaterial: firstResult.ring_material || firstResult.ringMaterial || "",
+          engraving: firstResult.engraving || "",
+          description: firstResult.description || "",
+          selectedSize: firstResult.selected_size || firstResult.selectedSize || "6",
+        };
+
+        this.setData({
+          jewelInfo: {
+            ...jewelInfo,
+            designInfo: {
+              ...jewelInfo.designInfo,
+              ...updatedDesignInfo,
+            },
+            images: images,
+          },
+        });
+        console.log("更新后的jewelInfo:", this.data.jewelInfo);
+      }
 
       this.setData({
-        optionsSections: optionsSections as any,
+        optionsSections: sections as any,
         isLoadingOptions: false,
       });
 
-      console.log("戒指选项配置加载成功:", optionsSections);
+      console.log("戒指选项配置加载成功:", sections);
     } catch (error) {
       console.error("加载戒指选项配置失败:", error);
       this.setData({ isLoadingOptions: false });
@@ -447,7 +458,10 @@ Page({
     // 从optionsSections中提取当前选中的值
     const getSelected = (sectionId: string) => {
       const section = optionsSections.find((s) => s.id === sectionId);
-      return section?.selected || undefined;
+      if (section) {
+        return section.selected;
+      }
+      return undefined;
     };
 
     params.stoneShape = getSelected("stoneShape");
@@ -526,49 +540,6 @@ Page({
     }
   },
 
-  // 根据选择的选项更新图片
-  updateImageByOptions() {
-    try {
-      const { optionsSections } = this.data;
-      let imagePath = "/assets/images/cat_ring.svg"; // 默认图片
-
-      // 根据选择的选项确定图片路径
-      // 这里可以根据不同的选项组合返回不同的图片
-      const stoneShapeSection = optionsSections.find((s) => s.id === "stoneShape");
-      const ringStyleSection = optionsSections.find((s) => s.id === "ringStyle");
-
-      if (stoneShapeSection && stoneShapeSection.selected) {
-        // 根据宝石形状选择不同的图片
-        switch (stoneShapeSection.selected) {
-          case "circle":
-            imagePath = "/assets/images/cat_ring.svg";
-            break;
-          case "princess":
-            imagePath = "/assets/images/cat_stone.svg";
-            break;
-          default:
-            imagePath = "/assets/images/cat_ring.svg";
-        }
-      }
-
-      // 更新图片路径
-      if (this.data.jewelInfo) {
-        this.setData({
-          jewelInfo: {
-            ...this.data.jewelInfo,
-            referProduct: {
-              ...this.data.jewelInfo.referProduct,
-              image: imagePath,
-            },
-          },
-        });
-        console.log("已更新图片路径:", imagePath);
-      }
-    } catch (error) {
-      console.error("更新图片失败:", error);
-    }
-  },
-
   // 导航栏事件处理
   onShare() {
     console.log("分享按钮点击");
@@ -599,10 +570,18 @@ Page({
   },
 
   // 统一的选项选择处理
-  // 允许选择任何选项（包括当前不可用的），选择后会更新有效选项列表
   selectOption(e: any) {
     const sectionId = e.currentTarget.dataset.section;
     const optionId = e.currentTarget.dataset.id;
+
+    // 检查选项是否可用
+    const section = this.data.optionsSections.find((s: any) => s.id === sectionId);
+    const option = (section && section.options && section.options.find((opt: any) => opt.id === optionId));
+
+    if (!(option && option.available)) {
+      console.log("选项不可用，不允许选择");
+      return;
+    }
 
     const optionsSections = this.data.optionsSections.map((section) => {
       if (section.id === sectionId && section.options) {
@@ -614,7 +593,7 @@ Page({
           this.updateDesignInfo(sectionId, selectedOption.name || selectedOption.label);
         }
 
-        // 更新选中状态，允许选择任何选项
+        // 更新选中状态
         return { ...section, selected: optionId };
       }
       return section;
@@ -625,9 +604,6 @@ Page({
     });
 
     console.log("更新后的optionsSections:", optionsSections);
-
-    // 根据选择的选项更新图片
-    this.updateImageByOptions();
 
     // 重新加载选项以获取基于新选择的过滤结果
     // 这会根据新的选择更新其他选项的有效性和颜色
@@ -986,11 +962,12 @@ Page({
     console.log("最终设计方案:", finalDesign);
 
     // 构建确认内容
-    let confirmContent = `您的设计已确认：\n`;
-    confirmContent += `主石：${finalDesign.stoneShape} ${finalDesign.stoneWeight}\n`;
-    confirmContent += `戒冠：${finalDesign.crownStyle} ${finalDesign.crownMaterial}\n`;
-    confirmContent += `戒圈：${finalDesign.ringStyle} ${finalDesign.ringMaterial}\n`;
-    confirmContent += `刻字：${finalDesign.engravingText}`;
+    let confirmContent =
+      "您的设计已确认：" +
+      `主石：${finalDesign.stoneShape} ${finalDesign.stoneWeight}，` +
+      `戒冠：${finalDesign.crownStyle} ${finalDesign.crownMaterial}，` +
+      `戒圈：${finalDesign.ringStyle} ${finalDesign.ringMaterial}，` +
+      `刻字：${finalDesign.engravingText}`;
 
     // 显示确认对话框
     wx.showModal({

@@ -555,10 +555,10 @@ export const getRingStyleName = (style: string): string => {
 
 // API选项配置（使用标准枚举）
 export const getRingMaterialOptions = () => [
-  { key: "14k-white", label: getMetalTypeName(MetalType.GOLD_14K_WHITE), value: MetalType.GOLD_14K_WHITE },
+  { key: "14k_white", label: getMetalTypeName(MetalType.GOLD_14K_WHITE), value: MetalType.GOLD_14K_WHITE },
   { key: "14k-yellow", label: getMetalTypeName(MetalType.GOLD_14K_YELLOW), value: MetalType.GOLD_14K_YELLOW },
   { key: "14k-rose", label: getMetalTypeName(MetalType.GOLD_14K_ROSE), value: MetalType.GOLD_14K_ROSE },
-  { key: "18k-white", label: getMetalTypeName(MetalType.GOLD_18K_WHITE), value: MetalType.GOLD_18K_WHITE },
+  { key: "18k_white", label: getMetalTypeName(MetalType.GOLD_18K_WHITE), value: MetalType.GOLD_18K_WHITE },
   { key: "18k-yellow", label: getMetalTypeName(MetalType.GOLD_18K_YELLOW), value: MetalType.GOLD_18K_YELLOW },
   { key: "18k-rose", label: getMetalTypeName(MetalType.GOLD_18K_ROSE), value: MetalType.GOLD_18K_ROSE },
   { key: "platinum", label: getMetalTypeName(MetalType.PLATINUM), value: MetalType.PLATINUM },
@@ -707,13 +707,13 @@ export const designValueToOptionIdMappings: Record<string, Record<string, string
     [getCrownStyleName(CrownStyle.UNIQUE)]: "unique",
   },
   crownMaterial: {
-    [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "14k-white",
-    [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "18k-white",
+    [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "14k_white",
+    [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "18k_white",
     [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "14k-yellow",
     [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "18k-yellow",
     [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "14k-rose",
     [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "18k-rose",
-    [getMetalTypeName(MetalType.PLATINUM)]: "14k-white",
+    [getMetalTypeName(MetalType.PLATINUM)]: "14k_white",
   },
   ringStyle: {
     [getRingStyleName(RingStyle.SINGLE_DIAMOND)]: "single-diamond",
@@ -723,13 +723,13 @@ export const designValueToOptionIdMappings: Record<string, Record<string, string
     [getRingStyleName(RingStyle.KNIFE_SINGLE)]: "knife-single",
   },
   ringMaterial: {
-    [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "ring-14k-white",
-    [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "ring-18k-white",
+    [getMetalTypeName(MetalType.GOLD_14K_WHITE)]: "gold_14k_white",
+    [getMetalTypeName(MetalType.GOLD_18K_WHITE)]: "gold_18k_white",
     [getMetalTypeName(MetalType.GOLD_14K_YELLOW)]: "ring-14k-yellow",
     [getMetalTypeName(MetalType.GOLD_18K_YELLOW)]: "ring-18k-yellow",
     [getMetalTypeName(MetalType.GOLD_14K_ROSE)]: "ring-14k-rose",
     [getMetalTypeName(MetalType.GOLD_18K_ROSE)]: "ring-18k-rose",
-    [getMetalTypeName(MetalType.PLATINUM)]: "ring-14k-white",
+    [getMetalTypeName(MetalType.PLATINUM)]: "gold_14k_white",
   },
 };
 

@@ -1,0 +1,82 @@
+<!-- pages/profile/profile.wxml -->
+<view class="page" data-theme="{{themeMode}}">
+  <!-- 背景装饰 -->
+  <bg-decoration theme-mode="{{themeMode}}" />
+
+  <!-- 头部导航 -->
+  <header-nav show-share="{{false}}" show-favorite="{{false}}" show-user="{{false}}" show-divider="{{false}}" bindheaderReady="onHeaderReady" />
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 用户信息编辑 -->
+    <view class="profile-section">
+      <!-- 头像编辑 -->
+      <view class="profile-item">
+        <text class="item-label">头像</text>
+        <button open-type="chooseAvatar" class="avatar-btn" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{userInfo.avatar}}" class="avatar-preview" src="{{userInfo.avatar}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-icon">💎</text>
+            <text class="avatar-text">选择头像</text>
+          </view>
+          <image class="arrow-icon" src="../../assets/images/icon_arrow_right.svg" mode="aspectFit" />
+        </button>
+      </view>
+
+      <!-- 昵称编辑 -->
+      <view class="profile-item">
+        <text class="item-label">昵称</text>
+        <input
+          type="nickname"
+          class="nickname-input"
+          placeholder="请输入昵称"
+          value="{{userInfo.nickname}}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <!-- 性别选择 -->
+      <!-- <view class="profile-item" bindtap="showGenderPicker">
+        <text class="item-label">性别</text>
+        <text class="item-value">{{genderText}}</text>
+        <image class="arrow-icon" src="../../assets/images/icon_arrow_right.svg" mode="aspectFit" />
+      </view> -->
+
+      <!-- 生日选择 -->
+      <!-- <view class="profile-item" bindtap="showDatePicker">
+        <text class="item-label">生日</text>
+        <text class="item-value">{{userInfo.birthday || '请选择'}}</text>
+        <image class="arrow-icon" src="../../assets/images/icon_arrow_right.svg" mode="aspectFit" />
+      </view> -->
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="button-section">
+      <button class="save-btn {{saving ? 'saving' : ''}}" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 性别选择器 -->
+  <picker
+    wx:if="{{showGender}}"
+    mode="selector"
+    range="{{genderOptions}}"
+    range-key="label"
+    value="{{genderIndex}}"
+    bindchange="onGenderChange"
+  >
+    <view></view>
+  </picker>
+
+  <!-- 生日选择器 -->
+  <picker
+    wx:if="{{showDate}}"
+    mode="date"
+    value="{{userInfo.birthday}}"
+    bindchange="onDateChange"
+  >
+    <view></view>
+  </picker>
+</view>

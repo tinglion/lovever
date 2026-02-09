@@ -1,7 +1,7 @@
 <!-- index.wxml -->
-<view class="page">
+<view class="page" data-theme="{{themeMode}}">
   <!-- 背景装饰 -->
-  <bg-decoration />
+  <bg-decoration theme-mode="{{themeMode}}" />
   <!-- 头部导航 -->
   <header-nav bindshare="onShareTap" bindfavorite="onFavoriteTap" bindsearch="onSearchTap" bindheaderReady="onHeaderReady" />
   <!-- 主内容区 -->
@@ -59,8 +59,8 @@
           <block wx:if="{{item.type === 'stone'}}">
             <view class="product-image">
               <image src="{{item.image}}" mode="widthFix" bindload="onImageLoad" data-id="{{item.id}}" />
-              <view wx:if="{{item.hasHeartIcon}}" class="ai-tag">
-                <view class="heart-icon-small fa-heart" style="color: #888"></view>
+              <view wx:if="{{item.hasHeartIcon}}" class="ai-tag" catchtap="onHeartTap" data-id="{{item.id}}">
+                <view class="heart-icon-small fa-heart {{item.isLiked ? 'liked' : ''}}"></view>
               </view>
             </view>
             <view class="product-info">
@@ -75,15 +75,15 @@
           <block wx:elif="{{item.boxType === 'image'}}">
             <view class="product-image" style="height: {{imageHeights[item.id] || 300}}rpx;">
               <image src="{{item.image}}" mode="widthFix" bindload="onImageLoad" data-id="{{item.id}}" />
-              <view class="ai-tag">
-                <view class="heart-icon-small fa-heart" style="color: #888"></view>
+              <view class="ai-tag" catchtap="onHeartTap" data-id="{{item.id}}">
+                <view class="heart-icon-small fa-heart {{item.isLiked ? 'liked' : ''}}"></view>
               </view>
             </view>
           </block>
           <!-- 文本产品 -->
           <block wx:elif="{{item.boxType === 'text'}}">
             <view class="text-content">
-              <text>{{item.content}}</text>
+              <text>{{item.description}}</text>
               <view wx:if="{{item.aiGenerated}}" class="ai-label">AI生成</view>
             </view>
           </block>
